@@ -1612,7 +1612,7 @@ function TipHandler(control)
 			if (not bDisabled) then
 				local strCorruptionScoreReport = unit:GetPlotCorruptionScoreReport();
 				if string.len(strCorruptionScoreReport) > 0 then
-					strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]" .. strCorruptionScoreReport
+					strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE][ICON_MANAGEMENT_COST]" .. strCorruptionScoreReport
 				end
 			end
 		

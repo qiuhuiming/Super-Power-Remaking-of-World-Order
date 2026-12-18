@@ -419,7 +419,7 @@ function UpdateDisplay()
 			sortEntry.CityLevelTT = "";
 			if iCityLevel >= GameInfoTypes["CORRUPTION_LV1"] then
 				sortEntry.CityLevelIcon = getCorruptionLevelIconString(iCityLevel);
-				sortEntry.CityLevelTT = getCorruptionScoreReport(pPlayer, pCity) .. Locale.ConvertTextKey(string.format("TXT_KEY_BUILDING_CITY_HALL_LV%d_HELP", sortEntry.CityLevel));
+				sortEntry.CityLevelTT = "[ICON_MANAGEMENT_COST]" .. getCorruptionScoreReport(pPlayer, pCity) .. Locale.ConvertTextKey(string.format("TXT_KEY_BUILDING_CITY_HALL_LV%d_HELP", sortEntry.CityLevel));
 			end
 
 			instance.CityLevel:SetText(sortEntry.CityLevelIcon);

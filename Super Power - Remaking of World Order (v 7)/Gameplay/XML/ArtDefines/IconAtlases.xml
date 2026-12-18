@@ -704,6 +704,10 @@
 			<IconFontTexture>ICON_FONT_TEXTURE_SPCITYBANNERS</IconFontTexture>
 			<IconFontTextureFile>FontIcons_SPCityBanners</IconFontTextureFile>
 		</Row>
+		<Row>
+			<IconFontTexture>ICON_FONT_TEXTURE_SP_MANAGEMENT_COST</IconFontTexture>
+			<IconFontTextureFile>FontIcons_SPManagementCost</IconFontTextureFile>
+		</Row>
 		<!-- Group -->
 			<InsertOrAbort>
 				<IconFontTexture>ICON_FONT_TEXTURE_GROUP</IconFontTexture>
@@ -1841,6 +1845,11 @@
 			<IconName>ICON_CITYBANNER_CANCEL</IconName>
 			<IconFontTexture>ICON_FONT_TEXTURE_SPCITYBANNERS</IconFontTexture>
 			<IconMapping>9</IconMapping>
+		</Row>
+		<Row>
+			<IconName>ICON_MANAGEMENT_COST</IconName>
+			<IconFontTexture>ICON_FONT_TEXTURE_SP_MANAGEMENT_COST</IconFontTexture>
+			<IconMapping>1</IconMapping>
 		</Row>
 		<Row>
 			<IconName>ICON_DIPLOMATIC_PRESTIGE</IconName>

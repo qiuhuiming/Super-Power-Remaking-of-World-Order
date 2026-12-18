@@ -86,7 +86,7 @@
 						<Grid Size="68,30" Anchor="C,C" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
 					</AlphaAnim>
 				</ShowOnMouseOver>
-				<Label Anchor="C,C" Offset="0,-1" String="[ICON_CITY_STATE]"/>
+				<Label Anchor="C,C" Offset="0,-1" String="[ICON_MANAGEMENT_COST]"/>
 			</Button>
 			<Button ID="SortProduction" Anchor="L,C" Size="110,24" Style="BoxButton" ToolTip="TXT_KEY_EO_SORT_PRODUCTION">
 				<ShowOnMouseOver>

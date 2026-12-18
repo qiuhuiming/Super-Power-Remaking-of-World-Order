@@ -1517,7 +1517,7 @@
 
 		<Update>
 			<Where Tag="TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP" />
-			<Set Text="來自腐敗的[ICON_HAPPINESS_4]不滿-25%。降低15%成為城邦盟友所需的[ICON_INFLUENCE]影響力下限。在世界議會中獲得額外2個代表。" />
+			<Set Text="來自[ICON_MANAGEMENT_COST]管理成本的[ICON_HAPPINESS_4]不滿-25%。降低15%成為城邦盟友所需的[ICON_INFLUENCE]影響力下限。在世界議會中獲得額外2個代表。" />
 		</Update>
 
 		<Update>
@@ -2496,11 +2496,11 @@
 		</Row>
 		<Row>
 			<Tag>TXT_KEY_BUILDING_NEW_PALACE_STRATEGY</Tag>
-			<Text>你能夠將帝國的[ICON_CAPITAL]首都遷移到其他城市。將你的首都安置到一個合適的位置能夠從總體上降低你各個城市的管理成本，提高市政廳的效率。[NEWLINE][NEWLINE]你遷都的次數沒有限制，但遷都所需的花費巨大，且隨著城市數量增加而增加。[NEWLINE][NEWLINE]遷都後，各城市市政廳等級將根據新首都的距離重新計算，你的舊首都則會成為普通城市。</Text>
+			<Text>你能夠將帝國的[ICON_CAPITAL]首都遷移到其他城市。將你的首都安置到一個合適的位置能夠從總體上降低你各個城市的[ICON_MANAGEMENT_COST]管理成本。[NEWLINE][NEWLINE]你遷都的次數沒有限制，但遷都所需的花費巨大，且隨著城市數量增加而增加。[NEWLINE][NEWLINE]遷都後，各城市市政廳等級將根據新首都的距離重新計算，你的舊首都則會成為普通城市。</Text>
 		</Row>
 		<Row>
 			<Tag>TXT_KEY_BUILDING_NEW_PALACE_HELP</Tag>
-			<Text>在此城市建造宮殿，使其成為帝國的新[ICON_CAPITAL]首都。舊[ICON_CAPITAL]首都將會成為普通城市，而舊宮殿則將廢棄。[NEWLINE][NEWLINE]建造成本隨城市數量的增多而增加。[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]警告[ENDCOLOR]：新首都中原有的強化管理和公共安全機構將會[COLOR_NEGATIVE_TEXT]解散[ENDCOLOR]，你必須將它們重建。</Text>
+			<Text>在此城市建造宮殿，使其成為帝國的新[ICON_CAPITAL]首都。舊[ICON_CAPITAL]首都將會成為普通城市，而舊宮殿則將廢棄。[NEWLINE][NEWLINE]建造成本隨城市數量的增多而增加。[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]警告[ENDCOLOR]：新首都中原有的強化管理設施將會[COLOR_NEGATIVE_TEXT]解散[ENDCOLOR]，你必須將它們重建。</Text>
 		</Row>
 		<Row>
 			<Tag>TXT_KEY_BUILDING_CAPITAL_MOVEMARK</Tag>
@@ -2772,12 +2772,12 @@
 
 		<Row>
 			<Tag>TXT_KEY_SP_CITY_CORRUPTION_BUILDINGS_STRATEGY</Tag>
-			<Text>[COLOR_POSITIVE_TEXT]市政廳設施[ENDCOLOR]會標示城市的管理成本和公共安全等級。[NEWLINE][NEWLINE]城市的管理成本和公共安全等級由本城到[ICON_CAPITAL]首都的距離決定。如果本城距離[ICON_CAPITAL]首都過遠，將會導致管理成本大增，產生額外[ICON_HAPPINESS_4]不滿，增加新政策[ICON_CULTURE]文化值閾值等。[NEWLINE][NEWLINE]為了緩解這種情況，你可以建造[COLOR_POSITIVE_TEXT]強化管理設施[ENDCOLOR]。當然，這些設施同樣耗資不菲。或者你也可以將市政廳出售，將城市轉變為你的[COLOR_POSITIVE_TEXT]傀儡[ENDCOLOR]城邦。傀儡城市不會導致管理成本和公共安全問題，但她們的產出和人口增長比直轄城市更低。</Text>
+			<Text>[COLOR_POSITIVE_TEXT]市政廳[ENDCOLOR]的等級反映本城的[ICON_MANAGEMENT_COST]管理成本。城市距離[ICON_CAPITAL]首都越遠，管理成本通常越高，可能產生更多[ICON_HAPPINESS_4]不滿，並增加推行新政策所需的[ICON_CULTURE]文化。[NEWLINE][NEWLINE]建造[COLOR_POSITIVE_TEXT]強化管理設施[ENDCOLOR]可以抵消部分懲罰，但維護費較高。出售市政廳可將城市轉為[COLOR_POSITIVE_TEXT]傀儡[ENDCOLOR]，免除管理成本帶來的懲罰。傀儡城市的產出通常較低，人口增長也較慢。</Text>
 		</Row>
 
 		<Row>
 			<Tag>TXT_KEY_SP_ANTI_CORRUPTION_BUILDINGS_STRATEGY</Tag>
-			<Text>[COLOR_POSITIVE_TEXT]強化管理設施[ENDCOLOR]能幫助你解決城市的管理成本和公共安全問題。這些設施可以在任意規模的城市建造。[NEWLINE][NEWLINE]由於這些設施[ICON_GOLD]維護費極高，建造前請先核算一下它們是否能收回成本。</Text>
+			<Text>[COLOR_POSITIVE_TEXT]強化管理設施[ENDCOLOR]可抵消[ICON_MANAGEMENT_COST]管理成本帶來的部分懲罰。可建造的設施取決於市政廳等級，不受城市規模限制。[NEWLINE][NEWLINE]這些設施的[ICON_GOLD]維護費較高，建造前請先衡量收益。</Text>
 		</Row>
 
 		<!--************************City Size and City Hall Texts*********************-->
@@ -2852,9 +2852,9 @@
 		<Row>
 			<Tag>TXT_KEY_BUILDING_CITY_HALL_LV1_HELP</Tag>
 			<Text>
-				[ICON_BULLET]本城市的管理效率為[COLOR_NEGATIVE_TEXT]極高[ENDCOLOR]。
+				[ICON_MANAGEMENT_COST]管理成本：[COLOR_NEGATIVE_TEXT]一級[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]+4[ICON_RES_MANPOWER]人力。[NEWLINE][ICON_BULLET]維護費：2[ICON_GOLD]金。
-				[NEWLINE][ICON_BULLET]2點額外的[ICON_HAPPINESS_4]不滿。[NEWLINE][ICON_BULLET]消耗2[ICON_RES_CONSUMER]商品。
+				[NEWLINE][ICON_BULLET]本城額外產生2點[ICON_HAPPINESS_4]不滿。[NEWLINE][ICON_BULLET]消耗2[ICON_RES_CONSUMER]商品。
 				[NEWLINE][NEWLINE]如果你將市政廳出售，本城市將轉化為傀儡城市，但會有一定的[COLOR_NEGATIVE_TEXT]無政府時間[ENDCOLOR]（回合數等於人口的一半）。
 			</Text>
 		</Row>
@@ -2876,11 +2876,11 @@
 		<Row>
 			<Tag>TXT_KEY_BUILDING_CITY_HALL_LV2_HELP</Tag>
 			<Text>
-				[ICON_BULLET]本城市的管理效率為[COLOR_PLAYER_DARK_PINK_TEXT]較高[ENDCOLOR]。
+				[ICON_MANAGEMENT_COST]管理成本：[COLOR_PLAYER_DARK_PINK_TEXT]二級[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]+3[ICON_RES_MANPOWER]人力。
 				[NEWLINE][ICON_BULLET]維護費：4[ICON_GOLD]金。
-				[NEWLINE][ICON_BULLET]4點額外的[ICON_HAPPINESS_4]不滿。
-				[NEWLINE][ICON_BULLET]因低效率管理全國[ICON_HAPPINESS_4]不滿增加2%。
+				[NEWLINE][ICON_BULLET]本城額外產生4點[ICON_HAPPINESS_4]不滿。
+				[NEWLINE][ICON_BULLET]市政廳使全國[ICON_HAPPINESS_4]不滿增加2%。
 				[NEWLINE][ICON_BULLET]消耗4[ICON_RES_CONSUMER]商品。
 				[NEWLINE][NEWLINE]如果你將市政廳出售，本城市將轉化為傀儡城市，但會有一定的[COLOR_NEGATIVE_TEXT]無政府時間[ENDCOLOR]（回合數等於人口的一半）。
 			</Text>
@@ -2893,11 +2893,11 @@
 		<Row>
 			<Tag>TXT_KEY_BUILDING_CITY_HALL_LV3_HELP</Tag>
 			<Text>
-				[ICON_BULLET]本城市的管理效率為[COLOR_PLAYER_FRANCE_BACKGROUND]中等[ENDCOLOR]。
+				[ICON_MANAGEMENT_COST]管理成本：[COLOR_PLAYER_FRANCE_BACKGROUND]三級[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]+2[ICON_RES_MANPOWER]人力。
 				[NEWLINE][ICON_BULLET]維護費：8[ICON_GOLD]金。
-				[NEWLINE][ICON_BULLET]6點額外的[ICON_HAPPINESS_4]不滿。
-				[NEWLINE][ICON_BULLET]因低效率管理全國[ICON_HAPPINESS_4]不滿增加3%。
+				[NEWLINE][ICON_BULLET]本城額外產生6點[ICON_HAPPINESS_4]不滿。
+				[NEWLINE][ICON_BULLET]市政廳使全國[ICON_HAPPINESS_4]不滿增加3%。
 				[NEWLINE][ICON_BULLET]消耗8[ICON_RES_CONSUMER]商品。
 				[NEWLINE][NEWLINE]如果你將市政廳出售，本城市將轉化為傀儡城市，但會有一定的[COLOR_NEGATIVE_TEXT]無政府時間[ENDCOLOR]（回合數等於人口的一半）。
 			</Text>
@@ -2910,11 +2910,11 @@
 		<Row>
 			<Tag>TXT_KEY_BUILDING_CITY_HALL_LV4_HELP</Tag>
 			<Text>
-				[ICON_BULLET]本城市的管理效率為[COLOR_POSITIVE_TEXT]較低[ENDCOLOR]。
+				[ICON_MANAGEMENT_COST]管理成本：[COLOR_POSITIVE_TEXT]四級[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]+1[ICON_RES_MANPOWER]人力。
 				[NEWLINE][ICON_BULLET]維護費：16[ICON_GOLD]金。
-				[NEWLINE][ICON_BULLET]8點額外的[ICON_HAPPINESS_4]不滿。
-				[NEWLINE][ICON_BULLET]因低效率管理全國[ICON_HAPPINESS_4]不滿增加4%。
+				[NEWLINE][ICON_BULLET]本城額外產生8點[ICON_HAPPINESS_4]不滿。
+				[NEWLINE][ICON_BULLET]市政廳使全國[ICON_HAPPINESS_4]不滿增加4%。
 				[NEWLINE][ICON_BULLET]消耗8[ICON_RES_CONSUMER]商品。
 				[NEWLINE][ICON_BULLET]本城購買建造項目所需的[ICON_GOLD]金錢增加10%。
 				[NEWLINE][ICON_BULLET]本城訓練的軍事單位的最大經驗值為60。
@@ -2930,11 +2930,11 @@
 		<Row>
 			<Tag>TXT_KEY_BUILDING_CITY_HALL_LV5_HELP</Tag>
 			<Text>
-				[ICON_BULLET]本城市的管理效率為[COLOR_YIELD_GOLD]極低[ENDCOLOR]。
+				[ICON_MANAGEMENT_COST]管理成本：[COLOR_YIELD_GOLD]五級[ENDCOLOR]
 				[NEWLINE][ICON_BULLET][COLOR_NEGATIVE_TEXT]不提供[ENDCOLOR][ICON_RES_MANPOWER]人力。
 				[NEWLINE][ICON_BULLET]維護費：24[ICON_GOLD]金。
-				[NEWLINE][ICON_BULLET]10點額外的[ICON_HAPPINESS_4]不滿。
-				[NEWLINE][ICON_BULLET]因低效率管理全國[ICON_HAPPINESS_4]不滿增加5%。
+				[NEWLINE][ICON_BULLET]本城額外產生10點[ICON_HAPPINESS_4]不滿。
+				[NEWLINE][ICON_BULLET]市政廳使全國[ICON_HAPPINESS_4]不滿增加5%。
 				[NEWLINE][ICON_BULLET]消耗8[ICON_RES_CONSUMER]商品。
 				[NEWLINE][ICON_BULLET]本城購買建造項目所需的[ICON_GOLD]金錢增加20%。
 				[NEWLINE][ICON_BULLET]本城訓練的軍事單位的最大經驗值為30。
@@ -2956,7 +2956,7 @@
 		</Row>
 		<Row>
 			<Tag>TXT_KEY_BUILDING_PUPPET_GOVERNEMENT_HELP</Tag>
-			<Text>這座城市是你的傀儡城邦。她由當地人管理，沒有管理效率問題。[NEWLINE][ICON_BULLET]消耗4[ICON_RES_CONSUMER]商品。[NEWLINE][ICON_BULLET][COLOR_NEGATIVE_TEXT]不提供[ENDCOLOR][ICON_RES_MANPOWER]人力。[NEWLINE][NEWLINE]作為傀儡城市，她的[ICON_CULTURE]文化值產出和[ICON_RESEARCH]科技值產出-33%，[ICON_FOOD]食物累積-50%。</Text>
+			<Text>這座城市是你的傀儡城邦。本城免受[ICON_MANAGEMENT_COST]管理成本的懲罰。[NEWLINE][ICON_BULLET]消耗4[ICON_RES_CONSUMER]商品。[NEWLINE][ICON_BULLET][COLOR_NEGATIVE_TEXT]不提供[ENDCOLOR][ICON_RES_MANPOWER]人力。[NEWLINE][NEWLINE]作為傀儡城市，她的[ICON_CULTURE]文化值產出和[ICON_RESEARCH]科技值產出-33%，[ICON_FOOD]食物累積-50%。</Text>
 		</Row>
 
 		<Row>
@@ -2965,7 +2965,7 @@
 		</Row>
 		<Row>
 			<Tag>TXT_KEY_BUILDING_PUPPET_GOVERNEMENT_FULL_HELP</Tag>
-			<Text>[ICON_BULLET]這座城市是威尼斯的傀儡城邦。她由當地人管理，沒有管理效率問題。[NEWLINE][ICON_BULLET]+4[ICON_RES_MANPOWER]人力。[NEWLINE][ICON_BULLET]不消耗[ICON_RES_CONSUMER]商品。[NEWLINE][ICON_BULLET]擴展地塊所需[ICON_CULTURE]文化值-50%。[NEWLINE][NEWLINE][ICON_CULTURE]文化值、[ICON_RESEARCH]科技值和[ICON_FOOD]人口增長沒有懲罰。
+			<Text>[ICON_BULLET]這座城市是威尼斯的傀儡城邦。本城免受[ICON_MANAGEMENT_COST]管理成本的懲罰。[NEWLINE][ICON_BULLET]+4[ICON_RES_MANPOWER]人力。[NEWLINE][ICON_BULLET]不消耗[ICON_RES_CONSUMER]商品。[NEWLINE][ICON_BULLET]擴展地塊所需[ICON_CULTURE]文化值-50%。[NEWLINE][NEWLINE][ICON_CULTURE]文化值、[ICON_RESEARCH]科技值和[ICON_FOOD]人口增長沒有懲罰。
 			</Text>
 		</Row>
 
@@ -2976,7 +2976,7 @@
 		</Row>
 		<Row>
 			<Tag>TXT_KEY_BUILDING_OLD_CAPITAL_OF_HELP</Tag>
-			<Text>本城（非傀儡）的市政廳管理成本最多-2級。</Text>
+			<Text>若本城為直轄城市，[ICON_MANAGEMENT_COST]管理成本最多降低2級。</Text>
 		</Row>
 
 
@@ -3025,8 +3025,8 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CONSTABLE_HELP">
 			<Text>
-				[ICON_BULLET]只能建造在二級城市。
-				[NEWLINE][ICON_BULLET]消除因低效率城市管理導致的全國[ICON_HAPPINESS_4]不滿。
+				[ICON_BULLET]本城需有二級市政廳。
+				[NEWLINE][ICON_BULLET]全國[ICON_HAPPINESS_4]不滿-2%，抵消本城[ICON_MANAGEMENT_COST]管理成本帶來的百分比增幅。
 				[NEWLINE][ICON_BULLET]每6[ICON_CITIZEN]人口+1[ICON_GOLD]維護費。
 			</Text>
 		</Replace>
@@ -3042,9 +3042,9 @@
 		<Row>
 			<Tag>TXT_KEY_BUILDING_ROMAN_SENATE_HELP</Tag>
 			<Text>
-				[ICON_BULLET]只能建造在二級城市。
-				[NEWLINE][ICON_BULLET]來自腐敗的新政策花費-10%（該加成不能低於0）。
-				[NEWLINE][ICON_BULLET]消除因低效率城市管理導致的全國[ICON_HAPPINESS_4]不滿。
+				[ICON_BULLET]本城需有二級市政廳。
+				[NEWLINE][ICON_BULLET]由[ICON_MANAGEMENT_COST]管理成本引起的新政策額外花費-10%（最低為0）。
+				[NEWLINE][ICON_BULLET]全國[ICON_HAPPINESS_4]不滿-2%，抵消本城[ICON_MANAGEMENT_COST]管理成本帶來的百分比增幅。
 				[NEWLINE][ICON_BULLET]每6[ICON_CITIZEN]人口+1[ICON_GOLD]維護費。
 			</Text>
 		</Row>
@@ -3054,8 +3054,8 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_SHERIFF_OFFICE_HELP">
 			<Text>
-				[ICON_BULLET]只能建造在三級城市。
-				[NEWLINE][ICON_BULLET]消除因低效率城市管理導致的全國[ICON_HAPPINESS_4]不滿。
+				[ICON_BULLET]本城需有三級市政廳。
+				[NEWLINE][ICON_BULLET]全國[ICON_HAPPINESS_4]不滿-3%，抵消本城[ICON_MANAGEMENT_COST]管理成本帶來的百分比增幅。
 				[NEWLINE][ICON_BULLET]將政策[ICON_CULTURE]文化閾值的增長降低為15%。
 				[NEWLINE][ICON_BULLET]每5[ICON_CITIZEN]人口+1[ICON_GOLD]維護費。
 			</Text>
@@ -3069,11 +3069,11 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_POLICE_STATION_HELP">
 			<Text>
-				[ICON_BULLET]只能建造在四級城市。
-				[NEWLINE][ICON_BULLET]消除因低效率城市管理導致的全國[ICON_HAPPINESS_4]不滿。
+				[ICON_BULLET]本城需有四級市政廳。
+				[NEWLINE][ICON_BULLET]全國[ICON_HAPPINESS_4]不滿-4%，抵消本城[ICON_MANAGEMENT_COST]管理成本帶來的百分比增幅。
 				[NEWLINE][ICON_BULLET]將政策[ICON_CULTURE]文化閾值的增長降低為15%。
 				[NEWLINE][ICON_BULLET]本城訓練的軍事單位的最大經驗值+30。
-				[NEWLINE][ICON_BULLET]本城[ICON_FOOD][ICON_PRODUCTION][ICON_GOLD][ICON_RESEARCH][ICON_CULTURE]產出總量降低減少至5%。
+				[NEWLINE][ICON_BULLET]本城[ICON_FOOD][ICON_PRODUCTION][ICON_GOLD][ICON_RESEARCH][ICON_CULTURE]因[ICON_MANAGEMENT_COST]管理成本受到的產出懲罰降至5%。
 				[NEWLINE][ICON_BULLET]每4[ICON_CITIZEN]人口+1[ICON_GOLD]維護費。
 			</Text>
 		</Replace>
@@ -3083,11 +3083,11 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_PROCURATORATE_HELP">
 			<Text>
-				[ICON_BULLET]只能建造在五級城市。
-				[NEWLINE][NEWLINE]消除因低效率城市管理導致的全國[ICON_HAPPINESS_4]不滿。
+				[ICON_BULLET]本城需有五級市政廳。
+				[NEWLINE][ICON_BULLET]全國[ICON_HAPPINESS_4]不滿-5%，抵消本城[ICON_MANAGEMENT_COST]管理成本帶來的百分比增幅。
 				[NEWLINE][ICON_BULLET]將政策[ICON_CULTURE]文化閾值的增長降低為15%。
 				[NEWLINE][ICON_BULLET]本城訓練的軍事單位的最大經驗值+30。
-				[NEWLINE][ICON_BULLET]本城[ICON_FOOD][ICON_PRODUCTION][ICON_GOLD][ICON_RESEARCH][ICON_CULTURE]產出總量降低減少至10%。
+				[NEWLINE][ICON_BULLET]本城[ICON_FOOD][ICON_PRODUCTION][ICON_GOLD][ICON_RESEARCH][ICON_CULTURE]因[ICON_MANAGEMENT_COST]管理成本受到的產出懲罰降至10%。
 				[NEWLINE][NEWLINE]每3[ICON_CITIZEN]人口+1[ICON_GOLD]維護費。
 			</Text>
 		</Row>
@@ -4119,7 +4119,7 @@
 			<Text>{TXT_KEY_CONCEPT_CITY_GOVERNMENT_TOPIC}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_CITY_GOVERNMENT_SUMMARY">
-			<Text>為了控制你的非首都城市，你必須在其他城市組建地方政府 —— 市政廳。市政廳允許你直接控制城市的各項功能，並獲得城市的各項產出。[NEWLINE][NEWLINE]市政廳需要一定的維護費。隨著新城市與首都之間距離的增加，市政廳的工作效率逐漸降低。你可以查看“管理成本”部分瞭解更多細節。[NEWLINE][NEWLINE]出售掉城市的市政廳後，該城市將轉變為傀儡城市。如果你認為一個偏遠的城市直轄產出過低，你可以給予其一定的自治權，將其轉化為傀儡城市。在這種情況下，傀儡城市可能有更高的產出。</Text>
+			<Text>市政廳讓你能夠直接管理城市並獲得其產出。市政廳需要支付維護費，等級取決於本城的[ICON_MANAGEMENT_COST]管理成本。城市離首都越遠，管理成本通常越高。詳見「管理成本」條目。[NEWLINE][NEWLINE]出售市政廳後，城市將轉為傀儡。對於偏遠城市，轉為傀儡後的產出有時比直轄時更高。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_CITY_GOVERNMENT_ADVISOR_QUESTION">
 			<Text>什麼是市政廳？</Text>
@@ -4133,18 +4133,17 @@
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_CITIES_CORRUPTION_SUMMARY">
 			<Text>
-				由於地方政府的腐敗、邊遠城市的分離傾向、國家資源的傳遞效率問題等等諸多原因，你直轄城市的產出效率會隨著與首都距離的變遠而逐漸降低。在除首都之外的直轄城市，不管是文明自己建造還是從其他文明處獲得，額外的管理成本都會發生。
-				[NEWLINE][NEWLINE]城市管理成本等級和其與首都的距離之間遵循以下規律：
-				[NEWLINE][NEWLINE]7格及以內——沒有額外成本。
-				[NEWLINE]地圖大小的1/8（至少14格，至多18格）內——輕微。
-				[NEWLINE]地圖大小的1/5（至少26格，至多30格）內——中等。
-				[NEWLINE]地圖大小的1/3（至少36格，至多44格）內——嚴重。
-				[NEWLINE]地圖大小的1/3（至少36格，至多44格）外——極度嚴重。
-				[NEWLINE][NEWLINE]這些耗費的成本還會導致城市人力、商品、滿意度上的損失。
-				[NEWLINE][NEWLINE]將間諜移動到你的城市可以降低城市的腐敗等級，具體效果如下：
-				[NEWLINE]一級和二級間諜：城市腐敗等級降低一級，且至多降低為一級城市。
-				[NEWLINE]三級間諜：完全消除城市腐敗等級。
-				[NEWLINE][NEWLINE][COLOR_YELLOW]註[ENDCOLOR]：在當前版本中，腐敗已經使用「腐敗分數」來表示，原先的1格地圖距離提供100腐敗分數（「離心傾向」），腐敗閾值也和過去相等（僅數值提高100倍），腐敗分數相比過去可以得到更多方式減成，具體可以查看城市橫幅下的UI面板的腐敗報告/預覽。
+				除首都外，直轄城市的[ICON_MANAGEMENT_COST]管理成本決定市政廳等級。等級越高，城市產生的[ICON_HAPPINESS_4]不滿越多，推行新政策所需的[ICON_CULTURE]文化也越多。四級和五級城市還會損失部分產出。
+				[NEWLINE][NEWLINE]城市距[ICON_CAPITAL]首都每遠1格，管理成本就增加100點。若兩城均沿海，管理成本減少200點。結算各項修正後，管理成本最低為0點。
+				[NEWLINE][NEWLINE]以下是各等級的起始點數，地圖寬度以格為單位。文明特性、政策和建築還可以調整最終等級。
+				[NEWLINE][ICON_BULLET]零級：0點
+				[NEWLINE][ICON_BULLET]一級：1點
+				[NEWLINE][ICON_BULLET]二級：750點
+				[NEWLINE][ICON_BULLET]三級：1500＋地圖寬度
+				[NEWLINE][ICON_BULLET]四級：2700＋地圖寬度×2
+				[NEWLINE][ICON_BULLET]五級：3700＋地圖寬度×2
+				[NEWLINE][NEWLINE]向本國城市派駐[ICON_SPY]間諜可降低當地的管理成本。一級間諜降低33%，二級降低67%，三級及以上降低100%。每有一名王牌間諜執行反間諜任務，全國城市的管理成本額外降低5%。
+				[NEWLINE][NEWLINE]將滑鼠停在建城按鈕上可預覽管理成本。建城後，將滑鼠停在城市橫幅的等級圖示上可查看管理成本報告。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_CITIES_CORRUPTION_ADVISOR_QUESTION">
@@ -4152,13 +4151,13 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_CONCEPT_ANTI_CORRUPTION_TOPIC">
-			<Text>SP：強化管理</Text>
+			<Text>SP：降低管理成本</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_ANTI_CORRUPTION_DESCRIPTION">
 			<Text>{TXT_KEY_CONCEPT_ANTI_CORRUPTION_TOPIC}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_ANTI_CORRUPTION_SUMMARY">
-			<Text>由於人性的本質缺陷，管理成本可能永遠無法根除。但是你仍然可以有所作為，降低管理成本所導致的損失。[NEWLINE][NEWLINE]1：選擇恰當的政策。管理成本與權力結構是息息相關的，注重於地方管理的政策，比如“行省制度”可以有效降低直轄城市的管理成本。[NEWLINE][NEWLINE]2：建造強化管理建築。治安署、審計署、警察局和地檢署能夠強化首都對直轄城市的管理，但是它們需要很高的維護費用。[NEWLINE][NEWLINE]3：給予地方自治權，使其轉化為傀儡城市。在某些情況下，傀儡城市的產出要比管理問題嚴重的直轄城市更高。如果你通過出售市政廳的方式將直轄城市轉化為傀儡城市，所有強化管理建築也會移除。</Text>
+			<Text>啟用自主政策可使全國城市的[ICON_MANAGEMENT_COST]管理成本降低15%。行省制度可減少管理成本帶來的[ICON_HAPPINESS_4]不滿，代議制度可降低推行新政策所需的額外[ICON_CULTURE]文化。[NEWLINE][NEWLINE]治安署、審計署、警察局和地檢署等強化管理設施能抵消部分懲罰，但需要支付[ICON_GOLD]維護費。建造前可先查看本城的管理成本報告。[NEWLINE][NEWLINE]如果直轄一座偏遠城市得不償失，可以出售市政廳，將城市轉為傀儡。這樣可以免除管理成本帶來的懲罰，但本城的強化管理設施也會被移除。[NEWLINE][NEWLINE]將首都遷至靠近帝國中心的位置，也能降低許多城市的管理成本。遷都後，各城市會重新計算市政廳等級。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_ANTI_CORRUPTION_ADVISOR_QUESTION">
 			<Text>怎樣才能減少管理成本？</Text>
@@ -4252,7 +4251,7 @@
 			<Text>{TXT_KEY_CONCEPT_SP_NEW_CHOOSEYOURWAY_TOPIC}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_SP_NEW_CHOOSEYOURWAY_SUMMARY">
-			<Text>在超級大國MOD中，你在遊戲早期時需要在兩種政體中為你的國家選擇一種：傳統或自主，兩者分別代表著“中央集權”和“地方分權”。它們是遠古時期唯二可選的政策樹，並且是互斥的。它們有著各自不同的特點，且對你的國家有著深遠的影響，可以被看做“早期的意識形態”。[NEWLINE][NEWLINE]傳統[NEWLINE]優點：傳統適合於擁有一個或多個中心城市，人口眾多的帝國。傳統政策絕大多數都是依靠人口數量起效，並且能夠提高人口的產出效率。[NEWLINE]缺點：傳統政策缺乏對於腐敗的控制力，你很難將自己的帝國擴展到非常遠的地域。當你專注於發展現有的城市時，可能會失去擴張的機會。[NEWLINE][NEWLINE]自主[NEWLINE]優點：自主適合於擁有較多城市的廣闊帝國。自主政策絕大多數都是依靠城市數量起效，它能夠讓你很快收回對新城市的投資以進行下一步的擴張。[NEWLINE]缺點：自主下很多政策需要恰到好處的時間點和環境進行開啟，反之則效果不佳。如果你的擴張進行得不順利，或者擴張帶來了笑臉、文化或外交方面的危機，那麼自主政策可能難以為繼。此外，如果你進行早期快速擴張，可能會影響你建造奇跡或者建立宗教的計劃。</Text>
+			<Text>在超級大國MOD中，你在遊戲早期時需要在兩種政體中為你的國家選擇一種：傳統或自主，兩者分別代表著“中央集權”和“地方分權”。它們是遠古時期唯二可選的政策樹，並且是互斥的。它們有著各自不同的特點，且對你的國家有著深遠的影響，可以被看做“早期的意識形態”。[NEWLINE][NEWLINE]傳統[NEWLINE]優點：傳統適合於擁有一個或多個中心城市，人口眾多的帝國。傳統政策絕大多數都是依靠人口數量起效，並且能夠提高人口的產出效率。[NEWLINE]缺點：傳統政策對降低[ICON_MANAGEMENT_COST]管理成本幫助有限，向遠方擴張較為困難。當你專注於發展現有的城市時，可能會失去擴張的機會。[NEWLINE][NEWLINE]自主[NEWLINE]優點：自主適合於擁有較多城市的廣闊帝國。自主政策絕大多數都是依靠城市數量起效，它能夠讓你很快收回對新城市的投資以進行下一步的擴張。[NEWLINE]缺點：自主下很多政策需要恰到好處的時間點和環境進行開啟，反之則效果不佳。如果你的擴張進行得不順利，或者擴張帶來了笑臉、文化或外交方面的危機，那麼自主政策可能難以為繼。此外，如果你進行早期快速擴張，可能會影響你建造奇跡或者建立宗教的計劃。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_SP_NEW_CHOOSEYOURWAY_ADVISOR_QUESTION">
 			<Text>傳統還是自主?</Text>
@@ -4893,24 +4892,24 @@
 
 		<Replace Tag="TXT_KEY_TP_CULTURE_CITY_COST">
 			<Text>
-				所有直轄城市都會增加你推行政策的[ICON_CULTURE]文化值閾值。
-				[NEWLINE][NEWLINE][ICON_BULLET]一級城市：+5%；
-				[NEWLINE][ICON_BULLET]二級城市：+10%；
-				[NEWLINE][ICON_BULLET]三級城市：+20%；
-				[NEWLINE][ICON_BULLET]四級城市：+20%；
-				[NEWLINE][ICON_BULLET]五級城市：+25%。
+				直轄城市的[ICON_MANAGEMENT_COST]管理成本等級決定推行新政策所需的額外[ICON_CULTURE]文化。
+				[NEWLINE][NEWLINE][ICON_BULLET]一級：+5%；
+				[NEWLINE][ICON_BULLET]二級：+10%；
+				[NEWLINE][ICON_BULLET]三級：+20%；
+				[NEWLINE][ICON_BULLET]四級：+20%；
+				[NEWLINE][ICON_BULLET]五級：+25%。
 				[NEWLINE][NEWLINE]建造強化管理設施可以減少[ICON_CULTURE]文化值閾值的增加。
 			</Text>
 		</Replace>
 
 		<Replace Tag="TXT_KEY_TP_CULTURE_CITY_COST_MOD">
 			<Text>
-				所有直轄城市都會增加你推行政策的[ICON_CULTURE]文化值閾值。由於你推行了“代議制度”，文化閾值的增加被緩解了。
-				[NEWLINE][NEWLINE][ICON_BULLET]一級城市：無；
-				[NEWLINE][ICON_BULLET]二級城市：+5%；
-				[NEWLINE][ICON_BULLET]三級城市：+15%；
-				[NEWLINE][ICON_BULLET]四級城市：+15%；
-				[NEWLINE][ICON_BULLET]五級城市：+20%。
+				直轄城市的[ICON_MANAGEMENT_COST]管理成本等級決定推行新政策所需的額外[ICON_CULTURE]文化。代議制度已降低這部分花費。
+				[NEWLINE][NEWLINE][ICON_BULLET]一級：無；
+				[NEWLINE][ICON_BULLET]二級：+5%；
+				[NEWLINE][ICON_BULLET]三級：+15%；
+				[NEWLINE][ICON_BULLET]四級：+15%；
+				[NEWLINE][ICON_BULLET]五級：+20%。
 				[NEWLINE][NEWLINE]建造強化管理設施可以減少[ICON_CULTURE]文化值閾值的增加。
 			</Text>
 		</Replace>
@@ -5894,7 +5893,7 @@
 
 		<Replace Tag="TXT_KEY_TRAIT_OCEAN_MOVEMENT">
 			<Text>
-				[ICON_BULLET]所有二級到五級城市管理成本降低一級。
+				[ICON_BULLET][ICON_MANAGEMENT_COST]管理成本為二至五級時，降低一級。
 				[NEWLINE][ICON_BULLET]所有軍事單位在境外作戰時+15%[ICON_STRENGTH]戰鬥力。
 			</Text>
 		</Replace>
@@ -6050,7 +6049,7 @@
 
 		<Replace Tag="TXT_KEY_TRAIT_SPICE">
 			<Text>
-				[ICON_BULLET]在非出生地大陸建造的前三座城市可以提供2份獨有奢侈資源，這三座城市無法被摧毀且沒有額外的管理成本。
+				[ICON_BULLET]在非出生地大陸建造的前三座城市可以提供2份獨有奢侈資源，這三座城市無法被摧毀且沒有額外的[ICON_MANAGEMENT_COST]管理成本。
 				[NEWLINE][ICON_BULLET]每擁有一種數量大於1的奢侈資源，完成城邦任務獲得的[ICON_INFLUENCE]影響力+10%，上限為100%
 			</Text>
 		</Replace>
@@ -6081,7 +6080,7 @@
 			<Text>
 				[ICON_BULLET]河流及其相鄰區塊不會阻礙己方單位[ICON_MOVES]移動。
 				[NEWLINE][ICON_BULLET]陸地商路能夠通過河流線延長（視為道路）。
-				[NEWLINE][ICON_BULLET]沿河城市减少200点离心倾向。
+				[NEWLINE][ICON_BULLET]沿河城市的[ICON_MANAGEMENT_COST]管理成本-200。
 			</Text>
 		</Replace>
 
@@ -6120,7 +6119,7 @@
 		<Replace Tag="TXT_KEY_TRAIT_ANNEX_CITY_STATE">
 			<Text>
 				[ICON_BULLET]可以通過[ICON_GOLD]金錢來購買與奧地利同盟8回合的城邦，額外消耗 50 [ICON_AID_POINT]援建點數；吞併後永久獲得該城邦的盟友級獨特能力。
-				[NEWLINE][ICON_BULLET]城邦故都所在城市（非傀儡）的市政廳管理成本最多可-2級。
+				[NEWLINE][ICON_BULLET]城邦故都成為直轄城市後，[ICON_MANAGEMENT_COST]管理成本最多降低2級。
 				[NEWLINE][ICON_BULLET]解鎖特色交易選項【外交聯姻】和【二元帝國協定】（詳情請見百科外交頁）。
 			</Text>
 		</Replace>
@@ -6174,7 +6173,7 @@
 		<Replace Tag="TXT_KEY_TRAIT_SEVEN_CITIES">
 			<Text>
 				[ICON_BULLET]發現自然奇觀時獲得[ICON_GOLD]金錢獎勵(首先發現則可獲得更多)，自然奇觀提供的地塊產出加倍。
-				[NEWLINE][ICON_BULLET]城市二環範圍內的自然奇觀為该城市-50%管理成本。
+				[NEWLINE][ICON_BULLET]城市周圍2格內有自然奇觀時，本城[ICON_MANAGEMENT_COST]管理成本-50%。
 				[NEWLINE][ICON_BULLET]每處[ICON_RES_COW]牛和[ICON_RES_BISON]野牛資源+2[ICON_GOLD]金錢、+2[ICON_CULTURE]文化產出。
 			</Text>
 		</Replace>
@@ -6745,7 +6744,7 @@
 				[NEWLINE][NEWLINE]啟用自主政策：
 				[NEWLINE][ICON_BULLET]使每座城市+1[ICON_CULTURE]文化，+1[ICON_RESEARCH]科研。
 				[NEWLINE][ICON_BULLET]工人修建地塊設施速度+25%。
-				[NEWLINE][ICON_BULLET]所有城市的行政成本下降-15%。
+				[NEWLINE][ICON_BULLET]所有城市的[ICON_MANAGEMENT_COST]管理成本-15%。
 				[NEWLINE][ICON_BULLET]允許建造大金字塔。
 				[NEWLINE][NEWLINE]推行所有自主政策：
 				[NEWLINE][ICON_BULLET]在首都[ICON_CAPITAL]附近免費獲得一位大工程師。
@@ -6809,7 +6808,7 @@
 			<Text>
 				[COLOR_POSITIVE_TEXT]行省製度[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]每座與[ICON_CAPITAL]首都[ICON_CONNECTED]相連的城市+1[ICON_HAPPINESS_1]快樂。
-				[NEWLINE][ICON_BULLET]来自腐敗的[ICON_HAPPINESS_4]不滿-50%。
+				[NEWLINE][ICON_BULLET]來自[ICON_MANAGEMENT_COST]管理成本的[ICON_HAPPINESS_4]不滿-50%。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_PROVINCE_TEXT">
@@ -6833,12 +6832,12 @@
 		<Replace Tag="TXT_KEY_POLICY_REPRESENTATION_HELP">
 			<Text>
 				[COLOR_POSITIVE_TEXT]代議製度[ENDCOLOR]
-				[NEWLINE]減緩一到五級城市造成的政策[ICON_CULTURE]文化閾值增長（能夠與強化管理設施效果疊加）：
-				[NEWLINE][ICON_BULLET]一級城市：沒有額外的[ICON_CULTURE]文化閾值增長。
-				[NEWLINE][ICON_BULLET]二級城市：[ICON_CULTURE]文化閾值增長降至5%。
-				[NEWLINE][ICON_BULLET]三級城市：[ICON_CULTURE]文化閾值增長降至15%。
-				[NEWLINE][ICON_BULLET]四級城市：[ICON_CULTURE]文化閾值增長降至15%。
-				[NEWLINE][ICON_BULLET]五級城市：[ICON_CULTURE]文化閾值增長降至20%。
+				[NEWLINE]減少各級[ICON_MANAGEMENT_COST]管理成本帶來的政策[ICON_CULTURE]文化閾值增長（能夠與強化管理設施效果疊加）：
+				[NEWLINE][ICON_BULLET]一級：沒有額外的[ICON_CULTURE]文化閾值增長。
+				[NEWLINE][ICON_BULLET]二級：[ICON_CULTURE]文化閾值增長降至5%。
+				[NEWLINE][ICON_BULLET]三級：[ICON_CULTURE]文化閾值增長降至15%。
+				[NEWLINE][ICON_BULLET]四級：[ICON_CULTURE]文化閾值增長降至15%。
+				[NEWLINE][ICON_BULLET]五級：[ICON_CULTURE]文化閾值增長降至20%。
 				[NEWLINE][ICON_BULLET]每座城市+1%[ICON_CULTURE]全局文化。
 			</Text>
 		</Replace>
@@ -7366,7 +7365,7 @@
 				[COLOR_POSITIVE_TEXT]思想自由[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]每處貿易站+1[ICON_RESEARCH]科研。
 				[NEWLINE][ICON_BULLET]每處學園+6[ICON_RESEARCH]科研。
-				[NEWLINE][ICON_BULLET]每點[ICON_HAPPINESS_1]本地快樂降低城市10點管理成本。
+				[NEWLINE][ICON_BULLET]每點[ICON_HAPPINESS_1]本地快樂使本城[ICON_MANAGEMENT_COST]管理成本減少10點。
 			</Text>
 		</Replace>
 
@@ -7583,7 +7582,7 @@
 		</Replace>
 
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]無產階級專政[ENDCOLOR][NEWLINE]所有非一級直轄城市管理成本-1級（不能與英國UA疊加）。所有強化管理類建築會自動變更。</Text>
+			<Text>[COLOR_POSITIVE_TEXT]無產階級專政[ENDCOLOR][NEWLINE]直轄城市的[ICON_MANAGEMENT_COST]管理成本為二至五級時，降低一級（不能與英國UA疊加）。所有強化管理類建築會自動變更。</Text>
 		</Replace>
 
 		<Replace Tag="TXT_KEY_POLICY_IRON_CURTAIN">
@@ -8261,7 +8260,7 @@
 			<Text>清心養性</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_SERENS_GOVERNANCE">
-			<Text>城市管理成本-200，城市每100管理成本產出1[ICON_PEACE]信仰</Text>
+			<Text>本城[ICON_MANAGEMENT_COST]管理成本-200，每剩餘100點管理成本產出1[ICON_PEACE]信仰。</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BELIEF_PILGRIMAGE">
 			<Text>為聖城提供其他文明本宗教信徒數量20%的[ICON_PEACE]信仰，其他文明每個信仰該宗教的城市為此宗教+3[ICON_PEACE]信仰</Text>
@@ -8437,7 +8436,7 @@
 			<Text>告解聖事</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_CONFESSION">
-			<Text>本宗教的創立者每回合+2[ICON_SPY]間諜點數，信仰該宗教的城市管理成本-100</Text>
+			<Text>本宗教的創立者每回合+2[ICON_SPY]間諜點數，信仰該宗教的城市[ICON_MANAGEMENT_COST]管理成本-100</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_PAPAL_LEGATE_SHORT">
 			<Text>宗座特使</Text>
@@ -8595,7 +8594,7 @@
 		<Row Tag="TXT_KEY_SP_RESOURCE_CONSUMER_HELP">
 			<Text>
 				商品是超級大國模組中極為重要的一種資源。
-				[NEWLINE][ICON_BULLET]大規模城市會消耗巨量的商品，如果不能滿足商品需求，你的人民滿意度會急劇降低。
+				[NEWLINE][ICON_BULLET]城市的[ICON_MANAGEMENT_COST]管理成本等級較高時，市政廳可能消耗更多商品。大規模城市會消耗巨量的商品，如果不能滿足商品需求，你的人民滿意度會急劇降低。
 				[NEWLINE][ICON_BULLET]商品主要通過市場建築和商業家提供。
 				[NEWLINE]
 				[NEWLINE][ICON_BULLET]商品充足時(數量>25)，國家會獲得全局[ICON_CONNECTED]城市連接加成以及[ICON_HAPPINESS_4]不滿減成，公式為P= n/c，其中n為商品資源數量，c為城市數量。
@@ -14556,7 +14555,7 @@
 			<Text>推行新政策:</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CPCM22">
-			<Text>推行新政策（來自腐敗）:</Text>
+			<Text>新政策花費（來自[ICON_MANAGEMENT_COST]管理成本）：</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PCCM4">
 			<Text>擴展新區塊:</Text>
@@ -16252,7 +16251,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_SP_SETUP_SCREEN_HELP_1">
-			<Text>在SP中，腐敗等級距離會隨地圖大小進行小範圍浮動</Text>
+			<Text>[ICON_MANAGEMENT_COST]管理成本達到三級、四級和五級所需的點數隨地圖寬度增加。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_SETUP_SCREEN_HELP_2">
 			<Text>合成軍團需要單位所在城市擁有兵工廠，且地塊上單位數量必須為2</Text>
@@ -16270,7 +16269,7 @@
 			<Text>SP中城市間隔至少為4，但是異大陸城市可以縮短至3</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_SETUP_SCREEN_HELP_7">
-			<Text>吞並城市前將鼠標移至傀儡標誌可以查看市政廳等級預覽</Text>
+			<Text>將滑鼠停在傀儡標誌上，可預覽吞併後的[ICON_MANAGEMENT_COST]管理成本等級。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_SETUP_SCREEN_HELP_8">
 			<Text>電力BUFF在玩家進入電氣時代或者擁有50個科技後才會生效</Text>
@@ -16303,7 +16302,7 @@
 			<Text>軍團模式下，你的每壹個大軍事家都有壹次為陸軍單位單位賦予“軍團”晉升或將其升級為“集團軍”的機會</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_SETUP_SCREEN_HELP_18">
-			<Text>首都沿海時，你的其他沿海城市-200管理成本</Text>
+			<Text>首都沿海時，其他沿海城市的[ICON_MANAGEMENT_COST]管理成本減少200點。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_SETUP_SCREEN_HELP_19">
 			<Text>每擁有一個傑作，你可以獲得2%的全局[ICON_CULTURE]文化和[ICON_TOURISM]魅力加成</Text>
@@ -16338,7 +16337,7 @@
 				[NEWLINE][ICON_BULLET]壹局遊戲僅能完成壹次
 				[NEWLINE][NEWLINE]達成協定後：
 				[NEWLINE][ICON_BULLET]吞並對方自建城市並視為自建城市，占領對方其余城市且沒有抵抗
-				[NEWLINE][ICON_BULLET]對方當前首都被認為妳的第二首都，全國城市的離心傾向將取按雙首都計算的較低值
+				[NEWLINE][ICON_BULLET]對方當前的首都將成為你的第二首都。各城市分別按兩座首都計算距離帶來的[ICON_MANAGEMENT_COST]管理成本，取較低值。
 				[NEWLINE][ICON_BULLET]能夠建造對方的獨特單位、建築和設施
 			</Text>
 		</Row>
@@ -16761,7 +16760,7 @@
 			<Text>按城市規模排序</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_EO_SORT_CITYLEVEL" >
-			<Text>按城市等級排序</Text>
+			<Text>按[ICON_MANAGEMENT_COST]管理成本等級排序</Text>
 		</Replace>
 
 		<Row Tag="TXT_KEY_YIELD_EATEN_BY_POP_PULS">
@@ -16980,10 +16979,10 @@
 			<Text>承諾撤軍</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CORRUPTION_UNHAPPINESS_MODIFIER">
-			<Text>全國腐敗[ICON_HAPPINESS_4]不滿</Text>
+			<Text>全國因[ICON_MANAGEMENT_COST]管理成本產生的[ICON_HAPPINESS_4]不滿：</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CORRUPTION_UNHAPPINESS_CHANGE">
-			<Text>腐敗不滿</Text>
+			<Text>因[ICON_MANAGEMENT_COST]管理成本產生的不滿：</Text>
 		</Row>
 		<Row Tag="TXT_KEY_DIPLOMATIC_PRESTIGE_LABEL">
 			<Text>[ICON_DIPLOMATIC_PRESTIGE]外交威望 ：</Text>
@@ -16995,7 +16994,7 @@
 			<Text>[ICON_SPY]間諜點數：</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TP_UNHAPPINESS_CORRUPTION">
-			<Text>{1_num}来自腐敗</Text>
+			<Text>{1_num}來自[ICON_MANAGEMENT_COST]管理成本</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EXPANSION_PROMISE">
 			<Text>承諾不擴張</Text>
@@ -17694,7 +17693,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]首都獲得+20%[ICON_PRODUCTION]產能與[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]一級城市獲得+10%[ICON_PRODUCTION]產能與[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET][ICON_MANAGEMENT_COST]管理成本為一級的城市獲得+10%[ICON_PRODUCTION]產能與[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]城市每處有市民工作的牧場+3%[ICON_FOOD]食物與[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -17705,7 +17704,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]首都獲得+20%[ICON_PRODUCTION]產能與[ICON_FOOD]食物
-				[NEWLINE][ICON_BULLET]一級城市獲得+10%[ICON_PRODUCTION]產能與[ICON_FOOD]食物
+				[NEWLINE][ICON_BULLET][ICON_MANAGEMENT_COST]管理成本為一級的城市獲得+10%[ICON_PRODUCTION]產能與[ICON_FOOD]食物
 				[NEWLINE][ICON_BULLET]城市每處有市民工作的牧場+3%[ICON_FOOD]食物與[ICON_GOLD]金錢
 			</Text>
 		</Row>
@@ -18258,7 +18257,7 @@
 			<Text>SP 8.0 更新</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V8_0_HELP">
-			<Text>SP 8.0 更新 (2023.2.1)[NEWLINE]一.政策调整[NEWLINE]1.传统政策：左二寡头政体首都加4锤回调[NEWLINE]2.传统政策：右一绅缙阶层首都加4粮回调[NEWLINE]3.传统政策：右一绅缙阶层加强，梯田、圩田、卡斯巴哈、蹄皮帐篷+1粮食。[NEWLINE]4.传统政策：中二郡县制度首都加4文化回调[NEWLINE][NEWLINE]5.自主政策：左一集体统治加强，进入启蒙时代后，训练移民的速度额外增加+50%，国内移民进入城市不会清空粮食积累。[NEWLINE]6.自主政策：中一公民制度加强，新建城市获得一次性的25产能（标准速度下）。[NEWLINE]7.自主政策：右一精英政治加强，城市建造完成建筑或国家奇观后（购买无效），获得一次性的科研、文化产出（数值相当于建筑产能（随速度变化）的10%）。[NEWLINE]8.自主政策：左二地方分权，修复驻军免维护费不生效的bug。[NEWLINE]9.自主政策：中二共和政体加强，每座城市+1%全局粮食和产能加成。[NEWLINE]10.自主政策：左三权利法案重做，专家建筑的每个专家槽提供1点对应的基础产出（按默认建筑算），市政厅维护费减半。[NEWLINE][NEWLINE]11.荣誉政策：左一胡服骑射加强，重骑兵和装甲单位攻击时造成的伤害固定+5。[NEWLINE]12.荣誉政策：中二军事操练加强，攻城单位和空军单位对城市额外造成相当于10%城市最大生命值的伤害。陆军远程与游猎单位对单位造成伤害固定+5。[NEWLINE]13.荣誉政策：右二尚武精神加强，攻占城市赠送法院（需要数学，有ub会赠送ub）。[NEWLINE][NEWLINE]14.赞助政策：左一炮舰外交加强，勒索城邦的军事分数影响翻倍，勒索城邦消耗的影响力下降到1/4，可为最近的城市提供城邦一回合的粮食、产能、文化和科研。[NEWLINE]15.赞助政策：中一领事制度加强，完成城邦任务时获得一次性的文化奖励（=任务影响力*（2+每个时代（远古为0，古典为1，依此类推））/ 2）。[NEWLINE]16.赞助政策：右一商人公会加强，连接城邦的商路提供相当于城邦10%的科研和文化产出。[NEWLINE][NEWLINE]17.商业政策：左二贸易保护的道路/铁路维护费-50%效果移至左一大篷车队[NEWLINE]18.商业政策：左二贸易保护的爱国王日+3本地笑脸效果移至中二消费主义[NEWLINE]19.商业政策：左二贸易保护新增效果，国内商路可为目的地城市提供科研和文化，数值相当于5%起始城市的产出。[NEWLINE]20.商业政策：右二重商主义加强，充足商品的增益buff+20%（也改变上限，采用政策后上限为60%）。[NEWLINE][NEWLINE]21.海事政策：海事开门新增效果，所有海军单位无需导航即可进入大洋。[NEWLINE]22.海事政策：左一海事设施，新增海上设施修建速度+50%。[NEWLINE]23.海事政策：中一商船舰队，新增效果：可使用信仰购买商船，标准速度下500信仰。[NEWLINE]24.海事政策：左二航海学校训练远洋海军提供文化的效果移至右二航海学校。[NEWLINE]25.海事政策：左二航海学校调整，灯塔、港口、码头分别提供3%科研和产能；海运码头、船坞分别提供5%科研和产能。新增效果：灯塔、港口、码头、海运码头、船坞+4金钱。[NEWLINE][NEWLINE]二.文明调整[NEWLINE]1.迦太基UA加强，每位专家改为+2锤。[NEWLINE]2.迦太基UW迦太基集市加强，建造花费从(100+30*城市数量)锤下调到(60+30*城市数量)（同大竞技场），仅需本城拥有马戏团；若开启商业政策，购买打折再加5%，若开启海事政策，海军单位+10%战斗力。[NEWLINE]3.迦太基UB内港加强：前置不需要灯塔。改为替代码头，删除原港口的属性，在码头的基础上:[NEWLINE]a.后移至航海解锁[NEWLINE]b.半价[NEWLINE]c.可通过水域建立城市连接[NEWLINE]d.本城海军单位+15经验[NEWLINE]e.每4人口+1金钱[NEWLINE]f.提供一个工程师槽[NEWLINE]4.桑海UB石油公司加强：工业化解锁；所需产能从450降至300。[NEWLINE]5.桑海UU远征舰队加强，基础移动从6提升至8，不可继承，额外获得补给1-2级。[NEWLINE]6.葡萄牙UB商站加强：为本城奢侈资源和环礁+1产能（同灯塔），免维护费，所需产能从35下降至25，商船经过拥有商站的城市地块时，获得金钱=5*(2+时代)。[NEWLINE]7.葡萄牙UU拿乌加强：移动力+2；目前出售异国商品的次数为2，新增能力，当位于拥有商站的城市并且满移动力时，可以补充一次异国商品，上限为2。[NEWLINE]8.日本UU武士改成替代长剑并将名字改为旗本武士[NEWLINE]a.产能需求和资源需求同长剑[NEWLINE]b.保留特战单位3移动、无视地形的属性[NEWLINE]c.可以建立道场[NEWLINE]d.夹击加成+5%（可继承）。[NEWLINE]e.消灭敌人时获得相当于单位战斗力50%的文化（不可继承）。[NEWLINE]f.航空过期[NEWLINE]9.中国园林的+1本地快乐改成+2全局快乐，免维护费。每一个中国园林为城市规模提供加成（仍然保留减全局不满效果）：[NEWLINE]a.1-25人口的城市，每个城市规模+1粮食和+1产能和+1黄金时代点。[NEWLINE]b.26人口以上的城市：每提升一个城市规模，+1科研和+1文化。[NEWLINE]10.肖松尼UU探路者删除，肖松尼的普通侦察兵拥有土著语言晋升。[NEWLINE]11.肖松尼新增UI，“野兽驯养”，火药解锁，不能在沙漠、雪地和已有资源地块建造，建造花费同种树，不能相邻建造，建成后，本地块随机获得松露、毛皮、野牛、野鹿和象牙资源中的一种。[NEWLINE]12.肖松尼UB猎场加强，城市所有的松露、毛皮、野牛、野鹿和象牙资源+1食物、+2产能、+1金。[NEWLINE]13.希腊UA加强：每一个同盟城邦为单位提供+3%战斗力，最高为30%。[NEWLINE]14.希腊UB加强：每一个奥林匹克竞技场能使对城邦的基准影响力上升1，最大为20。[NEWLINE]15.阿兹特克UU海军陆战队删除。不论文明，普通海军陆战队及之后的特战单位拥有原”防暴部队“晋升。[NEWLINE]16.阿兹特克新增UW: 休伊神庙，替代圣殿，在普通圣殿的基础上：[NEWLINE]a.允许使用信仰购买美洲战士和雄鹰战士[NEWLINE]b.本城建造的陆军单位+15经验[NEWLINE]c.可将军事单位移动到本城献祭，获得相当于其战斗力300%的信仰和文化。该单位有20%的概率存活，并且获得晋升【战神齐洛波奇特利之力】，+50生命值上限，战斗力+10%。[NEWLINE]d.不需要所有城市建成大庙。[NEWLINE]17.阿兹特克雄鹰战士加强：自带猎杀1-2级晋升。[NEWLINE]18.印尼UA新增效果，每种多余奢侈（当前拥有的数量&gt;=2）可+5%完成城邦任务的影响力，最高为40%。[NEWLINE]19.德国UA优化，加成效果立刻生效，同时更加流畅[NEWLINE]20.德国UU虎式直升机更换为双薪剑士，属性同长剑，对同格单位可造成100%穿透伤害（可继承），消灭敌人时获得相当于单位战斗力50%的金钱（不可继承）。[NEWLINE][NEWLINE]三.专家和伟人[NEWLINE]1.科学家科研产出从+4改为+3。[NEWLINE]2.烧大科学家的回合数从4下降至2。[NEWLINE]3.学院为相邻改良设施+1科研，为烧大科提供+5%加成。[NEWLINE]4.圣地为相邻改良设施+1信仰。[NEWLINE]5.锻造厂为相邻改良设施+1锤。[NEWLINE]6.海关为相邻改良设施+3金币。[NEWLINE]7.工程师提供+2电力。(研发电力科技后)[NEWLINE]8.文化专家的文化产出从+3改为+4。[NEWLINE]9.每一级文化基金会为文化专家+2文化，-2金。[NEWLINE]10.文化杰作可提供2%全局文化和魅力，每个文化杰作可增强10%的大文强度。[NEWLINE]11.大商业家、大工程师、大科学家独立计算阈值。[NEWLINE][NEWLINE]五.其他调整[NEWLINE]1.研发炸药后可在一回合内毁灭城市。[NEWLINE]2.修复铁器+25%工人速率未生效的bug。[NEWLINE]3.开局新增选项，开启赠送民兵单位，同时默认情况下不允许赠送城邦民兵[NEWLINE]4.绿洲可建造贸易站和农场。[NEWLINE]5.内运商路的粮锤基础产出受到出发城市的加成，出发城市的每25点粮/锤，为目的城市+1基础粮/锤。[NEWLINE]6.在丛林上建城可获得一次性产能。[NEWLINE]7.修改单位克制的实现方式，使用晋升对晋升的加成。[NEWLINE]8.战斗预测UI正确显示攻击者造成的超过自身最大生命值的伤害，或是受到的超过敌方最大生命值的伤害。[NEWLINE]9.建筑UI显示建筑带来的政策阈值变化。[NEWLINE]10.支持已损失生命值&gt;100的单位正常进行战斗。[NEWLINE]11.支持多个工人在同一地块上同时工作，在单人模式下，任意工人完成工作后将尝试唤醒同地块上的其它工人（不需要再取消工人任务后选择下一个工人工作）[NEWLINE]12.海军不能组建军团，AI不会刷出海军军团。[NEWLINE]13.海军和陆军的克制系数（包括精准晋升，除了特战对民兵）系数减半。[NEWLINE]14.陆军游猎造价减少至70%。[NEWLINE]15.石工坊移除无法在平原地形建造的限制。[NEWLINE]16.统一所有意识形态以外的政策文本风格，使其更加简洁明了。[NEWLINE]17.增加大量接口[NEWLINE][NEWLINE]六.单位模型调整[NEWLINE]1.斯巴达300勇士模型替换；[NEWLINE]2.弓骑兵模型替换；[NEWLINE]3.重炮模型替换；[NEWLINE]4.动员兵模型替换；[NEWLINE]5.现代民兵模型替换；[NEWLINE]6.护卫舰模型替换；[NEWLINE]7.摩托化步兵模型替换；[NEWLINE]8.核动力航母模型替换；[NEWLINE]9.超级核动力航母模型替换；[NEWLINE]10.主战坦克模型替换；[NEWLINE]11.导弹动效删除；[NEWLINE][NEWLINE]SP 8.0 更新 (2023.2.2)[NEWLINE]1. 修复了未采用自主中二（共和政体）也可获得效果的问题。[NEWLINE]2. 增加了葡萄牙商站的商路过境收益的文本描述。[NEWLINE]3. 为迦太基内港的文本增加军事建筑标志。[NEWLINE]4. 修复了海事左一（海上设施）导致鱼类养殖无法与渔船相邻修建的问题。[NEWLINE]5. 自主右一（精英政治）现在对修建国家奇观也有效。[NEWLINE]6. 修复了赞助左一（炮舰外交）政策产出提示消息总是在首都弹出的问题。[NEWLINE][NEWLINE]SP 8.0 更新 (2023.2.11)[NEWLINE]1.自主开门效果加强，各级腐败距离+x[NEWLINE]2.使用Release版本dll[NEWLINE][NEWLINE]SP 8.0 更新 (2023.2.14)[NEWLINE]1.修复平民也会显示组建军团按钮的bug[NEWLINE]2.组建军团按钮描述中增加剩余可组建军团和集团军数量的提示[NEWLINE]3.自主精英政治加强，现在对于建造移民也有效[NEWLINE]4.中华园林城市规模加成削弱[NEWLINE]5.商路面板增加文化显示</Text>
+			<Text>SP 8.0 更新 (2023.2.1)[NEWLINE]一.政策调整[NEWLINE]1.传统政策：左二寡头政体首都加4锤回调[NEWLINE]2.传统政策：右一绅缙阶层首都加4粮回调[NEWLINE]3.传统政策：右一绅缙阶层加强，梯田、圩田、卡斯巴哈、蹄皮帐篷+1粮食。[NEWLINE]4.传统政策：中二郡县制度首都加4文化回调[NEWLINE][NEWLINE]5.自主政策：左一集体统治加强，进入启蒙时代后，训练移民的速度额外增加+50%，国内移民进入城市不会清空粮食积累。[NEWLINE]6.自主政策：中一公民制度加强，新建城市获得一次性的25产能（标准速度下）。[NEWLINE]7.自主政策：右一精英政治加强，城市建造完成建筑或国家奇观后（购买无效），获得一次性的科研、文化产出（数值相当于建筑产能（随速度变化）的10%）。[NEWLINE]8.自主政策：左二地方分权，修复驻军免维护费不生效的bug。[NEWLINE]9.自主政策：中二共和政体加强，每座城市+1%全局粮食和产能加成。[NEWLINE]10.自主政策：左三权利法案重做，专家建筑的每个专家槽提供1点对应的基础产出（按默认建筑算），市政厅维护费减半。[NEWLINE][NEWLINE]11.荣誉政策：左一胡服骑射加强，重骑兵和装甲单位攻击时造成的伤害固定+5。[NEWLINE]12.荣誉政策：中二军事操练加强，攻城单位和空军单位对城市额外造成相当于10%城市最大生命值的伤害。陆军远程与游猎单位对单位造成伤害固定+5。[NEWLINE]13.荣誉政策：右二尚武精神加强，攻占城市赠送法院（需要数学，有ub会赠送ub）。[NEWLINE][NEWLINE]14.赞助政策：左一炮舰外交加强，勒索城邦的军事分数影响翻倍，勒索城邦消耗的影响力下降到1/4，可为最近的城市提供城邦一回合的粮食、产能、文化和科研。[NEWLINE]15.赞助政策：中一领事制度加强，完成城邦任务时获得一次性的文化奖励（=任务影响力*（2+每个时代（远古为0，古典为1，依此类推））/ 2）。[NEWLINE]16.赞助政策：右一商人公会加强，连接城邦的商路提供相当于城邦10%的科研和文化产出。[NEWLINE][NEWLINE]17.商业政策：左二贸易保护的道路/铁路维护费-50%效果移至左一大篷车队[NEWLINE]18.商业政策：左二贸易保护的爱国王日+3本地笑脸效果移至中二消费主义[NEWLINE]19.商业政策：左二贸易保护新增效果，国内商路可为目的地城市提供科研和文化，数值相当于5%起始城市的产出。[NEWLINE]20.商业政策：右二重商主义加强，充足商品的增益buff+20%（也改变上限，采用政策后上限为60%）。[NEWLINE][NEWLINE]21.海事政策：海事开门新增效果，所有海军单位无需导航即可进入大洋。[NEWLINE]22.海事政策：左一海事设施，新增海上设施修建速度+50%。[NEWLINE]23.海事政策：中一商船舰队，新增效果：可使用信仰购买商船，标准速度下500信仰。[NEWLINE]24.海事政策：左二航海学校训练远洋海军提供文化的效果移至右二航海学校。[NEWLINE]25.海事政策：左二航海学校调整，灯塔、港口、码头分别提供3%科研和产能；海运码头、船坞分别提供5%科研和产能。新增效果：灯塔、港口、码头、海运码头、船坞+4金钱。[NEWLINE][NEWLINE]二.文明调整[NEWLINE]1.迦太基UA加强，每位专家改为+2锤。[NEWLINE]2.迦太基UW迦太基集市加强，建造花费从(100+30*城市数量)锤下调到(60+30*城市数量)（同大竞技场），仅需本城拥有马戏团；若开启商业政策，购买打折再加5%，若开启海事政策，海军单位+10%战斗力。[NEWLINE]3.迦太基UB内港加强：前置不需要灯塔。改为替代码头，删除原港口的属性，在码头的基础上:[NEWLINE]a.后移至航海解锁[NEWLINE]b.半价[NEWLINE]c.可通过水域建立城市连接[NEWLINE]d.本城海军单位+15经验[NEWLINE]e.每4人口+1金钱[NEWLINE]f.提供一个工程师槽[NEWLINE]4.桑海UB石油公司加强：工业化解锁；所需产能从450降至300。[NEWLINE]5.桑海UU远征舰队加强，基础移动从6提升至8，不可继承，额外获得补给1-2级。[NEWLINE]6.葡萄牙UB商站加强：为本城奢侈资源和环礁+1产能（同灯塔），免维护费，所需产能从35下降至25，商船经过拥有商站的城市地块时，获得金钱=5*(2+时代)。[NEWLINE]7.葡萄牙UU拿乌加强：移动力+2；目前出售异国商品的次数为2，新增能力，当位于拥有商站的城市并且满移动力时，可以补充一次异国商品，上限为2。[NEWLINE]8.日本UU武士改成替代长剑并将名字改为旗本武士[NEWLINE]a.产能需求和资源需求同长剑[NEWLINE]b.保留特战单位3移动、无视地形的属性[NEWLINE]c.可以建立道场[NEWLINE]d.夹击加成+5%（可继承）。[NEWLINE]e.消灭敌人时获得相当于单位战斗力50%的文化（不可继承）。[NEWLINE]f.航空过期[NEWLINE]9.中国园林的+1本地快乐改成+2全局快乐，免维护费。每一个中国园林为城市规模提供加成（仍然保留减全局不满效果）：[NEWLINE]a.1-25人口的城市，每个城市规模+1粮食和+1产能和+1黄金时代点。[NEWLINE]b.26人口以上的城市：每提升一个城市规模，+1科研和+1文化。[NEWLINE]10.肖松尼UU探路者删除，肖松尼的普通侦察兵拥有土著语言晋升。[NEWLINE]11.肖松尼新增UI，“野兽驯养”，火药解锁，不能在沙漠、雪地和已有资源地块建造，建造花费同种树，不能相邻建造，建成后，本地块随机获得松露、毛皮、野牛、野鹿和象牙资源中的一种。[NEWLINE]12.肖松尼UB猎场加强，城市所有的松露、毛皮、野牛、野鹿和象牙资源+1食物、+2产能、+1金。[NEWLINE]13.希腊UA加强：每一个同盟城邦为单位提供+3%战斗力，最高为30%。[NEWLINE]14.希腊UB加强：每一个奥林匹克竞技场能使对城邦的基准影响力上升1，最大为20。[NEWLINE]15.阿兹特克UU海军陆战队删除。不论文明，普通海军陆战队及之后的特战单位拥有原”防暴部队“晋升。[NEWLINE]16.阿兹特克新增UW: 休伊神庙，替代圣殿，在普通圣殿的基础上：[NEWLINE]a.允许使用信仰购买美洲战士和雄鹰战士[NEWLINE]b.本城建造的陆军单位+15经验[NEWLINE]c.可将军事单位移动到本城献祭，获得相当于其战斗力300%的信仰和文化。该单位有20%的概率存活，并且获得晋升【战神齐洛波奇特利之力】，+50生命值上限，战斗力+10%。[NEWLINE]d.不需要所有城市建成大庙。[NEWLINE]17.阿兹特克雄鹰战士加强：自带猎杀1-2级晋升。[NEWLINE]18.印尼UA新增效果，每种多余奢侈（当前拥有的数量&gt;=2）可+5%完成城邦任务的影响力，最高为40%。[NEWLINE]19.德国UA优化，加成效果立刻生效，同时更加流畅[NEWLINE]20.德国UU虎式直升机更换为双薪剑士，属性同长剑，对同格单位可造成100%穿透伤害（可继承），消灭敌人时获得相当于单位战斗力50%的金钱（不可继承）。[NEWLINE][NEWLINE]三.专家和伟人[NEWLINE]1.科学家科研产出从+4改为+3。[NEWLINE]2.烧大科学家的回合数从4下降至2。[NEWLINE]3.学院为相邻改良设施+1科研，为烧大科提供+5%加成。[NEWLINE]4.圣地为相邻改良设施+1信仰。[NEWLINE]5.锻造厂为相邻改良设施+1锤。[NEWLINE]6.海关为相邻改良设施+3金币。[NEWLINE]7.工程师提供+2电力。(研发电力科技后)[NEWLINE]8.文化专家的文化产出从+3改为+4。[NEWLINE]9.每一级文化基金会为文化专家+2文化，-2金。[NEWLINE]10.文化杰作可提供2%全局文化和魅力，每个文化杰作可增强10%的大文强度。[NEWLINE]11.大商业家、大工程师、大科学家独立计算阈值。[NEWLINE][NEWLINE]五.其他调整[NEWLINE]1.研发炸药后可在一回合内毁灭城市。[NEWLINE]2.修复铁器+25%工人速率未生效的bug。[NEWLINE]3.开局新增选项，开启赠送民兵单位，同时默认情况下不允许赠送城邦民兵[NEWLINE]4.绿洲可建造贸易站和农场。[NEWLINE]5.内运商路的粮锤基础产出受到出发城市的加成，出发城市的每25点粮/锤，为目的城市+1基础粮/锤。[NEWLINE]6.在丛林上建城可获得一次性产能。[NEWLINE]7.修改单位克制的实现方式，使用晋升对晋升的加成。[NEWLINE]8.战斗预测UI正确显示攻击者造成的超过自身最大生命值的伤害，或是受到的超过敌方最大生命值的伤害。[NEWLINE]9.建筑UI显示建筑带来的政策阈值变化。[NEWLINE]10.支持已损失生命值&gt;100的单位正常进行战斗。[NEWLINE]11.支持多个工人在同一地块上同时工作，在单人模式下，任意工人完成工作后将尝试唤醒同地块上的其它工人（不需要再取消工人任务后选择下一个工人工作）[NEWLINE]12.海军不能组建军团，AI不会刷出海军军团。[NEWLINE]13.海军和陆军的克制系数（包括精准晋升，除了特战对民兵）系数减半。[NEWLINE]14.陆军游猎造价减少至70%。[NEWLINE]15.石工坊移除无法在平原地形建造的限制。[NEWLINE]16.统一所有意识形态以外的政策文本风格，使其更加简洁明了。[NEWLINE]17.增加大量接口[NEWLINE][NEWLINE]六.单位模型调整[NEWLINE]1.斯巴达300勇士模型替换；[NEWLINE]2.弓骑兵模型替换；[NEWLINE]3.重炮模型替换；[NEWLINE]4.动员兵模型替换；[NEWLINE]5.现代民兵模型替换；[NEWLINE]6.护卫舰模型替换；[NEWLINE]7.摩托化步兵模型替换；[NEWLINE]8.核动力航母模型替换；[NEWLINE]9.超级核动力航母模型替换；[NEWLINE]10.主战坦克模型替换；[NEWLINE]11.导弹动效删除；[NEWLINE][NEWLINE]SP 8.0 更新 (2023.2.2)[NEWLINE]1. 修复了未采用自主中二（共和政体）也可获得效果的问题。[NEWLINE]2. 增加了葡萄牙商站的商路过境收益的文本描述。[NEWLINE]3. 为迦太基内港的文本增加军事建筑标志。[NEWLINE]4. 修复了海事左一（海上设施）导致鱼类养殖无法与渔船相邻修建的问题。[NEWLINE]5. 自主右一（精英政治）现在对修建国家奇观也有效。[NEWLINE]6. 修复了赞助左一（炮舰外交）政策产出提示消息总是在首都弹出的问题。[NEWLINE][NEWLINE]SP 8.0 更新 (2023.2.11)[NEWLINE]1.自主开门效果加强，各级管理成本的距离门槛+x[NEWLINE]2.使用Release版本dll[NEWLINE][NEWLINE]SP 8.0 更新 (2023.2.14)[NEWLINE]1.修复平民也会显示组建军团按钮的bug[NEWLINE]2.组建军团按钮描述中增加剩余可组建军团和集团军数量的提示[NEWLINE]3.自主精英政治加强，现在对于建造移民也有效[NEWLINE]4.中华园林城市规模加成削弱[NEWLINE]5.商路面板增加文化显示</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V9_0">
 			<Text>SP 9.0 更新</Text>
@@ -18276,19 +18275,19 @@
 			<Text>SP 9.2 更新</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V9_2_HELP">
-			<Text>2023.7.27[NEWLINE]1.腐败效果内置dll并增加腐败分数显示，删除关闭腐败的开关[NEWLINE]2.自主右三效果内置dll[NEWLINE]3.优化dll获取文化的代码，并修复部分文化接口可能无效的问题[NEWLINE]4.优化dll获取魅力的代码[NEWLINE]5.优化dll统计建筑数量的代码[NEWLINE]6.删除记录模式[NEWLINE][NEWLINE]7.祖鲁伊扎卡获得文化削弱[NEWLINE]8.自主开门的距离增加改为腐败分数-15% (一级城市范围大致不变)[NEWLINE]9.新增神系智慧女神：城市+1科研+1大科学家点数，首都效果加倍[NEWLINE]10.神系隧明天火新增城市+1大工程师点数[NEWLINE]11.神系神灵之碑新增首都+1文化[NEWLINE]12.神系神话君王新增首都+1锤子粮食[NEWLINE]13.神系-祖先崇拜去除奇观加成的时代限制[NEWLINE]14.创立者信条宗教科学新增圣城+2大科学家点数[NEWLINE]15.创立者信条葬礼仪式新增全国城市+3黄金时代点数，同时修正全局快乐的文本描述[NEWLINE]16.创立者信条至高教皇新增城邦影响力恢复速率+300%[NEWLINE]17.替换掷矛突击、乌尔班大炮、移动无视地形、战神齐洛波奇特利之力、首都加成、猎杀残敌的图标[NEWLINE]18.核电站、核电扩容机组都改为消耗1铀，同时核电扩容机组可以建造在任何沿水城市(海、河、湖)[NEWLINE]19.肖肖尼的野兽驯养要求临近淡水，Tipi可以开发野兽资源[NEWLINE]20.增加了城市面板中杰作数量对全局文化魅力加成的描述[NEWLINE]21.大军（陆/海）免疫溅射和穿透[NEWLINE]22.世界议会新增议案：冷战-无法与非同一意识形态的文明以及非结盟城邦建立国际商路。已结盟的城邦影响力不会衰退。[NEWLINE][NEWLINE]23.精英狙击手自带破阵1-2级，免疫穿透溅射[NEWLINE]24.火星车项目和单位降价至原75%。基础属性：攻击距离4环，移动力1，无须架设，仍然自带间接火力。不再拥有覆盖火力晋升，改为火星车特色晋升，有独特升级线：[NEWLINE]【火星车】- 基础晋升：一环40%溅射，50%穿透（不限同格单位数量，下同）,溅射、穿透单位提供+1XP[NEWLINE]【铳筒1级】：1环30%溅射[NEWLINE]【铳筒2级】：1、2环20%溅射[NEWLINE]【铳筒3级】：1、2、3环10%溅射[NEWLINE]【神箭机1级】：+25%穿透，若目标单位生命值&lt;50，造成弹幕效果[NEWLINE]【神箭机2级】：+25%穿透，若目标单位生命值&lt;50，造成破阵效果[NEWLINE]【神箭机3级】：+25%穿透，若目标单位生命值&lt;50，造成补给丧失效果[NEWLINE]25.移除铁道跑和火箭炮的远程攻击准备[NEWLINE][NEWLINE]26.删除ai刷晋升代码，改为经验加成，大体强度不变（等待测试），解决刷错误/删除晋升的问题[NEWLINE]27.替换城邦屏蔽建筑的代码，并修复部分奇观没有屏蔽的问题[NEWLINE]28.修复城市面板建筑列表的一个报错[NEWLINE]29.修复印加梯田不计算临近的山脉城市额外产出的问题[NEWLINE]30.修复只拥有神系的城市在虔信开门后可能获得双倍信条效果的问题[NEWLINE]31.修复交换城市地块导致锁定人口失效的问题[NEWLINE]32.修复自主地方分权单位数量可能计算错误的问题[NEWLINE]33.修复双击火药步兵第一轮远程攻击杀敌后失去所有移动力的问题[NEWLINE]34.修正城市面板中的魅力来源统计，将国际影响移至顶部UI[NEWLINE]35.增加顶部科研UI的资源加成提示[NEWLINE]36.地块浮动信息显示地块坐标，当浮动信息延迟为0时，隐藏右下角地块信息UI[NEWLINE]37.减少国际移民要求，大致为7.0三倍，但仍然默认关闭</Text>
+			<Text>2023.7.27[NEWLINE]1.将管理成本机制移入DLL，新增点数显示，移除关闭该机制的开关[NEWLINE]2.自主右三效果内置dll[NEWLINE]3.优化dll获取文化的代码，并修复部分文化接口可能无效的问题[NEWLINE]4.优化dll获取魅力的代码[NEWLINE]5.优化dll统计建筑数量的代码[NEWLINE]6.删除记录模式[NEWLINE][NEWLINE]7.祖鲁伊扎卡获得文化削弱[NEWLINE]8.自主开门的距离增加改为管理成本-15% (一级城市范围大致不变)[NEWLINE]9.新增神系智慧女神：城市+1科研+1大科学家点数，首都效果加倍[NEWLINE]10.神系隧明天火新增城市+1大工程师点数[NEWLINE]11.神系神灵之碑新增首都+1文化[NEWLINE]12.神系神话君王新增首都+1锤子粮食[NEWLINE]13.神系-祖先崇拜去除奇观加成的时代限制[NEWLINE]14.创立者信条宗教科学新增圣城+2大科学家点数[NEWLINE]15.创立者信条葬礼仪式新增全国城市+3黄金时代点数，同时修正全局快乐的文本描述[NEWLINE]16.创立者信条至高教皇新增城邦影响力恢复速率+300%[NEWLINE]17.替换掷矛突击、乌尔班大炮、移动无视地形、战神齐洛波奇特利之力、首都加成、猎杀残敌的图标[NEWLINE]18.核电站、核电扩容机组都改为消耗1铀，同时核电扩容机组可以建造在任何沿水城市(海、河、湖)[NEWLINE]19.肖肖尼的野兽驯养要求临近淡水，Tipi可以开发野兽资源[NEWLINE]20.增加了城市面板中杰作数量对全局文化魅力加成的描述[NEWLINE]21.大军（陆/海）免疫溅射和穿透[NEWLINE]22.世界议会新增议案：冷战-无法与非同一意识形态的文明以及非结盟城邦建立国际商路。已结盟的城邦影响力不会衰退。[NEWLINE][NEWLINE]23.精英狙击手自带破阵1-2级，免疫穿透溅射[NEWLINE]24.火星车项目和单位降价至原75%。基础属性：攻击距离4环，移动力1，无须架设，仍然自带间接火力。不再拥有覆盖火力晋升，改为火星车特色晋升，有独特升级线：[NEWLINE]【火星车】- 基础晋升：一环40%溅射，50%穿透（不限同格单位数量，下同）,溅射、穿透单位提供+1XP[NEWLINE]【铳筒1级】：1环30%溅射[NEWLINE]【铳筒2级】：1、2环20%溅射[NEWLINE]【铳筒3级】：1、2、3环10%溅射[NEWLINE]【神箭机1级】：+25%穿透，若目标单位生命值&lt;50，造成弹幕效果[NEWLINE]【神箭机2级】：+25%穿透，若目标单位生命值&lt;50，造成破阵效果[NEWLINE]【神箭机3级】：+25%穿透，若目标单位生命值&lt;50，造成补给丧失效果[NEWLINE]25.移除铁道跑和火箭炮的远程攻击准备[NEWLINE][NEWLINE]26.删除ai刷晋升代码，改为经验加成，大体强度不变（等待测试），解决刷错误/删除晋升的问题[NEWLINE]27.替换城邦屏蔽建筑的代码，并修复部分奇观没有屏蔽的问题[NEWLINE]28.修复城市面板建筑列表的一个报错[NEWLINE]29.修复印加梯田不计算临近的山脉城市额外产出的问题[NEWLINE]30.修复只拥有神系的城市在虔信开门后可能获得双倍信条效果的问题[NEWLINE]31.修复交换城市地块导致锁定人口失效的问题[NEWLINE]32.修复自主地方分权单位数量可能计算错误的问题[NEWLINE]33.修复双击火药步兵第一轮远程攻击杀敌后失去所有移动力的问题[NEWLINE]34.修正城市面板中的魅力来源统计，将国际影响移至顶部UI[NEWLINE]35.增加顶部科研UI的资源加成提示[NEWLINE]36.地块浮动信息显示地块坐标，当浮动信息延迟为0时，隐藏右下角地块信息UI[NEWLINE]37.减少国际移民要求，大致为7.0三倍，但仍然默认关闭</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V9_3">
 			<Text>SP 9.3 更新</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V9_3_HELP">
-			<Text>2023.9.10[NEWLINE]1.删除下列假建筑/政策并使用dll接口更加高效地实现效果：[NEWLINE]勃兰登堡门、英雄史诗、鹿特丹港、新天鹅堡、国家大剧院、国家广播电台、东方明珠塔假建筑、[NEWLINE]中国、西班牙、祖鲁UA、法国UA、阿拉伯大仙假建筑、[NEWLINE]教法社会、政策增加商路、航天先驱、艺术伦理、传统关门、文化大GM、创业精神、警察国家、经院哲学假建筑、[NEWLINE]地下教会假建筑、神圣历法假政策[NEWLINE]2.修复玛雅伟人在伯克历&gt;8后就能重复选择的问题，并恢复大仙可选[NEWLINE]3.使用TNL的城市UI，并整合sp7.0-9.2的更改以及SP的城市侧重、全局指令[NEWLINE]4.进一步完善城市面板的基础产出来源显示[NEWLINE]5.使用强权的帮助信息UI，以更加详细地显示单位和建筑效果[NEWLINE]6.友谊声明到期后新增红字提示[NEWLINE]7.允许使用define定义人口增长提示的最大人口数，通过手动update值MAX_POPULATION_INCREASE_NOTIOFACATION即可设置[NEWLINE]8.种植丛林提前到青霉素，且造价下降1/5[NEWLINE]9.限制每种绿水海军数量为10[NEWLINE]10.ai刷堡垒不会错误清除地貌，同时修复ai不能刷海上堡垒的bug[NEWLINE]11.文化大GM替换为科学社会主义，效果不变[NEWLINE]12.独裁二级-警察国家效果更改:法院、治安署、审计署、警察局和地检署+3本地快乐。建造这些建筑+200%产能积累。[NEWLINE]13.秩序二级-移民安置:删除余粮加成描述（没有效果），隐藏效果移民不满+200%改为-100%并增加描述[NEWLINE]14.开启外交关系的数字提示[NEWLINE]15.新增沿海建筑显示要求的最小海域大小[NEWLINE][NEWLINE]16.印加掷石手改为替代复合弓，造价更低(65-&gt;50)，新增自带晋升滚滚落石:一环+15%溅射伤害[NEWLINE]17.诸葛弩自带机动能力[NEWLINE]18.法国UA增强:[NEWLINE]a.新增效果首次征服主要文明的原始首都后，获得一条免费的社会政策，并向所有已谋面文明传播一次性的旅游产出。[NEWLINE]b.原杰作魅力加成实际效果为+50%，修正为真正+1基础魅力[NEWLINE]19.匈人增强:[NEWLINE]a.UA新增效果:焚毁城市时每减少1人口位于该城市地块的己方单位+2最大生命值，上限150，升级可继承。[NEWLINE]b.UU骑射手:每杀死一个敌军单位，基础近战和远程战斗力+2[NEWLINE]（战斗力加成可继承，但是升级后不能再增长）。[NEWLINE]20.阿拉伯的绿洲加成开发后也有效[NEWLINE]21.易洛魁莫霍克战士解锁提前到火药[NEWLINE]22.印尼UA参数调整:+5%-&gt;10%,上限40%-&gt;100%[NEWLINE]23.桑海UA加强:沿河城市-200离心倾向(相当于两格)[NEWLINE][NEWLINE]24.在坐标信息中新增两个参数，第三个坐标表示地块"高度"(seeFromLevel)，第四个表示"视野穿越高度"(SeeThroughLevel)(当单位所在地块的高度大于目标地块中间地块的视野穿越高度时，目标地块可见/可远程攻击)[NEWLINE]25.删除ai作弊晋升的侦察属性以避免ai跨障碍攻击，同时空中侦察由一回合刷新一次改为移动即刷新，目前侦察属性仅企业号晋升“飞驰的幽灵”以及黑鸟晋升“空中侦察”拥有，与持有该属性的单位同格远程攻击可以无视障碍（相当于带上间接火力）[NEWLINE]26.优化部分代码[NEWLINE]27.修正一些文本错误:风力发电站、芭蕾舞剧院等[NEWLINE]28.给SP增加远古奇观DLC的前置依赖[NEWLINE][NEWLINE]2023.9.11[NEWLINE]1.修复合并军团后匈人的单位特殊属性可能消失的问题，同时合并军团匈人单位的独有属性会叠加(但血量不会超过150的上限)[NEWLINE]2.现在合并军团只允许同格有两个单位的时候显示（两个相同类型军事单位单位或者一个大军一个军事单位），同时部分原因导致不能合成军团时增加提示，升级军团固定保留选择的那一个军事单位[NEWLINE]3.提高军团模式下兵工厂和军事基地提供的军团集团军名额，现为1 2 3[NEWLINE][NEWLINE]2023.9.13[NEWLINE]1.允许交换城市地块同时切换所属地块得链接城市[NEWLINE][NEWLINE]2023.9.18[NEWLINE]1.修复乌尔班大炮晋升陆军远程也能获得的问题[NEWLINE]2.修正磨坊的简体中文数值描述[NEWLINE]3.修复新城建立后旧城地块被切换可能导致旧城人口锁不住的问题[NEWLINE]4.修复烧城可能导致城市人口负几百的问题[NEWLINE]5.修复堡垒升级的当回合设施丢失的问题[NEWLINE]6.修复sp顶部栏中兵力资源详情可用兵力显示负数的问题[NEWLINE][NEWLINE]2023.9.19[NEWLINE]1.修复战斗增加基础力接口对于移动消灭平民/空军单位也有效的问题[NEWLINE][NEWLINE]2023.9.30[NEWLINE]1.修复伟人可以给平民合成军团以及读档后能合成军团的单位面板崩溃的问题</Text>
+			<Text>2023.9.10[NEWLINE]1.删除下列假建筑/政策并使用dll接口更加高效地实现效果：[NEWLINE]勃兰登堡门、英雄史诗、鹿特丹港、新天鹅堡、国家大剧院、国家广播电台、东方明珠塔假建筑、[NEWLINE]中国、西班牙、祖鲁UA、法国UA、阿拉伯大仙假建筑、[NEWLINE]教法社会、政策增加商路、航天先驱、艺术伦理、传统关门、文化大GM、创业精神、警察国家、经院哲学假建筑、[NEWLINE]地下教会假建筑、神圣历法假政策[NEWLINE]2.修复玛雅伟人在伯克历&gt;8后就能重复选择的问题，并恢复大仙可选[NEWLINE]3.使用TNL的城市UI，并整合sp7.0-9.2的更改以及SP的城市侧重、全局指令[NEWLINE]4.进一步完善城市面板的基础产出来源显示[NEWLINE]5.使用强权的帮助信息UI，以更加详细地显示单位和建筑效果[NEWLINE]6.友谊声明到期后新增红字提示[NEWLINE]7.允许使用define定义人口增长提示的最大人口数，通过手动update值MAX_POPULATION_INCREASE_NOTIOFACATION即可设置[NEWLINE]8.种植丛林提前到青霉素，且造价下降1/5[NEWLINE]9.限制每种绿水海军数量为10[NEWLINE]10.ai刷堡垒不会错误清除地貌，同时修复ai不能刷海上堡垒的bug[NEWLINE]11.文化大GM替换为科学社会主义，效果不变[NEWLINE]12.独裁二级-警察国家效果更改:法院、治安署、审计署、警察局和地检署+3本地快乐。建造这些建筑+200%产能积累。[NEWLINE]13.秩序二级-移民安置:删除余粮加成描述（没有效果），隐藏效果移民不满+200%改为-100%并增加描述[NEWLINE]14.开启外交关系的数字提示[NEWLINE]15.新增沿海建筑显示要求的最小海域大小[NEWLINE][NEWLINE]16.印加掷石手改为替代复合弓，造价更低(65-&gt;50)，新增自带晋升滚滚落石:一环+15%溅射伤害[NEWLINE]17.诸葛弩自带机动能力[NEWLINE]18.法国UA增强:[NEWLINE]a.新增效果首次征服主要文明的原始首都后，获得一条免费的社会政策，并向所有已谋面文明传播一次性的旅游产出。[NEWLINE]b.原杰作魅力加成实际效果为+50%，修正为真正+1基础魅力[NEWLINE]19.匈人增强:[NEWLINE]a.UA新增效果:焚毁城市时每减少1人口位于该城市地块的己方单位+2最大生命值，上限150，升级可继承。[NEWLINE]b.UU骑射手:每杀死一个敌军单位，基础近战和远程战斗力+2[NEWLINE]（战斗力加成可继承，但是升级后不能再增长）。[NEWLINE]20.阿拉伯的绿洲加成开发后也有效[NEWLINE]21.易洛魁莫霍克战士解锁提前到火药[NEWLINE]22.印尼UA参数调整:+5%-&gt;10%,上限40%-&gt;100%[NEWLINE]23.桑海UA加强:沿河城市-200管理成本(相当于两格)[NEWLINE][NEWLINE]24.在坐标信息中新增两个参数，第三个坐标表示地块"高度"(seeFromLevel)，第四个表示"视野穿越高度"(SeeThroughLevel)(当单位所在地块的高度大于目标地块中间地块的视野穿越高度时，目标地块可见/可远程攻击)[NEWLINE]25.删除ai作弊晋升的侦察属性以避免ai跨障碍攻击，同时空中侦察由一回合刷新一次改为移动即刷新，目前侦察属性仅企业号晋升“飞驰的幽灵”以及黑鸟晋升“空中侦察”拥有，与持有该属性的单位同格远程攻击可以无视障碍（相当于带上间接火力）[NEWLINE]26.优化部分代码[NEWLINE]27.修正一些文本错误:风力发电站、芭蕾舞剧院等[NEWLINE]28.给SP增加远古奇观DLC的前置依赖[NEWLINE][NEWLINE]2023.9.11[NEWLINE]1.修复合并军团后匈人的单位特殊属性可能消失的问题，同时合并军团匈人单位的独有属性会叠加(但血量不会超过150的上限)[NEWLINE]2.现在合并军团只允许同格有两个单位的时候显示（两个相同类型军事单位单位或者一个大军一个军事单位），同时部分原因导致不能合成军团时增加提示，升级军团固定保留选择的那一个军事单位[NEWLINE]3.提高军团模式下兵工厂和军事基地提供的军团集团军名额，现为1 2 3[NEWLINE][NEWLINE]2023.9.13[NEWLINE]1.允许交换城市地块同时切换所属地块得链接城市[NEWLINE][NEWLINE]2023.9.18[NEWLINE]1.修复乌尔班大炮晋升陆军远程也能获得的问题[NEWLINE]2.修正磨坊的简体中文数值描述[NEWLINE]3.修复新城建立后旧城地块被切换可能导致旧城人口锁不住的问题[NEWLINE]4.修复烧城可能导致城市人口负几百的问题[NEWLINE]5.修复堡垒升级的当回合设施丢失的问题[NEWLINE]6.修复sp顶部栏中兵力资源详情可用兵力显示负数的问题[NEWLINE][NEWLINE]2023.9.19[NEWLINE]1.修复战斗增加基础力接口对于移动消灭平民/空军单位也有效的问题[NEWLINE][NEWLINE]2023.9.30[NEWLINE]1.修复伟人可以给平民合成军团以及读档后能合成军团的单位面板崩溃的问题</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V9_4">
 			<Text>SP 9.4 更新</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V9_4_HELP">
-			<Text>2023.10.18[NEWLINE]V9.4[NEWLINE]1.删除一些废弃建筑（如腓尼基商会和弃用的冶铁坊假建筑）[NEWLINE]2.中国:[NEWLINE]a.UA重做：黄金时代加成删除，改为黄金时代中，涨人口所需粮食阈值-20%，研花费-20%（同其他因素叠乘，如游戏速度），消除由城市数量带来的科研阈值增长[NEWLINE]b.UB造纸坊新增效果：每一个造纸坊-2%建造单位、建筑、项目花费（同其他因素叠乘），这一项的上限是-50%。[NEWLINE]c.UB中国园林：删除+2全局快乐[NEWLINE]d.UU诸葛弩：额外加一移动力调整为+0.25[NEWLINE][NEWLINE]3.桑海UB重做：删除石油公司新增旺加拉集市(Wangara Entrepot)：替代市场，本地商业家+3金钱，每个旺加拉集市建成获得150金币（标速下），增加2点所有陆地商路基础金[NEWLINE]4.修复匈人亚述的攻城U不能获得荣誉中二晋升的问题[NEWLINE][NEWLINE]5.移除重装步兵的复杂地形25%加成[NEWLINE]6.狙击手自带杀敌+3远程力、远程攻击时额外获得3点经验[NEWLINE]7.鹦鹉螺号自带侦察晋升线[NEWLINE]8.远程单位对开阔敌军+25%攻击力[NEWLINE]9.远程单位所在地块每一点超出目标地块高度获得25%加成，至多50%[NEWLINE]10.为核火炮添加海运能力[NEWLINE]11.所有堡垒删除军团/集团军晋升，单位血量调整为100、200、300（和之前保持一致），新增境内作战+25%战斗力，修复境外作战减成无效的问题，数值调整为-25%，删除拥有防御加成的描述[NEWLINE]12.末日机甲删除军团/集团军晋升，血量调整为400，攻击/防御时额外获得7/5点经验，自带5格视野[NEWLINE]13.单兵核武不允许近战，同时dll允许Suicide对远程攻击生效[NEWLINE]14.离子炮效果整合进dll，同时离子炮伤害不再对平民生效、人造意志不免疫[NEWLINE]15.弹幕、破阵、重炮、近战、神机箭的固定血量全部变更为百分比，删除攻坚、破阵、重炮三级的注释代码[NEWLINE][NEWLINE]16.新增神系商贾信使：象牙、松露、毛皮+2金钱、+2黄金时代点数[NEWLINE]17.口头传说新增：染料+1文化[NEWLINE][NEWLINE]18.赞助-经院哲学系数调整为33%[NEWLINE]19.自主左二重做：删除驻军效果，所有城市+4文化、+1快乐[NEWLINE]20.自主中二：食物改为+4[NEWLINE]21.自主左三：新增每座城市+1全局科研金钱[NEWLINE][NEWLINE]22.城邦扩地最大为5格[NEWLINE]23.科技顶部栏显示RA信息[NEWLINE]24.引入强权的科技帮助信息UI，并增加部分效果显示、优化加载[NEWLINE]25.修正商品电力的debuff公式，百科增加人力商品电力资源的具体公式描述[NEWLINE]26.在外交交易面板中新增城市交易的限制提示，同时给外交信息增加一些划分线[NEWLINE]27.补上过去删除的商品电力人力缺乏提示(商品电力每回合仅一次)，商品电力缺乏时会显示全国负面buff数值[NEWLINE]28.占领一座可以夷平和解放的城市，弹窗优先显示“查看城市”并替代原来的“摧毁城市”[NEWLINE][NEWLINE]29.删除建城动画、优化了autoplay下的游戏运行和地块显示[NEWLINE][NEWLINE]30.军团模式内置DLL：[NEWLINE]a.现在兵力以及军团/集团军名额动态刷新[NEWLINE]b.删除旧兵力惩罚，改为兵力不足时无法购买/建造军事单位（城市建造面板有提示）、无法在战斗中捕获军事单位，兵力&lt;0仍然会删除新单位[NEWLINE]c.军团规模参数变化，默认情况下为100%、低50%、高150%，现在基础兵力为24、每个城市规模提供4，兵工厂提供2军团名额、军事基地提供2军团、集团军名额，基数都会受到规模参数影响[NEWLINE]d.顶部栏在兵力不足时新增提示，效果类似补给上限[NEWLINE]e.再次修复现有合成军团按钮的bug[NEWLINE][NEWLINE]31.删除国际移民的11个假建筑并使用dll内置计数变量，国际移民参数再次下调至现在的2/3，仍然保持默认关闭[NEWLINE]32.优化建筑的NullifyInfluenceModifier接口，同时新增政策同效果接口，删除独裁个人崇拜假建筑并用新接口替代，对外影响中新增提示对方无视科技加成[NEWLINE][NEWLINE]2023.10.19[NEWLINE]1.修复自主右一建造建筑后产能按照基础花费计算而非真实花费计算的问题[NEWLINE]2.再次修复城邦赠送单位的接口[NEWLINE][NEWLINE]2023.10.23[NEWLINE]1.修复ai扩地警告到期后自动续期一个同意周期的问题[NEWLINE]2.修复小镇也提供兵力的问题[NEWLINE]3.新增建城腐败预览：可建立城市时，建城按钮显示在该地块建立城市的预计腐败分数和市政厅等级[NEWLINE][NEWLINE]2023.10.25[NEWLINE]1.在建筑帮助信息UI上屏蔽ai特有政策加成[NEWLINE]2.优化亚述神庙UB的实现方式[NEWLINE]3.修复加载有精英路基飞机的模组后（例如大汉），可能导致舰载机无法购买的问题[NEWLINE][NEWLINE]2023.10.31[NEWLINE]1.修复亚述的UB效果可能意外触发的问题[NEWLINE]2.改善ai修建动物养殖和种植咖啡的倾向、增加ai修建其他UI的倾向，略降低ai修建贸易站的倾向[NEWLINE]3.在外交帮助信息中显示对方拥有的唯一工程[NEWLINE]4.在全球政治显示唯一工程和对方所有的合作研究[NEWLINE]5.修复AutoPlay中的一些显示问题</Text>
+			<Text>2023.10.18[NEWLINE]V9.4[NEWLINE]1.删除一些废弃建筑（如腓尼基商会和弃用的冶铁坊假建筑）[NEWLINE]2.中国:[NEWLINE]a.UA重做：黄金时代加成删除，改为黄金时代中，涨人口所需粮食阈值-20%，研花费-20%（同其他因素叠乘，如游戏速度），消除由城市数量带来的科研阈值增长[NEWLINE]b.UB造纸坊新增效果：每一个造纸坊-2%建造单位、建筑、项目花费（同其他因素叠乘），这一项的上限是-50%。[NEWLINE]c.UB中国园林：删除+2全局快乐[NEWLINE]d.UU诸葛弩：额外加一移动力调整为+0.25[NEWLINE][NEWLINE]3.桑海UB重做：删除石油公司新增旺加拉集市(Wangara Entrepot)：替代市场，本地商业家+3金钱，每个旺加拉集市建成获得150金币（标速下），增加2点所有陆地商路基础金[NEWLINE]4.修复匈人亚述的攻城U不能获得荣誉中二晋升的问题[NEWLINE][NEWLINE]5.移除重装步兵的复杂地形25%加成[NEWLINE]6.狙击手自带杀敌+3远程力、远程攻击时额外获得3点经验[NEWLINE]7.鹦鹉螺号自带侦察晋升线[NEWLINE]8.远程单位对开阔敌军+25%攻击力[NEWLINE]9.远程单位所在地块每一点超出目标地块高度获得25%加成，至多50%[NEWLINE]10.为核火炮添加海运能力[NEWLINE]11.所有堡垒删除军团/集团军晋升，单位血量调整为100、200、300（和之前保持一致），新增境内作战+25%战斗力，修复境外作战减成无效的问题，数值调整为-25%，删除拥有防御加成的描述[NEWLINE]12.末日机甲删除军团/集团军晋升，血量调整为400，攻击/防御时额外获得7/5点经验，自带5格视野[NEWLINE]13.单兵核武不允许近战，同时dll允许Suicide对远程攻击生效[NEWLINE]14.离子炮效果整合进dll，同时离子炮伤害不再对平民生效、人造意志不免疫[NEWLINE]15.弹幕、破阵、重炮、近战、神机箭的固定血量全部变更为百分比，删除攻坚、破阵、重炮三级的注释代码[NEWLINE][NEWLINE]16.新增神系商贾信使：象牙、松露、毛皮+2金钱、+2黄金时代点数[NEWLINE]17.口头传说新增：染料+1文化[NEWLINE][NEWLINE]18.赞助-经院哲学系数调整为33%[NEWLINE]19.自主左二重做：删除驻军效果，所有城市+4文化、+1快乐[NEWLINE]20.自主中二：食物改为+4[NEWLINE]21.自主左三：新增每座城市+1全局科研金钱[NEWLINE][NEWLINE]22.城邦扩地最大为5格[NEWLINE]23.科技顶部栏显示RA信息[NEWLINE]24.引入强权的科技帮助信息UI，并增加部分效果显示、优化加载[NEWLINE]25.修正商品电力的debuff公式，百科增加人力商品电力资源的具体公式描述[NEWLINE]26.在外交交易面板中新增城市交易的限制提示，同时给外交信息增加一些划分线[NEWLINE]27.补上过去删除的商品电力人力缺乏提示(商品电力每回合仅一次)，商品电力缺乏时会显示全国负面buff数值[NEWLINE]28.占领一座可以夷平和解放的城市，弹窗优先显示“查看城市”并替代原来的“摧毁城市”[NEWLINE][NEWLINE]29.删除建城动画、优化了autoplay下的游戏运行和地块显示[NEWLINE][NEWLINE]30.军团模式内置DLL：[NEWLINE]a.现在兵力以及军团/集团军名额动态刷新[NEWLINE]b.删除旧兵力惩罚，改为兵力不足时无法购买/建造军事单位（城市建造面板有提示）、无法在战斗中捕获军事单位，兵力&lt;0仍然会删除新单位[NEWLINE]c.军团规模参数变化，默认情况下为100%、低50%、高150%，现在基础兵力为24、每个城市规模提供4，兵工厂提供2军团名额、军事基地提供2军团、集团军名额，基数都会受到规模参数影响[NEWLINE]d.顶部栏在兵力不足时新增提示，效果类似补给上限[NEWLINE]e.再次修复现有合成军团按钮的bug[NEWLINE][NEWLINE]31.删除国际移民的11个假建筑并使用dll内置计数变量，国际移民参数再次下调至现在的2/3，仍然保持默认关闭[NEWLINE]32.优化建筑的NullifyInfluenceModifier接口，同时新增政策同效果接口，删除独裁个人崇拜假建筑并用新接口替代，对外影响中新增提示对方无视科技加成[NEWLINE][NEWLINE]2023.10.19[NEWLINE]1.修复自主右一建造建筑后产能按照基础花费计算而非真实花费计算的问题[NEWLINE]2.再次修复城邦赠送单位的接口[NEWLINE][NEWLINE]2023.10.23[NEWLINE]1.修复ai扩地警告到期后自动续期一个同意周期的问题[NEWLINE]2.修复小镇也提供兵力的问题[NEWLINE]3.新增建城管理成本预览：可建立城市时，建城按钮显示在该地块建立城市的预计管理成本和市政厅等级[NEWLINE][NEWLINE]2023.10.25[NEWLINE]1.在建筑帮助信息UI上屏蔽ai特有政策加成[NEWLINE]2.优化亚述神庙UB的实现方式[NEWLINE]3.修复加载有精英路基飞机的模组后（例如大汉），可能导致舰载机无法购买的问题[NEWLINE][NEWLINE]2023.10.31[NEWLINE]1.修复亚述的UB效果可能意外触发的问题[NEWLINE]2.改善ai修建动物养殖和种植咖啡的倾向、增加ai修建其他UI的倾向，略降低ai修建贸易站的倾向[NEWLINE]3.在外交帮助信息中显示对方拥有的唯一工程[NEWLINE]4.在全球政治显示唯一工程和对方所有的合作研究[NEWLINE]5.修复AutoPlay中的一些显示问题</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V9_5">
 			<Text>SP 9.5 更新</Text>
@@ -18300,13 +18299,13 @@
 			<Text>SP 10.0 更新</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V10_0_HELP">
-			<Text>2024.1.1[NEWLINE]1.玩家进入新时代后的部分加成改为ai进入新时代获取，降低或者延后部分加成，同时修复玩家一进新时代读档导致ai加成消失的问题，若开局时代不为远古，ai会直接获得对应时代加成[NEWLINE]2.更改ai资源加成，高难总量依旧保持充足，且和城市数量强关联，但不再是无限支持，同时提高ai对部分资源建筑的倾向、去除ai建造煤液化工厂的倾向，降低ai建造煤灰提取厂的倾向[NEWLINE]3.降低ai对自行榴弹炮的倾向，增加ai对航母的倾向[NEWLINE]4.ai补充舰载机不需要和人类处于战争[NEWLINE]5.更改部分只对Active Player生效的内容为ai自己回合生效[NEWLINE]6.删除ai辅助轰炸机和伞兵的作弊代码[NEWLINE]7.修复ai部分未生效的加成（主要在晋升加成和刷兵）[NEWLINE]8.部分AI逻辑修复[NEWLINE][NEWLINE]9.由于部分群友反馈初期渔船太强，删除鱼群的基础食物产出[NEWLINE][NEWLINE]10.冶铁坊改为不消耗商品，需要城市有铁资源，本地铁+1产能[NEWLINE]11.炼焦厂、回收中心提供资源量改为+3，不再消耗商品[NEWLINE]12.金属锻造厂对矿系战略资源直接加成改为+1，新增本地所有矿井+1锤[NEWLINE]13.核电扩容机组需要沿海或沿河[NEWLINE]14.风车不要求平地[NEWLINE]15.渔场对海洋食物加成改为对渔船和捕捞船加成，提高ai对渔场的倾向[NEWLINE]16.水磨坊只允许沿河且移除湖泊加成（阿兹特克水上园圃湖泊加成改为+2）[NEWLINE]17.引水渠和自来水系统新增湖泊+1食物[NEWLINE]18.新增建筑蓄水池：石工解锁，30锤，城市地块视为淡水，10%余粮，同时引水渠产能下调至60，余粮加成30%[NEWLINE]19.四五级腐败调整：[NEWLINE]a)四级市政厅基准政策阈值降低至20%，消耗商品数降低至8，城市科研产能金钱文化总产出-10%，城市训练的单位最大经验值为60，使用金钱购买花费+10%[NEWLINE]b)五级市政厅基准政策阈值降低至25%，消耗商品数降低至8，城市科研产能金钱文化总产出-15%，城市训练的单位最大经验值为30，使用金钱购买花费+20%[NEWLINE]c)警察局可将四级市政厅的阈值降低至15%，产出降低削弱至5%，城市训练单位最大经验值提高至90[NEWLINE]d)地检署可将五级市政厅的阈值降低至15%，产出降低削弱至10%，城市训练单位最大经验值提高至60[NEWLINE]e)修正所有市政厅的固定不满文本描述（实际为本地描述为全局）[NEWLINE][NEWLINE]20.企业号改为建造，大幅降低灰色幽灵计划要求产能，略微增加ai倾向，企业号和大黄蜂消耗铁改为消耗石油，且核聚变过时[NEWLINE]21.从数据中删除号角坦克[NEWLINE]22.轰炸机攻坚晋升对堡垒的攻击加成改为战斗力加成，且攻坚三级加成提升至200%[NEWLINE]23.特战技能晋升线重做：[NEWLINE]a)技能一级——破交：攻击目标单位如果处于友方地域之外，每回合会因为缺乏补给-20HP。境外作战+33%战斗力[NEWLINE]b)技能二级——袭扰：攻击敌方城市时使其陷入一回合混乱状态（可叠加），城市内的全部守军（包括飞机和核武器）下回合开始时无法行动。攻城加50%战斗力。攻占城市后恢复所有移动力和生命值[NEWLINE]c)技能三级——心战：一定几率俘虏击败的单位。俘虏单位概率上限+20%，俘虏单位概率+50%（不会超出上限）[NEWLINE]24.战斗机新增晋升线——侦察：一级二级+1移动力+1游猎地块揭示周围视野范围，2级后解锁航程拓展（+9攻击范围）[NEWLINE][NEWLINE]25.祖鲁扎伊卡参数调整为50%，数值向下取整，且直接作用于玩家全局文化，补全历史信息并更换图标[NEWLINE]26.瑞典产业实验室科研加成调整为+33%，诺贝尔奖调整为大科强度的15%[NEWLINE]27.删除日本UA中强化宗教获得神系的效果，新增单位死亡时临近单位获得10%攻击加成，该数值每回合减少10%[NEWLINE]28.西班牙征服者的额外海运移动里用晋升实现，且可以继承[NEWLINE]29.阿兹特克休伊神庙只允许正规军献祭[NEWLINE]30.易洛魁重做：[NEWLINE]a)UA:境内外森林均可视为道路，林地移动力翻倍改为林地战斗力+20%，移除林地可以建造农场，新增城市临近的每一个森林为城市+5%产能、丛林+5%粮食[NEWLINE]b)UU:易洛魁火枪手替换新图标和旗帜[NEWLINE]c)UU:莫霍克战士晋升林地隐形替换新图标[NEWLINE]d)UU:加拿大皇家空军删除[NEWLINE]e)UB:长屋森林+1产能、丛林+1食物，每一处工作的森林或丛林为城市+1%产能[NEWLINE]f)UI:恢复林地农田，成本略高于平地农场，且林地农田可以建在丛林上[NEWLINE]31.替换西北风的虎式直升机模型[NEWLINE]32.删除俄罗斯意识形态假建筑，改为DLL接口[NEWLINE]33.印加的山脉城市建造建筑时会被视为丘陵，同时修复无法判定为淡水的问题[NEWLINE]34.临近森林丛林都能使玛雅祭坛+1科研，玛雅祭坛基础瓶下调至1[NEWLINE]35.拜占庭地下水宫殿替代蓄水池，石工解锁，提供2食物2快乐20%余粮积累[NEWLINE][NEWLINE]36.赞助-炮舰外交：勒索城邦军事分数翻倍改为临近军事单位影响+100%，全局军事排名影响+34%[NEWLINE]37.赞助-军事援助新增：你的军事分数影响可以抵消其他文明对同盟城邦的军事分数影响[NEWLINE][NEWLINE]38.追随者信条-宗教裁判所：宗教裁判所变更为直接购买，花费与清真寺相同，城市每种宗教+2信仰金钱，不再拥有基础负产出。城市+1快乐，需要城市有异教才能购买。[NEWLINE]39.神系-神化君王：首都信仰削弱至2[NEWLINE]40.神系-商贾信使：毛皮松露象牙黄金时代点数加成提高至5[NEWLINE]41.神系-隧明天火：大工程师点数增加至2[NEWLINE]42.追随者信条-信仰宗师：城市有专家时文化增加至2[NEWLINE]43.改革信条-转化异教比率改为50%[NEWLINE]44.创立者信条-普世宗教：城市+2信仰，城市每个异教+1信仰[NEWLINE]45.创立者信条-世界教会：为圣城提供外国信徒数量20%的文化，外国信教城市+3文化[NEWLINE]46.创立者信条-朝圣制度：为圣城提供外国信徒数量20%的信仰，外国信教城市+3信仰[NEWLINE]47.改革信条-教会艺匠：移除未来时代限制[NEWLINE][NEWLINE]48.在科研进度中显示溢出瓶，科技研发完成的弹出窗口显示科技通向和解锁内容[NEWLINE]49.在城市建筑界面溢出锤显示中包含移除地貌得到的产能[NEWLINE]50.在开局设置面板底部新增提示信息UI，并加入少量文本[NEWLINE]51.单位攻击按钮在单位有攻击次数时常亮，不再判定附近是否有可攻击目标[NEWLINE]52.使用金钱和信仰购买项目后城市页面不再自动关闭[NEWLINE]53.在本体中删除集群操作和集群晋升，在单位面板更多选项中新增选项批量移动，启用后单位选择移动目的地可以模糊地让周围单位也跟随移动到目标地块[NEWLINE][NEWLINE]54.不允许对堡垒地块进行其他改良，以避免设施和单位的绑定失效[NEWLINE]55.修复海防可以在湖泊建造的问题、修复ai刷堡垒实际没有限制的问题[NEWLINE]56.在dll中修复考古学家导致不能结束回合的问题，并替代原有lua修复，极端情况下，发掘现场建造完毕后若风景地标/地块上唯一的考古学家因为某些原因消失，选择选项后将不会触发任何效果，禁止在已有考古学家的发掘现场上使用另一个考古学家的建造指令来直接建造风景地标，同时修正发掘遗迹消耗考古学家的描述[NEWLINE]57.恢复在森林建造农场立刻清除森林的设定[NEWLINE]58.修复除了文化和信仰外来自宗教人口的产出重复计算的问题[NEWLINE]59.修复文明征服/全UC下兵营建筑互斥导致只能建造一个的问题[NEWLINE]60.修复不能在外交面板查看队友信息的问题[NEWLINE]61.国际移民在相同队伍玩家间不生效[NEWLINE]62.默认开启国际移民[NEWLINE]63.其他文本补充/修复[NEWLINE][NEWLINE]2024.1.1[NEWLINE]1.修复易洛魁的林地农场可以建造再任意林地或者沿河地块的问题，现在林地农场的要求和农场类似，并强制要求林地[NEWLINE]2.修复建造联合国后城邦影响力可能溢出的问题[NEWLINE]3.修复阿波罗11号的免费科技没有弹出提示以及ai不会选择科技的问题[NEWLINE][NEWLINE]2024.1.2[NEWLINE]1.鱼群资源自带1金[NEWLINE]2.补充一个卫生设施相关的帮助信息[NEWLINE]3.优化/完善部分判定[NEWLINE]4.修复美国UA的国际移民加成在文化总览中显示为红色的问题[NEWLINE][NEWLINE]2024.1.5[NEWLINE]1.修正普世宗教的简体文本描述[NEWLINE]2.修复波利尼西亚海上城市可能有工作地块缺失的问题，同时限制海上城市必须临近陆地[NEWLINE]3.修复阿拉伯先知传教后不能烧文化的问题[NEWLINE][NEWLINE]2024.1.7[NEWLINE]1.修复军事建筑的部分相关描述，并添加兵营只能在直辖城市建筑以及卖出市政厅后失去军事建筑的说明[NEWLINE]2.为航母购买舰载机的按钮增加不能满足条件的详细提示，并提示购买舰载机需要的金钱[NEWLINE]3.在军事总览中若单位有自定义名字会显示自定义名字，并以此排序[NEWLINE]4.修复威尼斯的傀儡城不能购买兵营的问题[NEWLINE][NEWLINE]2024.1.9[NEWLINE]1.国际移民相关问题修复，人口移动不满足条件时会保留进度条[NEWLINE]2.修正代议制文本[NEWLINE]3.删除间谍卫星和GPS的无用假建筑[NEWLINE][NEWLINE]2024.1.12[NEWLINE]1.允许在开启政策保留的前提下取消免费政策提示（取消后可以自行在政策界面继续选择免费政策）[NEWLINE]2.整合显示所有黄金时代战斗力加成[NEWLINE][NEWLINE]2024.1.14[NEWLINE]1.修复战斗力侦察二级百科入口错误的问题[NEWLINE]2.技能二级——袭扰的下城移动力恢复减少至50%[NEWLINE]3.允许在自定义单位和城市名称中使用简略的指令改变名称颜色，详情可以查看文档《单位和城市自定义名称颜色》[NEWLINE]4.在单位列表中显示单位名字</Text>
+			<Text>2024.1.1[NEWLINE]1.玩家进入新时代后的部分加成改为ai进入新时代获取，降低或者延后部分加成，同时修复玩家一进新时代读档导致ai加成消失的问题，若开局时代不为远古，ai会直接获得对应时代加成[NEWLINE]2.更改ai资源加成，高难总量依旧保持充足，且和城市数量强关联，但不再是无限支持，同时提高ai对部分资源建筑的倾向、去除ai建造煤液化工厂的倾向，降低ai建造煤灰提取厂的倾向[NEWLINE]3.降低ai对自行榴弹炮的倾向，增加ai对航母的倾向[NEWLINE]4.ai补充舰载机不需要和人类处于战争[NEWLINE]5.更改部分只对Active Player生效的内容为ai自己回合生效[NEWLINE]6.删除ai辅助轰炸机和伞兵的作弊代码[NEWLINE]7.修复ai部分未生效的加成（主要在晋升加成和刷兵）[NEWLINE]8.部分AI逻辑修复[NEWLINE][NEWLINE]9.由于部分群友反馈初期渔船太强，删除鱼群的基础食物产出[NEWLINE][NEWLINE]10.冶铁坊改为不消耗商品，需要城市有铁资源，本地铁+1产能[NEWLINE]11.炼焦厂、回收中心提供资源量改为+3，不再消耗商品[NEWLINE]12.金属锻造厂对矿系战略资源直接加成改为+1，新增本地所有矿井+1锤[NEWLINE]13.核电扩容机组需要沿海或沿河[NEWLINE]14.风车不要求平地[NEWLINE]15.渔场对海洋食物加成改为对渔船和捕捞船加成，提高ai对渔场的倾向[NEWLINE]16.水磨坊只允许沿河且移除湖泊加成（阿兹特克水上园圃湖泊加成改为+2）[NEWLINE]17.引水渠和自来水系统新增湖泊+1食物[NEWLINE]18.新增建筑蓄水池：石工解锁，30锤，城市地块视为淡水，10%余粮，同时引水渠产能下调至60，余粮加成30%[NEWLINE]19.四五级管理成本调整：[NEWLINE]a)四级市政厅基准政策阈值降低至20%，消耗商品数降低至8，城市科研产能金钱文化总产出-10%，城市训练的单位最大经验值为60，使用金钱购买花费+10%[NEWLINE]b)五级市政厅基准政策阈值降低至25%，消耗商品数降低至8，城市科研产能金钱文化总产出-15%，城市训练的单位最大经验值为30，使用金钱购买花费+20%[NEWLINE]c)警察局可将四级市政厅的阈值降低至15%，产出降低削弱至5%，城市训练单位最大经验值提高至90[NEWLINE]d)地检署可将五级市政厅的阈值降低至15%，产出降低削弱至10%，城市训练单位最大经验值提高至60[NEWLINE]e)修正所有市政厅的固定不满文本描述（实际为本地描述为全局）[NEWLINE][NEWLINE]20.企业号改为建造，大幅降低灰色幽灵计划要求产能，略微增加ai倾向，企业号和大黄蜂消耗铁改为消耗石油，且核聚变过时[NEWLINE]21.从数据中删除号角坦克[NEWLINE]22.轰炸机攻坚晋升对堡垒的攻击加成改为战斗力加成，且攻坚三级加成提升至200%[NEWLINE]23.特战技能晋升线重做：[NEWLINE]a)技能一级——破交：攻击目标单位如果处于友方地域之外，每回合会因为缺乏补给-20HP。境外作战+33%战斗力[NEWLINE]b)技能二级——袭扰：攻击敌方城市时使其陷入一回合混乱状态（可叠加），城市内的全部守军（包括飞机和核武器）下回合开始时无法行动。攻城加50%战斗力。攻占城市后恢复所有移动力和生命值[NEWLINE]c)技能三级——心战：一定几率俘虏击败的单位。俘虏单位概率上限+20%，俘虏单位概率+50%（不会超出上限）[NEWLINE]24.战斗机新增晋升线——侦察：一级二级+1移动力+1游猎地块揭示周围视野范围，2级后解锁航程拓展（+9攻击范围）[NEWLINE][NEWLINE]25.祖鲁扎伊卡参数调整为50%，数值向下取整，且直接作用于玩家全局文化，补全历史信息并更换图标[NEWLINE]26.瑞典产业实验室科研加成调整为+33%，诺贝尔奖调整为大科强度的15%[NEWLINE]27.删除日本UA中强化宗教获得神系的效果，新增单位死亡时临近单位获得10%攻击加成，该数值每回合减少10%[NEWLINE]28.西班牙征服者的额外海运移动里用晋升实现，且可以继承[NEWLINE]29.阿兹特克休伊神庙只允许正规军献祭[NEWLINE]30.易洛魁重做：[NEWLINE]a)UA:境内外森林均可视为道路，林地移动力翻倍改为林地战斗力+20%，移除林地可以建造农场，新增城市临近的每一个森林为城市+5%产能、丛林+5%粮食[NEWLINE]b)UU:易洛魁火枪手替换新图标和旗帜[NEWLINE]c)UU:莫霍克战士晋升林地隐形替换新图标[NEWLINE]d)UU:加拿大皇家空军删除[NEWLINE]e)UB:长屋森林+1产能、丛林+1食物，每一处工作的森林或丛林为城市+1%产能[NEWLINE]f)UI:恢复林地农田，成本略高于平地农场，且林地农田可以建在丛林上[NEWLINE]31.替换西北风的虎式直升机模型[NEWLINE]32.删除俄罗斯意识形态假建筑，改为DLL接口[NEWLINE]33.印加的山脉城市建造建筑时会被视为丘陵，同时修复无法判定为淡水的问题[NEWLINE]34.临近森林丛林都能使玛雅祭坛+1科研，玛雅祭坛基础瓶下调至1[NEWLINE]35.拜占庭地下水宫殿替代蓄水池，石工解锁，提供2食物2快乐20%余粮积累[NEWLINE][NEWLINE]36.赞助-炮舰外交：勒索城邦军事分数翻倍改为临近军事单位影响+100%，全局军事排名影响+34%[NEWLINE]37.赞助-军事援助新增：你的军事分数影响可以抵消其他文明对同盟城邦的军事分数影响[NEWLINE][NEWLINE]38.追随者信条-宗教裁判所：宗教裁判所变更为直接购买，花费与清真寺相同，城市每种宗教+2信仰金钱，不再拥有基础负产出。城市+1快乐，需要城市有异教才能购买。[NEWLINE]39.神系-神化君王：首都信仰削弱至2[NEWLINE]40.神系-商贾信使：毛皮松露象牙黄金时代点数加成提高至5[NEWLINE]41.神系-隧明天火：大工程师点数增加至2[NEWLINE]42.追随者信条-信仰宗师：城市有专家时文化增加至2[NEWLINE]43.改革信条-转化异教比率改为50%[NEWLINE]44.创立者信条-普世宗教：城市+2信仰，城市每个异教+1信仰[NEWLINE]45.创立者信条-世界教会：为圣城提供外国信徒数量20%的文化，外国信教城市+3文化[NEWLINE]46.创立者信条-朝圣制度：为圣城提供外国信徒数量20%的信仰，外国信教城市+3信仰[NEWLINE]47.改革信条-教会艺匠：移除未来时代限制[NEWLINE][NEWLINE]48.在科研进度中显示溢出瓶，科技研发完成的弹出窗口显示科技通向和解锁内容[NEWLINE]49.在城市建筑界面溢出锤显示中包含移除地貌得到的产能[NEWLINE]50.在开局设置面板底部新增提示信息UI，并加入少量文本[NEWLINE]51.单位攻击按钮在单位有攻击次数时常亮，不再判定附近是否有可攻击目标[NEWLINE]52.使用金钱和信仰购买项目后城市页面不再自动关闭[NEWLINE]53.在本体中删除集群操作和集群晋升，在单位面板更多选项中新增选项批量移动，启用后单位选择移动目的地可以模糊地让周围单位也跟随移动到目标地块[NEWLINE][NEWLINE]54.不允许对堡垒地块进行其他改良，以避免设施和单位的绑定失效[NEWLINE]55.修复海防可以在湖泊建造的问题、修复ai刷堡垒实际没有限制的问题[NEWLINE]56.在dll中修复考古学家导致不能结束回合的问题，并替代原有lua修复，极端情况下，发掘现场建造完毕后若风景地标/地块上唯一的考古学家因为某些原因消失，选择选项后将不会触发任何效果，禁止在已有考古学家的发掘现场上使用另一个考古学家的建造指令来直接建造风景地标，同时修正发掘遗迹消耗考古学家的描述[NEWLINE]57.恢复在森林建造农场立刻清除森林的设定[NEWLINE]58.修复除了文化和信仰外来自宗教人口的产出重复计算的问题[NEWLINE]59.修复文明征服/全UC下兵营建筑互斥导致只能建造一个的问题[NEWLINE]60.修复不能在外交面板查看队友信息的问题[NEWLINE]61.国际移民在相同队伍玩家间不生效[NEWLINE]62.默认开启国际移民[NEWLINE]63.其他文本补充/修复[NEWLINE][NEWLINE]2024.1.1[NEWLINE]1.修复易洛魁的林地农场可以建造再任意林地或者沿河地块的问题，现在林地农场的要求和农场类似，并强制要求林地[NEWLINE]2.修复建造联合国后城邦影响力可能溢出的问题[NEWLINE]3.修复阿波罗11号的免费科技没有弹出提示以及ai不会选择科技的问题[NEWLINE][NEWLINE]2024.1.2[NEWLINE]1.鱼群资源自带1金[NEWLINE]2.补充一个卫生设施相关的帮助信息[NEWLINE]3.优化/完善部分判定[NEWLINE]4.修复美国UA的国际移民加成在文化总览中显示为红色的问题[NEWLINE][NEWLINE]2024.1.5[NEWLINE]1.修正普世宗教的简体文本描述[NEWLINE]2.修复波利尼西亚海上城市可能有工作地块缺失的问题，同时限制海上城市必须临近陆地[NEWLINE]3.修复阿拉伯先知传教后不能烧文化的问题[NEWLINE][NEWLINE]2024.1.7[NEWLINE]1.修复军事建筑的部分相关描述，并添加兵营只能在直辖城市建筑以及卖出市政厅后失去军事建筑的说明[NEWLINE]2.为航母购买舰载机的按钮增加不能满足条件的详细提示，并提示购买舰载机需要的金钱[NEWLINE]3.在军事总览中若单位有自定义名字会显示自定义名字，并以此排序[NEWLINE]4.修复威尼斯的傀儡城不能购买兵营的问题[NEWLINE][NEWLINE]2024.1.9[NEWLINE]1.国际移民相关问题修复，人口移动不满足条件时会保留进度条[NEWLINE]2.修正代议制文本[NEWLINE]3.删除间谍卫星和GPS的无用假建筑[NEWLINE][NEWLINE]2024.1.12[NEWLINE]1.允许在开启政策保留的前提下取消免费政策提示（取消后可以自行在政策界面继续选择免费政策）[NEWLINE]2.整合显示所有黄金时代战斗力加成[NEWLINE][NEWLINE]2024.1.14[NEWLINE]1.修复战斗力侦察二级百科入口错误的问题[NEWLINE]2.技能二级——袭扰的下城移动力恢复减少至50%[NEWLINE]3.允许在自定义单位和城市名称中使用简略的指令改变名称颜色，详情可以查看文档《单位和城市自定义名称颜色》[NEWLINE]4.在单位列表中显示单位名字</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V10_5">
 			<Text>SP 10.5 更新</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V10_5_HELP">
-			<Text>2024.3.15[NEWLINE]1.分离来自腐败的政策花费，并修复该项可能低于0的问题[NEWLINE]2.出售市政厅需要额外花费金钱扶持傀儡，花费与市政厅等级正相关，与时代负相关，时代减成为每时代-5%，市政厅初始花费参数：200 500 800 1500 2500[NEWLINE]3.仅杰作对基础文化和魅力提供加成[NEWLINE]4.删除文物和杰作对大文学家的加成[NEWLINE]5.拥有导航术后所有海军统帅立即移除不能进入大洋的晋升，且新生海军统帅可以立即进入大洋[NEWLINE]6.陆军统帅合成军团不再消耗，但仍然只能进行一次合成[NEWLINE]7.解除与ai交易战略资源的次数限制，战略资源单个交易时，买入基准提高至2，卖出基准降低至1，批量买卖不变[NEWLINE]8.平地城市额外+1食物产出，丘陵城市额外+1产能产出[NEWLINE]9.化肥的渔船加成提前至罗盘，渔场需要已开发的鱼群或海上奢侈，+1食物，降低造价20-&gt;10[NEWLINE]10.修建猎场需要时间和农场一致（800-&gt;600）[NEWLINE]11.风景地标自带1文化魅力，且新增每一时代+1魅力[NEWLINE][NEWLINE]12.解禁前期部分单位蛮族可以建造，具体列表如下（最后一个单位对蛮族不会过时）：[NEWLINE]a.民兵全线[NEWLINE]b.重步兵至现代步兵[NEWLINE]c.陆军远程至防空炮[NEWLINE]d.骑射单位至近代骑兵[NEWLINE]e.重骑兵至枪骑兵[NEWLINE]f.方阵步兵至反坦克炮[NEWLINE]g.海军民兵全线[NEWLINE][NEWLINE]13.修复采取领事制度后偶尔显示获得0文化的问题[NEWLINE]14.修复Boss AI资源加成的某个系数错误（会使其总体资源相比V10.0减少一半以上）[NEWLINE]15.修复民兵补充兵源按钮可能异常禁用的问题[NEWLINE]16.修复黑客可能在自己境内使用技能的问题[NEWLINE]17.修复神系效果对山脉有效的问题[NEWLINE]18.修正部分文本描述[NEWLINE][NEWLINE]19.间谍卫星：城防加成改为真·全局城防（和所有基础值乘算）[NEWLINE]20.修复太阳反射卫星带有防御效率加成的问题[NEWLINE]21.红堡：城防效率加成对新城市生效[NEWLINE]22.裁判所花费提高至与佛塔一致（200）[NEWLINE][NEWLINE]23.希腊：去除希腊竞技场的城邦基准关系加成上限[NEWLINE]24.中国：[NEWLINE]a.删除诸葛弩大军点和大军加成，额外移动力改为攻击消耗的移动力-33%，独有晋升替换新图标[NEWLINE]b.删除造纸坊对单位的全局产能减成[NEWLINE]25.奥地利：[NEWLINE]a.新增外交行动【政治联姻】：可大幅度提升同文明的关系和结盟倾向（30T），同一时间仅可同一家玩家联姻。[NEWLINE]b.新增外交行动【二元帝国协定】：[NEWLINE]i.前提：你比对方强大，人口和城市数量均大于等于对方的两倍[NEWLINE]ii.一局游戏仅能完成一次[NEWLINE]iii.历史上完成过两次及以上的联姻[NEWLINE]iv.对方确认后，可直接吞并对方所有城市，并且视为自建城市。对方当前首都被认为你的第二首都，全国城市的离心倾向将取按两个首都算的较低值。[NEWLINE]v.可获取对方的UU UB UI[NEWLINE]c.骠骑兵-新增晋升英勇无畏：受伤时不减力，每点损失HP+1%伤害[NEWLINE]26.丹麦：分离UA晋升和德曼卡晋升，修复丹麦UA晋升使骑兵攻城不消耗额外移动力的问题，德曼卡晋升数值恢复至300%[NEWLINE]27.玛雅掷矛兵新增晋升-掷矛化雨：穿透伤害50%[NEWLINE]28.巴比伦弓箭手新增晋升-战争工艺学：杀敌获得其战斗力50%的科研[NEWLINE]29.印加掷石手：修复滚滚落石晋升自带10%远程力的问题，溅射伤害增加至20%，替换独有图标[NEWLINE]30.蒙古怯薛：新增晋升破阵二级、机动能力[NEWLINE]31.奥地利骠骑兵-新增晋升英勇无畏：受伤时不减力，每点损失HP+1%伤害[NEWLINE]32.印度战象：降低造价、初始移动力降低为6，新增晋升咆哮战吼：攻击敌军使其受到士气低落效果、攻击骑射单位、重装骑兵+100%战斗力[NEWLINE]33.肖肖尼科曼切骑兵：满月突击替换图标[NEWLINE]34.凯尔特皮克特战士：单位自带杀敌50%信仰改为可继承的杀敌100%信仰晋升[NEWLINE]35.荷兰-海上乞丐：丐军晋升攻击加成改为近战+150%、攻城+50%，删除境外回血加成，新增劫掠回血+15[NEWLINE][NEWLINE]36.对所有骑射手需求的产能向下取对5的倍数，战车骑手以及相关UU基础近战力调整为18-22[NEWLINE]37.除喷火战船外的海上游猎单位允许近战[NEWLINE]38.齐柏林飞艇需求产能回调至725[NEWLINE]39.科曼奇直升机：去除伪装侦察晋升（不能攻占城市），新增晋升小股部队、隐形侦察：隐形反隐、能够在境外恢复、恢复时+99生命值[NEWLINE]40.取消海军近战面对空军单位的25%战斗力减成，空军单位对海领域加成由100%提高至125%[NEWLINE][NEWLINE]41.神系-极光之舞复活：冻土+1信仰（包括森林不包括山脉/奇观），冻土城市+2食物[NEWLINE]42.神系-风暴之神重做：雪原+1食物，雪原城市+4信仰，人口消耗的粮食-20%[NEWLINE]43.神系-纯洁女神重做：湖泊、维多利亚湖+1食物+2信仰[NEWLINE]44.新增神系-塞壬之歌：来自环礁的基础产出翻倍，沿海城市+2信仰[NEWLINE]45.改革信条-耶稣会教育：新增可以购买学院，加成对学院生效，建筑花费调整为80 120 180 240（原90 120 150）[NEWLINE][NEWLINE]46.美学-美学理论（右一）新增效果：每一个文物提供1%全局文化、魅力[NEWLINE]47.美学-艺术天才（右二）：删除奇观加成，新增每一个杰作使得大文大音产出+4%[NEWLINE]48.美学-文化渗透（中三）：新增其他国家向你移民的速度增加33%[NEWLINE]49.海事-海军传统：每处灯塔、港口、海运码头、码头、船坞+2文化[NEWLINE]50.海事-海事管理：删除灯塔、港口、海运码头、码头、船坞的金钱加成，改为+2产能[NEWLINE]51.独裁-威权政府：晋升只对正规军有效</Text>
+			<Text>2024.3.15[NEWLINE]1.分离来自管理成本的政策花费，并修复该项可能低于0的问题[NEWLINE]2.出售市政厅需要额外花费金钱扶持傀儡，花费与市政厅等级正相关，与时代负相关，时代减成为每时代-5%，市政厅初始花费参数：200 500 800 1500 2500[NEWLINE]3.仅杰作对基础文化和魅力提供加成[NEWLINE]4.删除文物和杰作对大文学家的加成[NEWLINE]5.拥有导航术后所有海军统帅立即移除不能进入大洋的晋升，且新生海军统帅可以立即进入大洋[NEWLINE]6.陆军统帅合成军团不再消耗，但仍然只能进行一次合成[NEWLINE]7.解除与ai交易战略资源的次数限制，战略资源单个交易时，买入基准提高至2，卖出基准降低至1，批量买卖不变[NEWLINE]8.平地城市额外+1食物产出，丘陵城市额外+1产能产出[NEWLINE]9.化肥的渔船加成提前至罗盘，渔场需要已开发的鱼群或海上奢侈，+1食物，降低造价20-&gt;10[NEWLINE]10.修建猎场需要时间和农场一致（800-&gt;600）[NEWLINE]11.风景地标自带1文化魅力，且新增每一时代+1魅力[NEWLINE][NEWLINE]12.解禁前期部分单位蛮族可以建造，具体列表如下（最后一个单位对蛮族不会过时）：[NEWLINE]a.民兵全线[NEWLINE]b.重步兵至现代步兵[NEWLINE]c.陆军远程至防空炮[NEWLINE]d.骑射单位至近代骑兵[NEWLINE]e.重骑兵至枪骑兵[NEWLINE]f.方阵步兵至反坦克炮[NEWLINE]g.海军民兵全线[NEWLINE][NEWLINE]13.修复采取领事制度后偶尔显示获得0文化的问题[NEWLINE]14.修复Boss AI资源加成的某个系数错误（会使其总体资源相比V10.0减少一半以上）[NEWLINE]15.修复民兵补充兵源按钮可能异常禁用的问题[NEWLINE]16.修复黑客可能在自己境内使用技能的问题[NEWLINE]17.修复神系效果对山脉有效的问题[NEWLINE]18.修正部分文本描述[NEWLINE][NEWLINE]19.间谍卫星：城防加成改为真·全局城防（和所有基础值乘算）[NEWLINE]20.修复太阳反射卫星带有防御效率加成的问题[NEWLINE]21.红堡：城防效率加成对新城市生效[NEWLINE]22.裁判所花费提高至与佛塔一致（200）[NEWLINE][NEWLINE]23.希腊：去除希腊竞技场的城邦基准关系加成上限[NEWLINE]24.中国：[NEWLINE]a.删除诸葛弩大军点和大军加成，额外移动力改为攻击消耗的移动力-33%，独有晋升替换新图标[NEWLINE]b.删除造纸坊对单位的全局产能减成[NEWLINE]25.奥地利：[NEWLINE]a.新增外交行动【政治联姻】：可大幅度提升同文明的关系和结盟倾向（30T），同一时间仅可同一家玩家联姻。[NEWLINE]b.新增外交行动【二元帝国协定】：[NEWLINE]i.前提：你比对方强大，人口和城市数量均大于等于对方的两倍[NEWLINE]ii.一局游戏仅能完成一次[NEWLINE]iii.历史上完成过两次及以上的联姻[NEWLINE]iv.对方确认后，可直接吞并对方所有城市，并且视为自建城市。对方当前首都被认为你的第二首都，各城市分别按两座首都计算距离带来的管理成本，取较低值。[NEWLINE]v.可获取对方的UU UB UI[NEWLINE]c.骠骑兵-新增晋升英勇无畏：受伤时不减力，每点损失HP+1%伤害[NEWLINE]26.丹麦：分离UA晋升和德曼卡晋升，修复丹麦UA晋升使骑兵攻城不消耗额外移动力的问题，德曼卡晋升数值恢复至300%[NEWLINE]27.玛雅掷矛兵新增晋升-掷矛化雨：穿透伤害50%[NEWLINE]28.巴比伦弓箭手新增晋升-战争工艺学：杀敌获得其战斗力50%的科研[NEWLINE]29.印加掷石手：修复滚滚落石晋升自带10%远程力的问题，溅射伤害增加至20%，替换独有图标[NEWLINE]30.蒙古怯薛：新增晋升破阵二级、机动能力[NEWLINE]31.奥地利骠骑兵-新增晋升英勇无畏：受伤时不减力，每点损失HP+1%伤害[NEWLINE]32.印度战象：降低造价、初始移动力降低为6，新增晋升咆哮战吼：攻击敌军使其受到士气低落效果、攻击骑射单位、重装骑兵+100%战斗力[NEWLINE]33.肖肖尼科曼切骑兵：满月突击替换图标[NEWLINE]34.凯尔特皮克特战士：单位自带杀敌50%信仰改为可继承的杀敌100%信仰晋升[NEWLINE]35.荷兰-海上乞丐：丐军晋升攻击加成改为近战+150%、攻城+50%，删除境外回血加成，新增劫掠回血+15[NEWLINE][NEWLINE]36.对所有骑射手需求的产能向下取对5的倍数，战车骑手以及相关UU基础近战力调整为18-22[NEWLINE]37.除喷火战船外的海上游猎单位允许近战[NEWLINE]38.齐柏林飞艇需求产能回调至725[NEWLINE]39.科曼奇直升机：去除伪装侦察晋升（不能攻占城市），新增晋升小股部队、隐形侦察：隐形反隐、能够在境外恢复、恢复时+99生命值[NEWLINE]40.取消海军近战面对空军单位的25%战斗力减成，空军单位对海领域加成由100%提高至125%[NEWLINE][NEWLINE]41.神系-极光之舞复活：冻土+1信仰（包括森林不包括山脉/奇观），冻土城市+2食物[NEWLINE]42.神系-风暴之神重做：雪原+1食物，雪原城市+4信仰，人口消耗的粮食-20%[NEWLINE]43.神系-纯洁女神重做：湖泊、维多利亚湖+1食物+2信仰[NEWLINE]44.新增神系-塞壬之歌：来自环礁的基础产出翻倍，沿海城市+2信仰[NEWLINE]45.改革信条-耶稣会教育：新增可以购买学院，加成对学院生效，建筑花费调整为80 120 180 240（原90 120 150）[NEWLINE][NEWLINE]46.美学-美学理论（右一）新增效果：每一个文物提供1%全局文化、魅力[NEWLINE]47.美学-艺术天才（右二）：删除奇观加成，新增每一个杰作使得大文大音产出+4%[NEWLINE]48.美学-文化渗透（中三）：新增其他国家向你移民的速度增加33%[NEWLINE]49.海事-海军传统：每处灯塔、港口、海运码头、码头、船坞+2文化[NEWLINE]50.海事-海事管理：删除灯塔、港口、海运码头、码头、船坞的金钱加成，改为+2产能[NEWLINE]51.独裁-威权政府：晋升只对正规军有效</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V10_6">
 			<Text>SP 10.6 更新</Text>
@@ -18336,7 +18335,7 @@
 			<Text>SP 10 Final 更新</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V10_FINAL_HELP">
-			<Text>2025.10.17[NEWLINE]0.本次更新版本为V10最终版，该版本稳定后不再进行内容更改，仅进行BUG修复[NEWLINE]1.AI会优先在临近首都的推荐地块铺城（首都临近城位较差时仍然会在远处铺城）(MPDLL)[NEWLINE]2.修复杰内、传教热情、福音神学对购买的大先知有效而对购买以外的传教士无效的问题(MPDLL)[NEWLINE]3.修复部分情况下瑞典诺贝尔奖的大科额外科研数值异常(MPDLL)[NEWLINE]4.修复AI的莫霍克移动后有概率隐形失效的问题(MPDLL)[NEWLINE]5.修复建筑过期后，部分政策的产出加成仍然生效的问题（如尚武精神、海事管理），魅力类仍然有效(MPDLL)[NEWLINE]6.修复商队单位异常死亡后商队数据还存在的问题(MPDLL)[NEWLINE]7.修复城邦赠送有数量限制的独特单位时会突破上限的问题(MPDLL)[NEWLINE]8.修复部分情况下交易面板资源数量显示不正常的问题(MPDLL)[NEWLINE]9.修复埃塞俄比亚UA对更多城市文明的战斗力加成远程无效的问题(MPDLL)[NEWLINE][NEWLINE]10.修复卢浮宫英文描述的错误以及一些其他文本错误[NEWLINE]11.调整并统一SP相关的开局选项文本颜色，并避免开关混淆[NEWLINE]12.统一了所有基础大类晋升的文本，并根据实际效果修复错误描述[NEWLINE]13.修复人力资源百科计算公式的描述错误[NEWLINE]14.修复部分情况下宗教裁判官面板显示“传教”而非“清除异教”的问题[NEWLINE]15.修复当文明UB无需前置建筑时，前置建筑UI面板上仍然显示解锁的问题(天守)[NEWLINE]16.修复城邦会建造侦察兵的问题[NEWLINE]17.所有余粮加成都将新增标注：（余粮），并统一繁体该类加成文本[NEWLINE]18.修正召回商队的文本描述[NEWLINE]19.调整了部分英文UA的描述，避免文明选择页面超出UI[NEWLINE][NEWLINE]20.传统开门：数值统一为3，修复英文描述错误问题[NEWLINE]21.商船舰队信仰购买商船的价格下调至120[NEWLINE]22.荣誉：[NEWLINE]a)尚武精神删除傀儡城金钱加成以及赠送法院，新增驻军可以消除占领城市不满（同法院效果）,同时对兵工厂和军事基地的产能加成增加至2[NEWLINE]b)军事传统新增：城市规模达到小型城市（6人口）时+5人力[NEWLINE]23.秩序-五年计划：新增相关加成设施+100%建造速度[NEWLINE]24.自由-资本主义：商路全国科研3%-&gt;2%[NEWLINE][NEWLINE]25.驿站新增属性：本城出发的陆地商路距离+20%[NEWLINE]26.内陆运河新增属性：本城河流对商路增益+20%(即25%-&gt;30%)[NEWLINE][NEWLINE]27.杰内大清真寺：晋升布道者的远行新增独有图标[NEWLINE]28.大图书馆的基础大科点数1-&gt;3[NEWLINE]29.太阳神巨像：删除基础金钱、文化产出、商路金钱加成、陆地商路距离加成[NEWLINE]30.摩索拉斯陵墓：删除全局快乐[NEWLINE][NEWLINE]31.朝鲜、亚述：UU龟船、攻城塔的重甲晋升删除，新增晋升：重型装甲，防御+50%，受到的最终伤害-2[NEWLINE]32.匈人：UU攻城锤攻击时额外获取4经验(不可继承)[NEWLINE]33.蒙古：UU怯薛统帅叠加晋升删除，新增晋升：黄金亲卫，两环内每个大军事家为自身+25%战斗力，上限50%[NEWLINE]34.中国：UA黄金时代来自城市数量的科研阈值(消除-&gt;减半)[NEWLINE]35.印度：UA主流宗教信徒+1%城市粮食产出(新增上限25%)[NEWLINE]36.瑞典：UB诺贝尔奖需要40人口才能建造，科研基数15%-&gt;20%[NEWLINE]37.暹罗：UB经院删除基础3信仰[NEWLINE]38.玛雅：UI删除原属性，更改为基础3科研，每临近一个伟人设施+2科研[NEWLINE]39.阿拉伯：[NEWLINE]a)UA新增信仰自己创立宗教的伊斯兰先知创作时文化翻倍[NEWLINE]b)UU伊斯兰先知创作文化回合基数4-&gt;2[NEWLINE]c)UB巴扎补上增加信仰产出的描述并同步驿站属性：本城出发的陆地商路距离+20%[NEWLINE]40.祖鲁：[NEWLINE]a)UA维护费减免由于接口无效删除，新增单位不会因为赤字被解散[NEWLINE]b)UB伊扎卡不再对民兵生效[NEWLINE]41.英国：UU主力舰不再减少花费和维护费[NEWLINE]42.埃塞俄比亚：UA改名为所罗门王，新增允许使用信仰购买露天剧场、画廊、歌剧院，[NEWLINE]43.葡萄牙：UU补充商品按钮新增右键作用于所有符合条件的单位[NEWLINE]44.荷兰：UB运河网新增属性：本城河流对商路增益+40%(即25%-&gt;35%)[NEWLINE]45.桑海：[NEWLINE]a)UA删除对贸易站加成[NEWLINE]b)UU远征舰队花费降低450-&gt;360，维护费降低24-&gt;18[NEWLINE][NEWLINE]46.新增神系：圣禋(yin)，临近城市的石祭坛+1信仰[NEWLINE]47.创立者信条：宗教殖民，移民价格上浮10%[NEWLINE]48.改革信条：耶稣会教育，对学院等建筑的信仰加成+2-&gt;+1[NEWLINE]49.新增改革：十字军，在圣城出现6个自带60点经验的圣殿骑士[NEWLINE][NEWLINE]50.创建神系信仰由6调整至8[NEWLINE]51.难六以上的AI发教阈值与单位训练加成独立，现为6（75%-&gt;100%)、7(66%-&gt;90%)、8(66%-&gt;80%)，同时神祠神庙的AI倾向回调[NEWLINE]52.降低了城邦任务间隔以及持续时间(减少1/3)[NEWLINE]53.大军事家升级军团/集团军不再占用相应名额[NEWLINE]54.将AI回滚部分被削弱的加成[NEWLINE]55.重新调整了国际移民UI[NEWLINE]56.部分战斗类型的晋升补全基础晋升前置以方便百科查看(除大黄蜂无法选择补给以外晋升外，有BUG请向管理员反馈)[NEWLINE][NEWLINE]2025.10.19[NEWLINE]1.修复远程海运单位被空袭时伤害异常问题，平民被空袭伤害与远程攻击同步(70点)，导弹保持秒杀平民设定 (MPDLL)[NEWLINE][NEWLINE]2025.10.24[NEWLINE]1.开局设置保存跳过快速移动和快速战斗，避免和游戏自动保存冲突[NEWLINE]2.修复类地行星地图巴林杰陨石坑、富士山、大平顶山奇观生成时周围山脉数量和原始设定可能不符的BUG[NEWLINE]3.将版本类型由Alpha变更为Beta[NEWLINE][NEWLINE]2025.10.26[NEWLINE]1.基于MPDLL修复类地行星、冰封世界、高原的地图脚本中山脉相关的计数错误[NEWLINE][NEWLINE]2025.10.31[NEWLINE]1.更改了英文集体统治的翻译[NEWLINE]2.缩小了作为隧道的堡垒模型，并新增战略视图下隧道图标[NEWLINE][NEWLINE]2025.12.16[NEWLINE]1.回合内获得舰载机科技时，允许航母立即购买新舰载机[NEWLINE]2.修复西北风可能补充普通导弹的BUG，虎式武装直升机不允许转场[NEWLINE]3.航母购买的舰载机将强制在当前单位上装载，避免购买舰载机后装载在其他航母上的问题[NEWLINE]4.法国UU大炮兵连需要架设但新增晋升：架设不消耗移动力[NEWLINE]5.略微提高AI太空船工厂倾向[NEWLINE]6.优化部分代码性能[NEWLINE]7.修复城市面板部分产能产出没有显示的问题[NEWLINE][NEWLINE]2026.1.17 FA[NEWLINE]1.军团、集团军以及部分精英的专属晋升会显示在单位旗帜上，以方便识别[NEWLINE]2.标准以及以下地图的城市间隔改为3[NEWLINE]3.使用标准以及以下地图进行难四以上游戏时，AI的初始移民数量(也包括侦察兵等)减少1[NEWLINE][NEWLINE]2026.2.5 FB[NEWLINE]1.自动化科技新增建筑：智能电解工厂，-5电力-6金+8铝，本城需要有工厂，金银铜铝+1产能[NEWLINE]2.诺贝尔奖的建造条件改为：本城需要为26人口，且全国拥有一座40人口城市，研发炸药后移除全国城市要求[NEWLINE]3.百科新增复杂晋升条件显示[NEWLINE][NEWLINE]2026.2.11[NEWLINE]1.修复火星车升级后无法选择专属晋升的问题[NEWLINE]2.更改部分晋升前置的实现方式[NEWLINE][NEWLINE]2026.4.7 FC[NEWLINE]1.在交易界面，城市交易被禁用的时候增加浮动提示[NEWLINE]2.修复AI的舰载机不传递晋升的问题[NEWLINE]3.舰载机列表和城市空军列表支持单位浮动UI[NEWLINE][NEWLINE]2026.5.15 FD[NEWLINE]1.修复了杰内大清真寺效果与文本说明不同的bug[NEWLINE]2.补足了部分文本的资源图标[NEWLINE]3.大先知自然诞生时不再清空所有信仰而是扣除所需信仰[NEWLINE][NEWLINE]2026.6.28 FE[NEWLINE]1.修复了数个文本错误[NEWLINE]2.新增信条：清心养性、圣邑繁衍、圣贤遗泽[NEWLINE][NEWLINE]2026.7.18 FF[NEWLINE]1.修复了从其他玩家处获得城市时卡顿的问题[NEWLINE]2.修复部分建筑在城市易手时效果不消失、光复后叠加的BUG[NEWLINE]3.军团/集团军合并时继承被合并单位的击杀数[NEWLINE]4.修复部分文本错误[NEWLINE]5.补全了部分UI显示[NEWLINE]6.重构了腐败相关不满，并修改了对应的内容与UI[NEWLINE]7.外交工具提示中显示扩张/边境承诺剩余回合数[NEWLINE]8.修复了右键百科时可能出现的错误跳转bug[NEWLINE]9.工程百科将显示该工程首个完成者和完成城市[NEWLINE]10.修复宗教殖民自动信仰购买忽略非首都圣城的问题[NEWLINE]11.百科新增晋升获取来源和被授予晋升的显示[NEWLINE]12.新增地块命名功能及UI[NEWLINE]SP现在支持在地图任意地块上添加自定义地名标签。[NEWLINE]【操作方式】将鼠标悬停在目标地块上，按下 Ctrl+N 快捷键，即可弹出命名对话框。输入名称后点击"确定"，该地块上方将显示浮动地名标签。[NEWLINE]【温馨提示】C5引擎显示，使用中文拼音输入法时无法显示选词栏，但是可以选到，也可以使用手写输入法。[NEWLINE]【颜色前缀】输入名称时以 .X 或 .XX 开头即可为标签染色。支持13种颜色：[NEWLINE].R 红色 .G 绿色 .BL 蓝色 .Y 黄色 .C 青色 .M 品红 .W 白色 .P 紫色 .N 藏青 .S 银色 .U 天蓝 .F 森林绿 .BR 棕色，不指定前缀时默认为红色。[NEWLINE]【清除命名】对已命名地块再次按 Ctrl+N，点击"清除"按钮即可删除。[NEWLINE]【存档兼容】地块命名数据会随存档保存，读档后可恢复。标签在进入城市界面时自动隐藏，可以通过小地图旁地块产出开关旁边选项开启/关闭地名显示。[NEWLINE][NEWLINE]2026.8.20 V10FinalG[NEWLINE][NEWLINE]一、新增内容[NEWLINE]1.为所有城邦新增了额外的基础盟友效果：[NEWLINE]a. 所有文化城邦新增基础效果：盟友政策阈值降低2%，接收移民阈值降低2%[NEWLINE]b. 所有军事城邦新增基础效果：盟友的陆军单位每回合获得1经验[NEWLINE]c. 所有海洋城邦新增基础效果：盟友的海上商路+1金钱（随时代增加）[NEWLINE]d. 所有宗教城邦新增基础效果：盟友信仰购买价格下降5%，盟友创立的宗教基础压力+10%[NEWLINE]e. 所有商业城邦新增基础效果：盟友奢侈品提供的幸福度总额增加5%，每回合获得1%国库结息（单次利息上限等同于时代数x100x游戏速度修正）[NEWLINE]2.新增世界奇观：万国宫，经济学解锁，+2外交威望（V11效果，未实装），+25%一次性影响力[NEWLINE]二、政策调整[NEWLINE]3. 对部分政策效果进行了修改：[NEWLINE]a. 传统右二（科举考试）修改为：全国每有3人口，最终科研+1，所有城市+3大科学家点数，学院+1科研[NEWLINE]b. 虔信左二（神权政治）修改为：每有一座城市信仰你为领袖的宗教，全国+2%文化。所有城市+3文学家点数。每处有市民工作的圣地+4本地快乐[NEWLINE]三、界面与UI[NEWLINE]4. 城邦界面新增捐赠额度:5000，现在可以查看城邦影响力排行前5的玩家各自的影响力和变化速率了[NEWLINE]5. 预埋了部分V11版本的UI（奖惩效果未实装）[NEWLINE]6. 补充了一些UI细节[NEWLINE]7. 修复了战略视图下部分UI丢失的bug[NEWLINE]四、Bug修复[NEWLINE]8. 修复了总督府没有降低新版腐败不满的bug[NEWLINE]9. 修复了道场和信条相关的文本错误[NEWLINE][NEWLINE]五、性能优化[NEWLINE]10. 尝试对一些卡顿点进行优化</Text>
+			<Text>2025.10.17[NEWLINE]0.本次更新版本为V10最终版，该版本稳定后不再进行内容更改，仅进行BUG修复[NEWLINE]1.AI会优先在临近首都的推荐地块铺城（首都临近城位较差时仍然会在远处铺城）(MPDLL)[NEWLINE]2.修复杰内、传教热情、福音神学对购买的大先知有效而对购买以外的传教士无效的问题(MPDLL)[NEWLINE]3.修复部分情况下瑞典诺贝尔奖的大科额外科研数值异常(MPDLL)[NEWLINE]4.修复AI的莫霍克移动后有概率隐形失效的问题(MPDLL)[NEWLINE]5.修复建筑过期后，部分政策的产出加成仍然生效的问题（如尚武精神、海事管理），魅力类仍然有效(MPDLL)[NEWLINE]6.修复商队单位异常死亡后商队数据还存在的问题(MPDLL)[NEWLINE]7.修复城邦赠送有数量限制的独特单位时会突破上限的问题(MPDLL)[NEWLINE]8.修复部分情况下交易面板资源数量显示不正常的问题(MPDLL)[NEWLINE]9.修复埃塞俄比亚UA对更多城市文明的战斗力加成远程无效的问题(MPDLL)[NEWLINE][NEWLINE]10.修复卢浮宫英文描述的错误以及一些其他文本错误[NEWLINE]11.调整并统一SP相关的开局选项文本颜色，并避免开关混淆[NEWLINE]12.统一了所有基础大类晋升的文本，并根据实际效果修复错误描述[NEWLINE]13.修复人力资源百科计算公式的描述错误[NEWLINE]14.修复部分情况下宗教裁判官面板显示“传教”而非“清除异教”的问题[NEWLINE]15.修复当文明UB无需前置建筑时，前置建筑UI面板上仍然显示解锁的问题(天守)[NEWLINE]16.修复城邦会建造侦察兵的问题[NEWLINE]17.所有余粮加成都将新增标注：（余粮），并统一繁体该类加成文本[NEWLINE]18.修正召回商队的文本描述[NEWLINE]19.调整了部分英文UA的描述，避免文明选择页面超出UI[NEWLINE][NEWLINE]20.传统开门：数值统一为3，修复英文描述错误问题[NEWLINE]21.商船舰队信仰购买商船的价格下调至120[NEWLINE]22.荣誉：[NEWLINE]a)尚武精神删除傀儡城金钱加成以及赠送法院，新增驻军可以消除占领城市不满（同法院效果）,同时对兵工厂和军事基地的产能加成增加至2[NEWLINE]b)军事传统新增：城市规模达到小型城市（6人口）时+5人力[NEWLINE]23.秩序-五年计划：新增相关加成设施+100%建造速度[NEWLINE]24.自由-资本主义：商路全国科研3%-&gt;2%[NEWLINE][NEWLINE]25.驿站新增属性：本城出发的陆地商路距离+20%[NEWLINE]26.内陆运河新增属性：本城河流对商路增益+20%(即25%-&gt;30%)[NEWLINE][NEWLINE]27.杰内大清真寺：晋升布道者的远行新增独有图标[NEWLINE]28.大图书馆的基础大科点数1-&gt;3[NEWLINE]29.太阳神巨像：删除基础金钱、文化产出、商路金钱加成、陆地商路距离加成[NEWLINE]30.摩索拉斯陵墓：删除全局快乐[NEWLINE][NEWLINE]31.朝鲜、亚述：UU龟船、攻城塔的重甲晋升删除，新增晋升：重型装甲，防御+50%，受到的最终伤害-2[NEWLINE]32.匈人：UU攻城锤攻击时额外获取4经验(不可继承)[NEWLINE]33.蒙古：UU怯薛统帅叠加晋升删除，新增晋升：黄金亲卫，两环内每个大军事家为自身+25%战斗力，上限50%[NEWLINE]34.中国：UA黄金时代来自城市数量的科研阈值(消除-&gt;减半)[NEWLINE]35.印度：UA主流宗教信徒+1%城市粮食产出(新增上限25%)[NEWLINE]36.瑞典：UB诺贝尔奖需要40人口才能建造，科研基数15%-&gt;20%[NEWLINE]37.暹罗：UB经院删除基础3信仰[NEWLINE]38.玛雅：UI删除原属性，更改为基础3科研，每临近一个伟人设施+2科研[NEWLINE]39.阿拉伯：[NEWLINE]a)UA新增信仰自己创立宗教的伊斯兰先知创作时文化翻倍[NEWLINE]b)UU伊斯兰先知创作文化回合基数4-&gt;2[NEWLINE]c)UB巴扎补上增加信仰产出的描述并同步驿站属性：本城出发的陆地商路距离+20%[NEWLINE]40.祖鲁：[NEWLINE]a)UA维护费减免由于接口无效删除，新增单位不会因为赤字被解散[NEWLINE]b)UB伊扎卡不再对民兵生效[NEWLINE]41.英国：UU主力舰不再减少花费和维护费[NEWLINE]42.埃塞俄比亚：UA改名为所罗门王，新增允许使用信仰购买露天剧场、画廊、歌剧院，[NEWLINE]43.葡萄牙：UU补充商品按钮新增右键作用于所有符合条件的单位[NEWLINE]44.荷兰：UB运河网新增属性：本城河流对商路增益+40%(即25%-&gt;35%)[NEWLINE]45.桑海：[NEWLINE]a)UA删除对贸易站加成[NEWLINE]b)UU远征舰队花费降低450-&gt;360，维护费降低24-&gt;18[NEWLINE][NEWLINE]46.新增神系：圣禋(yin)，临近城市的石祭坛+1信仰[NEWLINE]47.创立者信条：宗教殖民，移民价格上浮10%[NEWLINE]48.改革信条：耶稣会教育，对学院等建筑的信仰加成+2-&gt;+1[NEWLINE]49.新增改革：十字军，在圣城出现6个自带60点经验的圣殿骑士[NEWLINE][NEWLINE]50.创建神系信仰由6调整至8[NEWLINE]51.难六以上的AI发教阈值与单位训练加成独立，现为6（75%-&gt;100%)、7(66%-&gt;90%)、8(66%-&gt;80%)，同时神祠神庙的AI倾向回调[NEWLINE]52.降低了城邦任务间隔以及持续时间(减少1/3)[NEWLINE]53.大军事家升级军团/集团军不再占用相应名额[NEWLINE]54.将AI回滚部分被削弱的加成[NEWLINE]55.重新调整了国际移民UI[NEWLINE]56.部分战斗类型的晋升补全基础晋升前置以方便百科查看(除大黄蜂无法选择补给以外晋升外，有BUG请向管理员反馈)[NEWLINE][NEWLINE]2025.10.19[NEWLINE]1.修复远程海运单位被空袭时伤害异常问题，平民被空袭伤害与远程攻击同步(70点)，导弹保持秒杀平民设定 (MPDLL)[NEWLINE][NEWLINE]2025.10.24[NEWLINE]1.开局设置保存跳过快速移动和快速战斗，避免和游戏自动保存冲突[NEWLINE]2.修复类地行星地图巴林杰陨石坑、富士山、大平顶山奇观生成时周围山脉数量和原始设定可能不符的BUG[NEWLINE]3.将版本类型由Alpha变更为Beta[NEWLINE][NEWLINE]2025.10.26[NEWLINE]1.基于MPDLL修复类地行星、冰封世界、高原的地图脚本中山脉相关的计数错误[NEWLINE][NEWLINE]2025.10.31[NEWLINE]1.更改了英文集体统治的翻译[NEWLINE]2.缩小了作为隧道的堡垒模型，并新增战略视图下隧道图标[NEWLINE][NEWLINE]2025.12.16[NEWLINE]1.回合内获得舰载机科技时，允许航母立即购买新舰载机[NEWLINE]2.修复西北风可能补充普通导弹的BUG，虎式武装直升机不允许转场[NEWLINE]3.航母购买的舰载机将强制在当前单位上装载，避免购买舰载机后装载在其他航母上的问题[NEWLINE]4.法国UU大炮兵连需要架设但新增晋升：架设不消耗移动力[NEWLINE]5.略微提高AI太空船工厂倾向[NEWLINE]6.优化部分代码性能[NEWLINE]7.修复城市面板部分产能产出没有显示的问题[NEWLINE][NEWLINE]2026.1.17 FA[NEWLINE]1.军团、集团军以及部分精英的专属晋升会显示在单位旗帜上，以方便识别[NEWLINE]2.标准以及以下地图的城市间隔改为3[NEWLINE]3.使用标准以及以下地图进行难四以上游戏时，AI的初始移民数量(也包括侦察兵等)减少1[NEWLINE][NEWLINE]2026.2.5 FB[NEWLINE]1.自动化科技新增建筑：智能电解工厂，-5电力-6金+8铝，本城需要有工厂，金银铜铝+1产能[NEWLINE]2.诺贝尔奖的建造条件改为：本城需要为26人口，且全国拥有一座40人口城市，研发炸药后移除全国城市要求[NEWLINE]3.百科新增复杂晋升条件显示[NEWLINE][NEWLINE]2026.2.11[NEWLINE]1.修复火星车升级后无法选择专属晋升的问题[NEWLINE]2.更改部分晋升前置的实现方式[NEWLINE][NEWLINE]2026.4.7 FC[NEWLINE]1.在交易界面，城市交易被禁用的时候增加浮动提示[NEWLINE]2.修复AI的舰载机不传递晋升的问题[NEWLINE]3.舰载机列表和城市空军列表支持单位浮动UI[NEWLINE][NEWLINE]2026.5.15 FD[NEWLINE]1.修复了杰内大清真寺效果与文本说明不同的bug[NEWLINE]2.补足了部分文本的资源图标[NEWLINE]3.大先知自然诞生时不再清空所有信仰而是扣除所需信仰[NEWLINE][NEWLINE]2026.6.28 FE[NEWLINE]1.修复了数个文本错误[NEWLINE]2.新增信条：清心养性、圣邑繁衍、圣贤遗泽[NEWLINE][NEWLINE]2026.7.18 FF[NEWLINE]1.修复了从其他玩家处获得城市时卡顿的问题[NEWLINE]2.修复部分建筑在城市易手时效果不消失、光复后叠加的BUG[NEWLINE]3.军团/集团军合并时继承被合并单位的击杀数[NEWLINE]4.修复部分文本错误[NEWLINE]5.补全了部分UI显示[NEWLINE]6.重构了管理成本相关不满，并修改了对应的内容与UI[NEWLINE]7.外交工具提示中显示扩张/边境承诺剩余回合数[NEWLINE]8.修复了右键百科时可能出现的错误跳转bug[NEWLINE]9.工程百科将显示该工程首个完成者和完成城市[NEWLINE]10.修复宗教殖民自动信仰购买忽略非首都圣城的问题[NEWLINE]11.百科新增晋升获取来源和被授予晋升的显示[NEWLINE]12.新增地块命名功能及UI[NEWLINE]SP现在支持在地图任意地块上添加自定义地名标签。[NEWLINE]【操作方式】将鼠标悬停在目标地块上，按下 Ctrl+N 快捷键，即可弹出命名对话框。输入名称后点击"确定"，该地块上方将显示浮动地名标签。[NEWLINE]【温馨提示】C5引擎显示，使用中文拼音输入法时无法显示选词栏，但是可以选到，也可以使用手写输入法。[NEWLINE]【颜色前缀】输入名称时以 .X 或 .XX 开头即可为标签染色。支持13种颜色：[NEWLINE].R 红色 .G 绿色 .BL 蓝色 .Y 黄色 .C 青色 .M 品红 .W 白色 .P 紫色 .N 藏青 .S 银色 .U 天蓝 .F 森林绿 .BR 棕色，不指定前缀时默认为红色。[NEWLINE]【清除命名】对已命名地块再次按 Ctrl+N，点击"清除"按钮即可删除。[NEWLINE]【存档兼容】地块命名数据会随存档保存，读档后可恢复。标签在进入城市界面时自动隐藏，可以通过小地图旁地块产出开关旁边选项开启/关闭地名显示。[NEWLINE][NEWLINE]2026.8.20 V10FinalG[NEWLINE][NEWLINE]一、新增内容[NEWLINE]1.为所有城邦新增了额外的基础盟友效果：[NEWLINE]a. 所有文化城邦新增基础效果：盟友政策阈值降低2%，接收移民阈值降低2%[NEWLINE]b. 所有军事城邦新增基础效果：盟友的陆军单位每回合获得1经验[NEWLINE]c. 所有海洋城邦新增基础效果：盟友的海上商路+1金钱（随时代增加）[NEWLINE]d. 所有宗教城邦新增基础效果：盟友信仰购买价格下降5%，盟友创立的宗教基础压力+10%[NEWLINE]e. 所有商业城邦新增基础效果：盟友奢侈品提供的幸福度总额增加5%，每回合获得1%国库结息（单次利息上限等同于时代数x100x游戏速度修正）[NEWLINE]2.新增世界奇观：万国宫，经济学解锁，+2外交威望（V11效果，未实装），+25%一次性影响力[NEWLINE]二、政策调整[NEWLINE]3. 对部分政策效果进行了修改：[NEWLINE]a. 传统右二（科举考试）修改为：全国每有3人口，最终科研+1，所有城市+3大科学家点数，学院+1科研[NEWLINE]b. 虔信左二（神权政治）修改为：每有一座城市信仰你为领袖的宗教，全国+2%文化。所有城市+3文学家点数。每处有市民工作的圣地+4本地快乐[NEWLINE]三、界面与UI[NEWLINE]4. 城邦界面新增捐赠额度:5000，现在可以查看城邦影响力排行前5的玩家各自的影响力和变化速率了[NEWLINE]5. 预埋了部分V11版本的UI（奖惩效果未实装）[NEWLINE]6. 补充了一些UI细节[NEWLINE]7. 修复了战略视图下部分UI丢失的bug[NEWLINE]四、Bug修复[NEWLINE]8. 修复了总督府没有降低新版管理成本不满的bug[NEWLINE]9. 修复了道场和信条相关的文本错误[NEWLINE][NEWLINE]五、性能优化[NEWLINE]10. 尝试对一些卡顿点进行优化</Text>
 		</Row>
 		<Row Tag="TXT_KEY_RESOURCE_TOOLTIP_ERA_DECAY">
 			<Text>過{1_Era}後，每時代快樂 -1（最低 +1）</Text>
@@ -18738,7 +18737,7 @@
 			<Text>文化城邦盟友：{1_Num}%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_TP_POLICY_COST_CORRUPTION">
-			<Text>腐敗：{1_Num}%</Text>
+			<Text>[ICON_MANAGEMENT_COST]管理成本：{1_Num}%</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_TP_POLICY_COST_CAP">
 			<Text>受減免下限限制（{1_Num}%）</Text>
@@ -19587,10 +19586,10 @@
 			<Text>八.64位補丁發佈</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_0_HELP">
-			<Text>新版本完整名稱為Super Power V11 - Pillars of Sovereignty/超級大國V11 — 主權支柱[NEWLINE]本次更新內容較多，主要包含以下內容：[NEWLINE]1.現在58個城邦全部擁有獨特UA，可以為其盟友或朋友在遊戲中提供強大助力；[NEWLINE]遊戲百科、懸停城邦城市條等各處新增了城邦UA的展示，城邦在遊戲中的重要性將大幅提高。[NEWLINE]2.單人遊戲開局設置-高級選項新增允許自選本局遊戲內必定會出現的城邦；[NEWLINE]3.由於城邦盟友的大幅加強，新增數個對城邦盟友數量的平衡機制：[NEWLINE]a.外交威望機制：[NEWLINE]玩家會根據自身時代獲得基礎外交威望(遠古0，此後每個時代1)[NEWLINE]部分政策、信條、奇觀、領袖特性、城邦UA、世界議會項目會提供額外的外交威望；[NEWLINE]當玩家擁有的盟邦數量超過其當前外交威望時，每超限一個，獲得懲罰：[NEWLINE]（1）從任何渠道獲得的影響力-10%（超限十個後無法提高對任何城邦的影響力）;[NEWLINE]（2）全國來自人口的不滿+15%；[NEWLINE]（3）外交超限時，每個額外盟友使城邦影響力自然衰減速度+50%，且不再封頂；[NEWLINE]b.經濟援助機制：[NEWLINE]從遊戲開局起，所有城邦會持續循環開啟經濟援助，每輪持續20回合（受遊戲速度修正），一輪結束後立即開啟下一輪；[NEWLINE]主要文明可在城邦外交界面宣佈參與城邦的經濟援助（類似宣佈保護），參與期間每回合支付回合金（數額隨世界時代提升，[NEWLINE]遠古時代為1，此後每個時代+1），如果沒有手動退出，經濟援助會默認自動續約，外交總覽——城邦界面可以通過勾選，哪些城邦援助中斷後下次開啟自動簽約；[NEWLINE]（1）非盟友參與：每回合對該城邦+1影響力，中途退出無懲罰；[NEWLINE]（2）盟友參與：每回合維持影響力不衰減，若盟友未參與援助則每回合-1影響力；[NEWLINE]（3）盟友中途退出：立刻-20影響力，此後每回合-1影響力，本輪結束前不可重新參與；[NEWLINE]（4）非盟友中途退出：無懲罰，本輪結束前不可重新參與；[NEWLINE]（5）與城邦開戰會自動終止援助並按退出結算；城邦或玩家被滅國則援助關係直接終止；[NEWLINE]（6）經濟援助的金錢會進入城邦國庫，城邦被勒索時將會額外上供15%國庫現金；[NEWLINE]（7）城邦宮殿新增效果：每擁有10現金，境內敵軍降低1%戰鬥力；[NEWLINE]c.動態影響力下限機制：[NEWLINE]（1）成為城邦盟友需要的影響力不再是固定60點，而是會隨時代提升；[NEWLINE]（2）當前門檻：遠古60，古典90，中古150，啟蒙240，工業300，電氣400，全戰500，原子600，信息750，未來900；[NEWLINE]（3）在所有影響力達到盟友門檻的文明中，影響力最高的文明會成為城邦盟友；[NEWLINE]（4）現在大商業家和威尼斯商人提供的影響力隨時代增加（40），鄭和寶船為10；[NEWLINE]（5）紫禁城現在會降低15%成為城邦盟友需要的影響力下限，作為平衡，其降低腐敗不滿的效果從50%削弱為25%；[NEWLINE]d.援建點數機制：[NEWLINE]（1）為城邦提供經濟援助期間，玩家可以每回合獲得1點援建點數；[NEWLINE]（2）援建點數約等於另類的影響力，但僅限於在該城邦消費；[NEWLINE]（3）完成城邦的現金需求任務，可以額外獲得大量援建點數；[NEWLINE]（4）援建點數的用途包括：刷新該城邦給予的任務、抵消勒索城邦帶來的不良影響、[NEWLINE]指定城邦下次贈送的單位、 推動世界議會/聯合國加速進行；[NEWLINE]（5）以城邦名義譴責一個你已經譴責的文明（20點），目標對所有城邦的影響力下降5%；同一城邦對同一目標20回合內只能買一次，但可以同時在多個城邦買入；[NEWLINE]（6）請中立城邦斡旋停戰（40點），要求交戰雙方均未與該城邦交戰；[NEWLINE]（7）購買永久選票（60點），世界議會/聯合國投票永久+1，每個城邦限一次，復國不刷新；議會開會期間不可購買（需等下一次大會）；[NEWLINE]（8）要求應急提案（40點），大會前3回合且無提案權時獲得一個額外提案位，每次大會僅一個。[NEWLINE]e.新的城邦任務（遊戲百科已增加說明）：[NEWLINE]（1）完成指定國家奇觀；[NEWLINE]（2）全國x個城市普及某個建築（不會隨機到需要沿海/沿河或者特殊資源的建築）；[NEWLINE]（3）發現指定城市/城邦（工業時代後不再觸發）；獎勵吃遊戲速度修正的現金[NEWLINE]（4）斷絕和某城邦的商路（有商路通往城邦時才可能觸發，且判定同索取貢禮）；[NEWLINE]（5）希望玩家成為指定城邦的盟友(玩家外交威望餘量&gt;=2時才能觸發）；[NEWLINE]（6）在任務期限內研發某個指定科技（30x遊戲速度修正回合內，研發下一個時代的某個隨機科技）；[NEWLINE]（7）派駐一位間諜到該城邦完成一次選舉操控任務（不必成功，失敗也算，啟蒙時代後才會發佈）；[NEWLINE]（8）對指定玩家宣戰（只有該玩家對該城邦宣戰時觸發，且對所有未與城邦和該文明宣戰的文明發佈）；[NEWLINE]（9）攻佔某個玩家的原始首都（對所有與該城邦不處於交戰且與該文明宣戰的文明發佈）；唯一獎勵-一個王牌間諜，[NEWLINE]當某個玩家完成該任務後此任務本局遊戲不會再被發佈，所有未完成該任務的玩家被回收該任務。[NEWLINE]（10）在世界議會上宣佈該城邦受國際法保護（該城邦境內的他國敵軍可以被任何文明攻擊，而無需對軍隊所屬國宣戰），[NEWLINE]世界議會開啟後才能觸發，任務持續到下次提案結束。[NEWLINE]（11）在世界議會上對某個文明提起貿易制裁（同8.）。[NEWLINE]（12）在世界議會提議廢除城邦禁運（只在城邦禁運生效時觸發）。[NEWLINE]（13）在任務期限內對該城邦完成一次巨額捐贈（5000金錢或者甘托克盟友用信仰替代）。[NEWLINE]（14）與指定文明簽訂科研協定（雙方未開戰、對該城邦影響力均大於30且雙方個人任務均未滿時觸發，雙方都會收到該任務；持有任務的AI會主動宣友和簽訂科研協定）。[NEWLINE]（15）建立通往指定城市的國際商路（只由商業城邦發佈，且你的至少一座城市能建立通往該城市的國際商路；[NEWLINE]f.城邦相關文明修正：[NEWLINE]（1）威尼斯商人收購城邦後，將永久獲得該城邦的盟友級獨特能力；[NEWLINE]（2）希臘UA新增外交威望+2，但獲得影響力的效果下調；[NEWLINE]（3）羅馬新增UA：征服城邦原始首都後永久獲得該城邦的盟友級獨特能力；[NEWLINE]（4）奧地利UA改動：吞併城邦現在需要額外花費50援建點數，吞併後將永久獲得該城邦的盟友級獨特能力；[NEWLINE]4.城邦影響力自然衰減：[NEWLINE]城邦影響力超過基準影響力時，按當前影響力的1%/回合自然衰減（最低1點）；未達到盟友門檻時減半為0.5%/回合；敵對城邦和侵略者仍按更高的衰減倍率計算。</Text>
+			<Text>新版本完整名稱為Super Power V11 - Pillars of Sovereignty/超級大國V11 — 主權支柱[NEWLINE]本次更新內容較多，主要包含以下內容：[NEWLINE]1.現在58個城邦全部擁有獨特UA，可以為其盟友或朋友在遊戲中提供強大助力；[NEWLINE]遊戲百科、懸停城邦城市條等各處新增了城邦UA的展示，城邦在遊戲中的重要性將大幅提高。[NEWLINE]2.單人遊戲開局設置-高級選項新增允許自選本局遊戲內必定會出現的城邦；[NEWLINE]3.由於城邦盟友的大幅加強，新增數個對城邦盟友數量的平衡機制：[NEWLINE]a.外交威望機制：[NEWLINE]玩家會根據自身時代獲得基礎外交威望(遠古0，此後每個時代1)[NEWLINE]部分政策、信條、奇觀、領袖特性、城邦UA、世界議會項目會提供額外的外交威望；[NEWLINE]當玩家擁有的盟邦數量超過其當前外交威望時，每超限一個，獲得懲罰：[NEWLINE]（1）從任何渠道獲得的影響力-10%（超限十個後無法提高對任何城邦的影響力）;[NEWLINE]（2）全國來自人口的不滿+15%；[NEWLINE]（3）外交超限時，每個額外盟友使城邦影響力自然衰減速度+50%，且不再封頂；[NEWLINE]b.經濟援助機制：[NEWLINE]從遊戲開局起，所有城邦會持續循環開啟經濟援助，每輪持續20回合（受遊戲速度修正），一輪結束後立即開啟下一輪；[NEWLINE]主要文明可在城邦外交界面宣佈參與城邦的經濟援助（類似宣佈保護），參與期間每回合支付回合金（數額隨世界時代提升，[NEWLINE]遠古時代為1，此後每個時代+1），如果沒有手動退出，經濟援助會默認自動續約，外交總覽——城邦界面可以通過勾選，哪些城邦援助中斷後下次開啟自動簽約；[NEWLINE]（1）非盟友參與：每回合對該城邦+1影響力，中途退出無懲罰；[NEWLINE]（2）盟友參與：每回合維持影響力不衰減，若盟友未參與援助則每回合-1影響力；[NEWLINE]（3）盟友中途退出：立刻-20影響力，此後每回合-1影響力，本輪結束前不可重新參與；[NEWLINE]（4）非盟友中途退出：無懲罰，本輪結束前不可重新參與；[NEWLINE]（5）與城邦開戰會自動終止援助並按退出結算；城邦或玩家被滅國則援助關係直接終止；[NEWLINE]（6）經濟援助的金錢會進入城邦國庫，城邦被勒索時將會額外上供15%國庫現金；[NEWLINE]（7）城邦宮殿新增效果：每擁有10現金，境內敵軍降低1%戰鬥力；[NEWLINE]c.動態影響力下限機制：[NEWLINE]（1）成為城邦盟友需要的影響力不再是固定60點，而是會隨時代提升；[NEWLINE]（2）當前門檻：遠古60，古典90，中古150，啟蒙240，工業300，電氣400，全戰500，原子600，信息750，未來900；[NEWLINE]（3）在所有影響力達到盟友門檻的文明中，影響力最高的文明會成為城邦盟友；[NEWLINE]（4）現在大商業家和威尼斯商人提供的影響力隨時代增加（40），鄭和寶船為10；[NEWLINE]（5）紫禁城現在會降低15%成為城邦盟友需要的影響力下限，作為平衡，其降低管理成本不滿的效果從50%削弱為25%；[NEWLINE]d.援建點數機制：[NEWLINE]（1）為城邦提供經濟援助期間，玩家可以每回合獲得1點援建點數；[NEWLINE]（2）援建點數約等於另類的影響力，但僅限於在該城邦消費；[NEWLINE]（3）完成城邦的現金需求任務，可以額外獲得大量援建點數；[NEWLINE]（4）援建點數的用途包括：刷新該城邦給予的任務、抵消勒索城邦帶來的不良影響、[NEWLINE]指定城邦下次贈送的單位、 推動世界議會/聯合國加速進行；[NEWLINE]（5）以城邦名義譴責一個你已經譴責的文明（20點），目標對所有城邦的影響力下降5%；同一城邦對同一目標20回合內只能買一次，但可以同時在多個城邦買入；[NEWLINE]（6）請中立城邦斡旋停戰（40點），要求交戰雙方均未與該城邦交戰；[NEWLINE]（7）購買永久選票（60點），世界議會/聯合國投票永久+1，每個城邦限一次，復國不刷新；議會開會期間不可購買（需等下一次大會）；[NEWLINE]（8）要求應急提案（40點），大會前3回合且無提案權時獲得一個額外提案位，每次大會僅一個。[NEWLINE]e.新的城邦任務（遊戲百科已增加說明）：[NEWLINE]（1）完成指定國家奇觀；[NEWLINE]（2）全國x個城市普及某個建築（不會隨機到需要沿海/沿河或者特殊資源的建築）；[NEWLINE]（3）發現指定城市/城邦（工業時代後不再觸發）；獎勵吃遊戲速度修正的現金[NEWLINE]（4）斷絕和某城邦的商路（有商路通往城邦時才可能觸發，且判定同索取貢禮）；[NEWLINE]（5）希望玩家成為指定城邦的盟友(玩家外交威望餘量&gt;=2時才能觸發）；[NEWLINE]（6）在任務期限內研發某個指定科技（30x遊戲速度修正回合內，研發下一個時代的某個隨機科技）；[NEWLINE]（7）派駐一位間諜到該城邦完成一次選舉操控任務（不必成功，失敗也算，啟蒙時代後才會發佈）；[NEWLINE]（8）對指定玩家宣戰（只有該玩家對該城邦宣戰時觸發，且對所有未與城邦和該文明宣戰的文明發佈）；[NEWLINE]（9）攻佔某個玩家的原始首都（對所有與該城邦不處於交戰且與該文明宣戰的文明發佈）；唯一獎勵-一個王牌間諜，[NEWLINE]當某個玩家完成該任務後此任務本局遊戲不會再被發佈，所有未完成該任務的玩家被回收該任務。[NEWLINE]（10）在世界議會上宣佈該城邦受國際法保護（該城邦境內的他國敵軍可以被任何文明攻擊，而無需對軍隊所屬國宣戰），[NEWLINE]世界議會開啟後才能觸發，任務持續到下次提案結束。[NEWLINE]（11）在世界議會上對某個文明提起貿易制裁（同8.）。[NEWLINE]（12）在世界議會提議廢除城邦禁運（只在城邦禁運生效時觸發）。[NEWLINE]（13）在任務期限內對該城邦完成一次巨額捐贈（5000金錢或者甘托克盟友用信仰替代）。[NEWLINE]（14）與指定文明簽訂科研協定（雙方未開戰、對該城邦影響力均大於30且雙方個人任務均未滿時觸發，雙方都會收到該任務；持有任務的AI會主動宣友和簽訂科研協定）。[NEWLINE]（15）建立通往指定城市的國際商路（只由商業城邦發佈，且你的至少一座城市能建立通往該城市的國際商路；[NEWLINE]f.城邦相關文明修正：[NEWLINE]（1）威尼斯商人收購城邦後，將永久獲得該城邦的盟友級獨特能力；[NEWLINE]（2）希臘UA新增外交威望+2，但獲得影響力的效果下調；[NEWLINE]（3）羅馬新增UA：征服城邦原始首都後永久獲得該城邦的盟友級獨特能力；[NEWLINE]（4）奧地利UA改動：吞併城邦現在需要額外花費50援建點數，吞併後將永久獲得該城邦的盟友級獨特能力；[NEWLINE]4.城邦影響力自然衰減：[NEWLINE]城邦影響力超過基準影響力時，按當前影響力的1%/回合自然衰減（最低1點）；未達到盟友門檻時減半為0.5%/回合；敵對城邦和侵略者仍按更高的衰減倍率計算。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_1_HELP">
-			<Text>1.新增第4級間諜等級——王牌間諜：[NEWLINE]間諜等級現為「新進間諜→正式探員→高級特工→王牌間諜」;[NEWLINE]高級特工必須已經完成過以下三件事，才能晉升為王牌間諜：[NEWLINE]（1）成功竊取過一項科技；[NEWLINE]（2）擊殺過一名敵方間諜；[NEWLINE]（3）成功策划過一次城邦政變。[NEWLINE]每當有文明誕生王牌間諜時，都會向所有文明發出公告；除晉升外，也可通過城邦任務獎勵直接獲得王牌間諜；間諜總覽界面中，王牌間諜以最高等級的金色圖標顯示。[NEWLINE]2.王牌間諜的諜戰能力：[NEWLINE]a.政變強化：由王牌間諜發動的城邦政變，影響力赤字減半；[NEWLINE]b.政變防禦：盟友的王牌間諜在該城邦擔任反間諜時，敵方對該城邦的政變必定失敗；[NEWLINE]c.從容脫身：王牌間諜執行任務時，被發現的判定-100；[NEWLINE]d.反間諜：己方每有1名王牌間諜擔任反間諜，我方對敵方間諜的偵測判定+10。[NEWLINE]3.王牌間諜的跨領域能力：[NEWLINE]a.選票議價：駐在他國首都的王牌間諜外交官，使該國出售世界議會選票的價格降低80%；[NEWLINE]b.整肅吏治：己方每有1名王牌間諜擔任反間諜，全國城市腐敗-5%；[NEWLINE]c.移民引導：駐在移民來源國的王牌間諜外交官，使該國流向我國的移民速度+100%；[NEWLINE]d.外交威望：駐外的王牌間諜外交官每人提供+1外交威望；[NEWLINE]e.議會話語權：王牌間諜外交官在世界議會中價值3張選票（外交官選票未解鎖時不提供）。[NEWLINE]4.間諜點數機制：[NEWLINE]（1）新增間諜點數，類似大軍事家點數，由建築、政策、信條、領袖特性每回合提供；[NEWLINE]（2）累積達到閾值後自動獲得一名新間諜，每獲得一名間諜閾值都會提高，[NEWLINE]且提高幅度隨累計間諜數分段加大，第一個間諜閾值為100，後續每次需求+50；[NEWLINE]（3）間諜總覽界面新增間諜點數進度條，建築提示框中也會顯示間諜點數產出。[NEWLINE]5.諮詢外交官：[NEWLINE]與AI的交易界面新增【諮詢外交官】按鈕，可揭示該國對本交易的底線評估，詳細程度取決於駐紮在該國首都的外交官等級：[NEWLINE]正式探員顯示價值比值，高級特工顯示總評分與差額，王牌間諜顯示完整的逐項明細。[NEWLINE]6.外交談判：[NEWLINE]派駐外交官到某國首都後，可在交易界面發起【外交談判】，有概率觸發外交合作，使本回合我方回合金對該國的價值提升20%，觸發後進入冷卻；[NEWLINE]若通過外交談判達成的交易被判定為不正當獲利，駐該國的外交官將被降級為最低等級的新進間諜。[NEWLINE]7.選舉操控按間諜等級縮放：[NEWLINE]（1）贏得城邦選舉的影響力獎勵為「40 + 間諜等級²×5」（正式探員45、高級特工60、王牌間諜85）；[NEWLINE]（2）落敗方的影響力損失為「5 + 自身影響力×2%×獲勝間諜等級」；[NEWLINE]（3）永久盟友城邦不再參與選舉結算，勝負雙方均不受影響。[NEWLINE]8.情報搜集明細：[NEWLINE]間諜總覽界面重做，間諜在敵方城市搜集情報時，每回合產出的來源會逐項列出[NEWLINE]（基礎產出、該城市建築、該文明建築/奇觀、該文明政策、我方政策、城邦UA、間諜等級、間諜速度等）。</Text>
+			<Text>1.新增第4級間諜等級——王牌間諜：[NEWLINE]間諜等級現為「新進間諜→正式探員→高級特工→王牌間諜」;[NEWLINE]高級特工必須已經完成過以下三件事，才能晉升為王牌間諜：[NEWLINE]（1）成功竊取過一項科技；[NEWLINE]（2）擊殺過一名敵方間諜；[NEWLINE]（3）成功策划過一次城邦政變。[NEWLINE]每當有文明誕生王牌間諜時，都會向所有文明發出公告；除晉升外，也可通過城邦任務獎勵直接獲得王牌間諜；間諜總覽界面中，王牌間諜以最高等級的金色圖標顯示。[NEWLINE]2.王牌間諜的諜戰能力：[NEWLINE]a.政變強化：由王牌間諜發動的城邦政變，影響力赤字減半；[NEWLINE]b.政變防禦：盟友的王牌間諜在該城邦擔任反間諜時，敵方對該城邦的政變必定失敗；[NEWLINE]c.從容脫身：王牌間諜執行任務時，被發現的判定-100；[NEWLINE]d.反間諜：己方每有1名王牌間諜擔任反間諜，我方對敵方間諜的偵測判定+10。[NEWLINE]3.王牌間諜的跨領域能力：[NEWLINE]a.選票議價：駐在他國首都的王牌間諜外交官，使該國出售世界議會選票的價格降低80%；[NEWLINE]b.整肅吏治：己方每有1名王牌間諜擔任反間諜，全國城市管理成本-5%；[NEWLINE]c.移民引導：駐在移民來源國的王牌間諜外交官，使該國流向我國的移民速度+100%；[NEWLINE]d.外交威望：駐外的王牌間諜外交官每人提供+1外交威望；[NEWLINE]e.議會話語權：王牌間諜外交官在世界議會中價值3張選票（外交官選票未解鎖時不提供）。[NEWLINE]4.間諜點數機制：[NEWLINE]（1）新增間諜點數，類似大軍事家點數，由建築、政策、信條、領袖特性每回合提供；[NEWLINE]（2）累積達到閾值後自動獲得一名新間諜，每獲得一名間諜閾值都會提高，[NEWLINE]且提高幅度隨累計間諜數分段加大，第一個間諜閾值為100，後續每次需求+50；[NEWLINE]（3）間諜總覽界面新增間諜點數進度條，建築提示框中也會顯示間諜點數產出。[NEWLINE]5.諮詢外交官：[NEWLINE]與AI的交易界面新增【諮詢外交官】按鈕，可揭示該國對本交易的底線評估，詳細程度取決於駐紮在該國首都的外交官等級：[NEWLINE]正式探員顯示價值比值，高級特工顯示總評分與差額，王牌間諜顯示完整的逐項明細。[NEWLINE]6.外交談判：[NEWLINE]派駐外交官到某國首都後，可在交易界面發起【外交談判】，有概率觸發外交合作，使本回合我方回合金對該國的價值提升20%，觸發後進入冷卻；[NEWLINE]若通過外交談判達成的交易被判定為不正當獲利，駐該國的外交官將被降級為最低等級的新進間諜。[NEWLINE]7.選舉操控按間諜等級縮放：[NEWLINE]（1）贏得城邦選舉的影響力獎勵為「40 + 間諜等級²×5」（正式探員45、高級特工60、王牌間諜85）；[NEWLINE]（2）落敗方的影響力損失為「5 + 自身影響力×2%×獲勝間諜等級」；[NEWLINE]（3）永久盟友城邦不再參與選舉結算，勝負雙方均不受影響。[NEWLINE]8.情報搜集明細：[NEWLINE]間諜總覽界面重做，間諜在敵方城市搜集情報時，每回合產出的來源會逐項列出[NEWLINE]（基礎產出、該城市建築、該文明建築/奇觀、該文明政策、我方政策、城邦UA、間諜等級、間諜速度等）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_2_HELP">
 			<Text>1.專家槽位整合(MPDLL)[NEWLINE]同類建築可以同時提供專家槽了，現在專家槽不再綁定建築類；[NEWLINE]2.空戰整合[NEWLINE]現在點擊遊獵按鈕看到的是真實的遊獵VS攔截的戰鬥預覽，修復了沒有遠程攻擊能力的攔截單位，空戰傷害有誤的問題，[NEWLINE]修改了遊獵攔截的戰鬥力計算規則：[NEWLINE]（1）遊獵與攔截統一按「遠程攻擊」結算（原版攔截方按域使用防禦值，導致海上攔截單位被一擊秒殺、而遊獵飛機毫髮無損）；[NEWLINE]（2）沒有遠程攻擊力的單位，以自身基礎近戰力量的50%進行攔截；[NEWLINE]（3）遊獵與攔截的晉升加成改為與其它修正加法疊加（原先乘在最終力量上，會連帶放大域加成、戰略資源懲罰等修正）；[NEWLINE]（4）遊獵規則從Lua移入DLL，預覽給出雙向傷害，並列出遊獵/攔截力量修正的明細；[NEWLINE]（5）空優戰機、艦載戰機、攻擊機、戰略轟炸機新增：與空軍單位作戰時，射程每多1點+10%遠程壓制；[NEWLINE]（6）遊獵飛機從攔截單位受到的傷害降為正常的50%；遊獵方獲得4點攻擊經驗（對空中攔截、地面防空、地面目標三條路徑均適用）；[NEWLINE]（7）修復了地面單位的疊打會誤傷空襲方航母的問題；[NEWLINE]（8）修正了多項防空與空中作戰晉升的說明文本，使其與實際數值一致（如空優戰機每回合可攔截兩次、空中遊獵的+400%遊獵力量、反直升機對直升機的加成等）。[NEWLINE]3.國際移民整合[NEWLINE]現在國際移民已內置進入MPDLL實現，同時修改了國際移民的進度UI；[NEWLINE]4.建築升級整合[NEWLINE]現在建築升級改為MPDLL實現，且不再逐個城市逐個建築通知玩家，只會在右側統一通知有哪些建築升級了。[NEWLINE]測試：現在八級難度的AI也能自動觸發建築升級效果；[NEWLINE]5.建築類效果統計整合(MPDLL)[NEWLINE]政策、信條、城邦UA中按建築類統計的效果，現在會統計該類下所有未過期的建築（包括獨特建築/替代建築），不再只統計文明默認建築。</Text>

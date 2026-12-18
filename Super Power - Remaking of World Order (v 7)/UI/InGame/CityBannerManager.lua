@@ -418,7 +418,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 				local tip = Locale.ConvertTextKey("TXT_KEY_CITY_PUPPET")
 				if estimatedLevel >= 0 then
 					tip = tip
-						.. "[NEWLINE]"
+						.. "[NEWLINE][ICON_MANAGEMENT_COST]"
 						.. Locale.ConvertTextKey(
 							"TXT_KEY_CITYBANNER_CORRUPTION_ANNEX_PUPPET_LEVEL_PREVIEW",
 							estimatedLevel
@@ -532,7 +532,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 					local iAntiCorruptionBuildingID = getAntiCorruptionBuildingID(player, iCityLevel)
 					local sCityLevelIconString = getCorruptionLevelIconString(iCityLevel)
 					sCityLevelIcon = sCityLevelIconString
-					sCityLevelIconTT = getCorruptionScoreReport(player, city) .. Locale.ConvertTextKey(string.format("TXT_KEY_BUILDING_CITY_HALL_LV%d_HELP", iTureLevel))
+					sCityLevelIconTT = "[ICON_MANAGEMENT_COST]" .. getCorruptionScoreReport(player, city) .. Locale.ConvertTextKey(string.format("TXT_KEY_BUILDING_CITY_HALL_LV%d_HELP", iTureLevel))
 					if iAntiCorruptionBuildingID ~= -1 and not city:IsHasBuilding(iAntiCorruptionBuildingID) then
 						sCityLevelIcon = sCityLevelIcon .. "[ICON_HAPPINESS_3] "
 					end
