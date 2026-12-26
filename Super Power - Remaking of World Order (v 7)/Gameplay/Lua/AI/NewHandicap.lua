@@ -1,5 +1,13 @@
 -- New Handicap
 include("LaborPowerHelp")
+-- With the new war AI of the DLL (Defines.SP_SMART_WAR_AI = 1) computer players train and buy their own army: no free
+-- units, and no ships turned into land units when a war starts. An older DLL does not have the define, that counts as off.
+local bSmartWarAI = (GameDefines["SP_SMART_WAR_AI"] or 0) > 0
+-- With it on, the units they train get no free promotions either (SP_ARMY_NO_FREE_PROMOTIONS)
+local bNoFreePromotions = bSmartWarAI and (GameDefines["SP_ARMY_NO_FREE_PROMOTIONS"] or 0) > 0
+-- and a civilization that loses a city to another computer player keeps its unseen units (SP_ARMY_NO_UNIT_CULL)
+local bNoUnitCull = bSmartWarAI and (GameDefines["SP_ARMY_NO_UNIT_CULL"] or 0) > 0
+
 local RangedUnitID = GameInfo.UnitPromotions["PROMOTION_ARCHERY_COMBAT"].ID
 local CitySiegeID = GameInfo.UnitPromotions["PROMOTION_CITY_SIEGE"].ID
 local LandAOEUnitID = GameInfo.UnitPromotions["PROMOTION_SPLASH_DAMAGE"].ID
@@ -382,7 +390,9 @@ function AIUnitsAssist(playerID)
         end
     end
 end
-GameEvents.PlayerDoTurn.Add(AIUnitsAssist)
+if not bSmartWarAI then
+    GameEvents.PlayerDoTurn.Add(AIUnitsAssist)
+end
 
 ------------------------------------------------------------Enhance AI when lose its city to human------------------------------------------------
 
@@ -411,7 +421,7 @@ function AICityCaptured(oldPlayerID, iCapital, iX, iY, newPlayerID, bConquest, i
     end
 
     ---------- help AI defend their land when human is pushing!!!!!!
-    if pCity:GetPopulation() > 2 and PlayerAtWarWithHuman(OldPlayer) and NewPlayer:IsHuman() and not OldPlayer:IsHuman() and not OldPlayer:IsCapitalCapturedBy(newPlayerID) and OldPlayer:GetNumUnits() < NumMaxUnits then
+    if not bSmartWarAI and pCity:GetPopulation() > 2 and PlayerAtWarWithHuman(OldPlayer) and NewPlayer:IsHuman() and not OldPlayer:IsHuman() and not OldPlayer:IsCapitalCapturedBy(newPlayerID) and OldPlayer:GetNumUnits() < NumMaxUnits then
         print("AI lost a city to human!")
 
         if OldPlayer == CityOriginalOwner and OldPlayer:GetNumUnits() < NewPlayer:GetNumUnits() * 1.2 then
@@ -456,7 +466,7 @@ function AICityCaptured(oldPlayerID, iCapital, iX, iY, newPlayerID, bConquest, i
     if not OldPlayer:IsHuman() and not NewPlayer:IsHuman() then
 
         if OldPlayer == CityOriginalOwner then
-            if AICanBeBoss(NewPlayer) then
+            if not bSmartWarAI and AICanBeBoss(NewPlayer) then
                 local bNumMaxUnits = (NewPlayer:GetNumCities()) * 25
                 if bNumMaxUnits > 1000 then
                     bNumMaxUnits = 1000
@@ -494,14 +504,20 @@ function AICityCaptured(oldPlayerID, iCapital, iX, iY, newPlayerID, bConquest, i
             if OldPlayerCapital ~= nil then
                 DistanceToCapital = Map.PlotDistance(iX, iY, OldPlayerCapital:GetX(), OldPlayerCapital:GetY());
             end
-            if not PlayerAtWarWithHuman(OldPlayer) and pCity:GetPopulation() >= math.max(OldPlayerCurrentEra, 3) and DistanceToCapital <= 16 then
+            if not (bNoUnitCull and OldPlayer:IsMajorCiv()) and not PlayerAtWarWithHuman(OldPlayer) and pCity:GetPopulation() >= math.max(OldPlayerCurrentEra, 3) and DistanceToCapital <= 16 then
+                -- Headless comparisons can opt out of the city-loss purge.
+                local disableCityLossPurge = rawget(_G, "SP_DISABLE_AI_CITY_LOSS_PURGE") == true
                 for unit in OldPlayer:Units() do
                     if unit ~= nil then
                         local plot = unit:GetPlot()
                         if plot ~= nil then
                             if not PlotIsVisibleToHuman(plot) then
-                                unit:Kill()
-                                print("Kill Weak AI's units to let AI's war go faster!")
+                                if disableCityLossPurge then
+                                    print("SP city-loss purge skipped", oldPlayerID, unit:GetID())
+                                else
+                                    unit:Kill()
+                                    print("Kill Weak AI's units to let AI's war go faster!")
+                                end
                             end
                         end
                     end
@@ -563,7 +579,7 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
         end
     end
 
-    if handicap >= 3 and player:GetCurrentEra() > 1 and player:CalculateGoldRate() > 20 and not PlotIsVisibleToHuman(plot) then
+    if not bNoFreePromotions and handicap >= 3 and player:GetCurrentEra() > 1 and player:CalculateGoldRate() > 20 and not PlotIsVisibleToHuman(plot) then
         if unit:IsHasPromotion(BomberID) then
             unit:SetHasPromotion(NapalmBomb1ID, true)
             unit:SetHasPromotion(NapalmBomb2ID, true)
@@ -760,7 +776,7 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
         --print("AI coastal cities count:" .. AICoastalCitiesCount)
 
         if AICoastalCitiesCount > AICityCount / 1.5 then
-            if player:GetCurrentEra() >= 2 then
+            if not bSmartWarAI and player:GetCurrentEra() >= 2 then
                 if unit:IsRanged() then
                     AIForceBuildNavalHRUnits(unitX, unitY, player)
                 else
@@ -793,6 +809,9 @@ GameEvents.CityTrained.Add(AIPromotion)
 ---------------------------------------------------------------------Check if AI has too many units of same type----------------------------------------------------
 
 function AINeedEscortUnit(player)
+    if bSmartWarAI then
+        return false
+    end
     if AICanBeBoss(player) or player:HasPolicy(GameInfoTypes["POLICY_AI_BONUS_WAR_LV2"]) or PlayerAtWarWithHuman(player) then
         return true
     else
@@ -1058,6 +1077,8 @@ function ChangeUnitsToLand(iTeam1, iTeam2, bWar)
         end
     end
 end
-Events.WarStateChanged.Add(ChangeUnitsToLand)
+if not bSmartWarAI then
+    Events.WarStateChanged.Add(ChangeUnitsToLand)
+end
 
 print("New Handicap Check Pass!")
