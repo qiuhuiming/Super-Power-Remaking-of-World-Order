@@ -340,6 +340,50 @@ function GetCSUAScaledFixedDamage(pUnit, pPlot, iValue)
 end
 
 --------------------------------------------------------------------------------
+-- What barbarian kings and their tribes add to the strength of a unit. All numbers come from the DLL.
+-- They are 0 without the Barbarian King mod, and an older DLL does not have the functions.
+-- pOpponent is nil if the opponent is a city.
+--------------------------------------------------------------------------------
+function AddBarbarianTribeEntries(pUnit, pOpponent, pCombatDataIM, bForMe, bRanged)
+
+	-- An embarked unit defends itself with a fixed strength
+	if (not bForMe and pUnit:IsEmbarked()) then
+		return;
+	end
+
+	local controlTable;
+
+	if (pUnit.GetBarbarianTribeCombatModifiers ~= nil) then
+		local iBurned, iHeld, iCapital = pUnit:GetBarbarianTribeCombatModifiers(pOpponent);
+		local entries = {
+			{"TXT_KEY_EUPANEL_TRIBE_BURNED_CITIES", iBurned},
+			{"TXT_KEY_EUPANEL_TRIBE_HELD_CITIES", iHeld},
+			{"TXT_KEY_EUPANEL_TRIBE_HOLDS_CAPITAL", iCapital},
+		};
+		for _, entry in ipairs(entries) do
+			if (entry[2] ~= 0) then
+				controlTable = pCombatDataIM:GetInstance();
+				controlTable.Text:LocalizeAndSetText(entry[1]);
+				controlTable.Value:SetText(GetFormattedText("", entry[2], bForMe, true));
+			end
+		end
+	end
+
+	-- Nearby enemies raise the base strength in melee. A unit that shoots, or that is shot at and
+	-- has a ranged strength of its own, uses that one instead.
+	local bRangedStrength = bRanged and pUnit:GetBaseRangedCombatStrength() > 0
+		and (bForMe or (pUnit:GetDomainType() ~= DomainTypes.DOMAIN_SEA and not pUnit:IsRangedSupportFire()));
+	if (pUnit.GetNearbyEnemyStrengthBonus ~= nil and not bRangedStrength) then
+		local iBonus = pUnit:GetNearbyEnemyStrengthBonus();
+		if (iBonus ~= 0) then
+			controlTable = pCombatDataIM:GetInstance();
+			controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_NEARBY_ENEMY_STRENGTH");
+			controlTable.Value:SetText(GetFormattedText("", iBonus, bForMe, false, "[ICON_STRENGTH][COLOR_CYAN]+"));
+		end
+	end
+end
+
+--------------------------------------------------------------------------------
 -- Refresh Combat Odds
 --------------------------------------------------------------------------------
 function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
@@ -841,6 +885,9 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 				controlTable.Value:SetText(GetFormattedText(strText, iModifier, true, true));
 			end
 
+			-- Barbarian kings
+			AddBarbarianTribeEntries(pMyUnit, nil, g_MyCombatDataIM, true, bRanged);
+
 			iModifier = pMyPlayer:GetFoundedReligionEnemyCityCombatMod(pPlot);
 			if (iModifier ~= 0) then
 				controlTable = g_MyCombatDataIM:GetInstance();
@@ -1201,6 +1248,9 @@ function AddAttackStrengthBonusEntries(pAttacker, pDefender, pTargetPlot, pComba
 				controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CSUA_ALLY");
 				controlTable.Value:SetText(GetFormattedText(strText, iModifier, bForMe, true));
 			end
+
+			-- Barbarian kings and their tribes
+			AddBarbarianTribeEntries(pAttacker, pDefender, pCombatDataIM, bForMe, bRanged);
 
 			-- Bonus for fighting in one's lands
 			if (pTargetPlot:IsFriendlyTerritory(iAttackerPlayer)) then
@@ -2672,6 +2722,9 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit)
 					controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
 				end
 
+				-- Barbarian kings and their tribes
+				AddBarbarianTribeEntries(pTheirUnit, pMyUnit, g_TheirCombatDataIM, false, bRanged);
+
 				-- Bonus for fighting in one's lands
 				if (pToPlot:IsFriendlyTerritory(iTheirPlayer)) then
 					iModifier = pTheirUnit:GetFriendlyLandsModifier();
@@ -3305,6 +3358,9 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 			controlTable.Text:LocalizeAndSetText("TXT_KEY_EUPANEL_BONUS_CSUA_ALLY");
 			controlTable.Value:SetText(GetFormattedText(strText, iModifier, false, true));
 		end
+
+		-- Barbarian kings and their tribes
+		AddBarbarianTribeEntries(theirUnit, nil, g_TheirCombatDataIM, false, true);
 
 		-- Bonus for fighting in one's lands
 		if (theirPlot:IsFriendlyTerritory(iTheirPlayer)) then

@@ -20476,6 +20476,18 @@
 		<Row Tag="TXT_KEY_EUPANEL_BONUS_INTERCEPTION_STRENGTH">
 			<Text>拦截[ICON_STRENGTH]战斗力修正</Text>
 		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_TRIBE_BURNED_CITIES">
+			<Text>焚毁的城市</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_TRIBE_HELD_CITIES">
+			<Text>占据的城市</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_TRIBE_HOLDS_CAPITAL">
+			<Text>占据你的首都</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_NEARBY_ENEMY_STRENGTH">
+			<Text>附近的敌军</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VENETIAN_MERCHANT">
 			<Text>威尼斯的特殊伟人单位，替代大商业家。除了可以进行贸易任务外，还可以立刻购买城邦，将其变为威尼斯的傀儡城市。收购[ICON_CITY_STATE]城邦后，可永久获得该城邦的盟友级独特能力。</Text>
 		</Replace>

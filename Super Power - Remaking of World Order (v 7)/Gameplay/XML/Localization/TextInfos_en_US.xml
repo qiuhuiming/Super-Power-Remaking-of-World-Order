@@ -22016,6 +22016,18 @@
 		<Row Tag="TXT_KEY_EUPANEL_BONUS_INTERCEPTION_STRENGTH">
 			<Text>Interception [ICON_STRENGTH]Strength Modifier</Text>
 		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_TRIBE_BURNED_CITIES">
+			<Text>Burned cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_TRIBE_HELD_CITIES">
+			<Text>Conquered cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_TRIBE_HOLDS_CAPITAL">
+			<Text>Holds your capital</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_NEARBY_ENEMY_STRENGTH">
+			<Text>Nearby enemies</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VENETIAN_MERCHANT">
 			<Text>This Venetian unique Great Person replaces the Great Merchant. Aside from the ability to Conduct a Trade Mission, the Merchant of Venice can purchase City-States outright, bringing them under Venetian control as a Puppet. Buying out a [ICON_CITY_STATE] City-State permanently grants its ally-tier Unique Ability.</Text>
 		</Replace>

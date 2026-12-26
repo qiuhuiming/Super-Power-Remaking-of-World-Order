@@ -20282,6 +20282,18 @@
 		<Row Tag="TXT_KEY_EUPANEL_BONUS_INTERCEPTION_STRENGTH">
 			<Text>攔截[ICON_STRENGTH]戰鬥力修正</Text>
 		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_TRIBE_BURNED_CITIES">
+			<Text>焚毀的城市</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_TRIBE_HELD_CITIES">
+			<Text>佔據的城市</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_TRIBE_HOLDS_CAPITAL">
+			<Text>佔據你的首都</Text>
+		</Row>
+		<Row Tag="TXT_KEY_EUPANEL_NEARBY_ENEMY_STRENGTH">
+			<Text>附近的敵軍</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_VENETIAN_MERCHANT">
 			<Text>威尼斯的特色單位，以取代大商業家。除可執行貿易任務外，威尼斯商人也可購買城邦統治權，使其成為威尼斯的傀儡城市。收購[ICON_CITY_STATE]城邦後，可永久獲得該城邦的盟友級獨特能力。</Text>
 		</Replace>
