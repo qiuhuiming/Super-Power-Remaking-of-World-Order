@@ -4,6 +4,7 @@
 include( "IconSupport" );
 include( "InstanceManager" );
 include( "CorruptionUIUtils" )
+include( "LaborPowerHelp" )
 
 local reOpenEOfromCV = false;
 local defaultErrorTextureSheet = "CityBannerProductionImage.dds";
@@ -161,7 +162,7 @@ function UpdateDisplay()
 		sortEntry.Strength = math.floor( pCity:GetStrengthValue() / 100 );
         instance.Defense:SetText( sortEntry.Strength );
         
-        sortEntry.Production = pCity:GetProductionNameKey();
+        sortEntry.Production = GetCityProductionName(pCity);
         ProductionDetails( pCity, instance );
 
 		sortEntry.CityName = pCity:GetName();
@@ -916,7 +917,7 @@ function ProductionDetails( city, instance )
 	
 
 	-- Update Production Name
-	local cityProductionName = city:GetProductionNameKey();
+	local cityProductionName = GetCityProductionName(city);
 	if cityProductionName == nil or string.len(cityProductionName) == 0 then
 		cityProductionName = "TXT_KEY_PRODUCTION_NO_PRODUCTION";
 	end

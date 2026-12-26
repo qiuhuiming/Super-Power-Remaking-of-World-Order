@@ -6,6 +6,7 @@
 include( "IconSupport" );
 include( "InstanceManager" );
 include( "CommonBehaviors" );
+include( "LaborPowerHelp" );
 
 local m_PopupInfo = nil;
 
@@ -323,7 +324,7 @@ function UpdateDisplay()
 			print(ImageMaskName);
 		end
 		
-		local strToolTip = Locale.ConvertTextKey(policyBranchInfo.Help);
+		local strToolTip = GetPolicyBranchHelpWithLaborPower( policyBranchInfo );
 		
 		-- Era Prereq
 		local iEraPrereq = GameInfoTypes[policyBranchInfo.EraPrereq]
@@ -444,7 +445,7 @@ function UpdateDisplay()
 			local thisPolicyIcon = policyIcons[i];
 			
 			-- Tooltip
-			local strTooltip = Locale.ConvertTextKey( policyInfo.Help );
+			local strTooltip = GetHelpWithLaborPower( policyInfo );
 			
 			-- Player already has Policy
 			if player:HasPolicy( i ) then
@@ -530,7 +531,7 @@ function UpdateDisplay()
 		 	labelControl:LocalizeAndSetText(tenet.Description);
 		 	lockControl:SetHide(true);
      		if (tenet.Help ~= nil) then
-     			local strToolTip = Locale.ConvertTextKey(tenet.Help);
+     			local strToolTip = GetHelpWithLaborPower(tenet);
      			buttonControl:SetToolTipString(strToolTip);
      		end
      	else
@@ -562,7 +563,7 @@ function UpdateDisplay()
 		    local tenet = GameInfo.Policies[iLevel2Tenets[i]];
      		labelControl:LocalizeAndSetText(tenet.Description);
      		if (tenet.Help ~= nil) then
-     			local strToolTip = Locale.ConvertTextKey(tenet.Help);
+     			local strToolTip = GetHelpWithLaborPower(tenet);
      			buttonControl:SetToolTipString(strToolTip);
       		end
     		lockControl:SetHide(true);
@@ -599,7 +600,7 @@ function UpdateDisplay()
      		labelControl:LocalizeAndSetText(tenet.Description);
      		lockControl:SetHide(true);
      		if (tenet.Help ~= nil) then
-     			local strToolTip = Locale.ConvertTextKey(tenet.Help);
+     			local strToolTip = GetHelpWithLaborPower(tenet);
      			buttonControl:SetToolTipString(strToolTip);
       		end
      	else
@@ -762,7 +763,7 @@ function TenetSelect(ideologyButtonNumber)
 			if (tenet ~= nil) then
 				local entry = g_TenetInstanceManager:GetInstance();
 				if (tenet.Help ~= nil) then
-					entry.TenetLabel:LocalizeAndSetText(tenet.Help);
+					entry.TenetLabel:SetText(GetHelpWithLaborPower(tenet));
 				else
 					local szName = Locale.ConvertTextKey(tenet.Description);
 					entry.TenetLabel:SetText("[COLOR_POSITIVE_TEXT]" .. szName .. "[ENDCOLOR]");

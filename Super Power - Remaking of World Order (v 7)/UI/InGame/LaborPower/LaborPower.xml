@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha">
+
+	<!-- One choice for the tile -->
+	<Instance Name="ChoiceInstance">
+		<Button ID="ChoiceButton" Offset="4,0" Size="284,36">
+			<Box ID="WantedFrame" Size="284,36" Color="120.102.64.255" Hidden="1">
+				<Box Anchor="C,C" Size="282,34" Color="26.58.56.255"/>
+			</Box>
+			<ShowOnMouseOver>
+				<Box Size="284,36" Color="60.120.114.120"/>
+			</ShowOnMouseOver>
+			<Image ID="Icon" Anchor="L,C" Offset="10,0" Size="28,28" Texture="SP_WorksIcons.dds" TextureOffset="1,109"/>
+			<Image ID="Hammer" Anchor="L,C" Offset="18,6" Size="22,22" Texture="SP_WorksIcons.dds" TextureOffset="292,200"/>
+			<Label ID="ChoiceName" Anchor="L,C" Offset="48,0" Font="TwCenMT18" TruncateWidth="128"/>
+			<Label ID="ChoiceTurns" Anchor="R,C" Offset="10,0" Font="TwCenMT16"/>
+		</Button>
+	</Instance>
+
+	<!-- One other action for the tile -->
+	<Instance Name="ActionInstance">
+		<Button ID="ActionButton" Offset="4,0" Size="284,32">
+			<ShowOnMouseOver>
+				<Box Size="284,32" Color="60.120.114.120"/>
+			</ShowOnMouseOver>
+			<Image ID="Icon" Anchor="L,C" Offset="10,0" Size="28,28" Texture="SP_WorksIcons.dds" TextureOffset="1,109"/>
+			<Label ID="ActionName" Anchor="L,C" Offset="48,0" Font="TwCenMT16" TruncateWidth="226" Color0="168.166.146.255" Color1="0.0.0.200"/>
+		</Button>
+	</Instance>
+
+	<!-- One city in the list: its Labor Power of the limit, orders, what is idle -->
+	<Instance Name="CityInstance">
+		<Button ID="CityButton" Size="308,46">
+			<Box ID="CityFrame" Size="308,45" Color="120.102.64.255" Hidden="1">
+				<Box Anchor="C,C" Size="306,43" Color="26.58.56.255"/>
+			</Box>
+			<ShowOnMouseOver>
+				<Box Size="308,45" Color="60.120.114.120"/>
+			</ShowOnMouseOver>
+			<Image ID="CityStar" Anchor="L,C" Offset="8,-9" Size="16,16" Texture="SP_WorksIcons.dds" TextureOffset="228,200"/>
+			<Label ID="CityName" Anchor="L,C" Offset="10,-9" Font="TwCenMT18"/>
+			<Label ID="CityPower" Anchor="R,C" Offset="10,-9" Font="TwCenMT18"/>
+			<Label ID="CitySub" Anchor="L,C" Offset="10,11" Font="TwCenMT14" TruncateWidth="215" Color0="168.166.146.255" Color1="0.0.0.200"/>
+			<Label ID="CityState" Anchor="R,C" Offset="10,11" Font="TwCenMT14" Color0="168.166.146.255" Color1="0.0.0.200"/>
+			<Box Anchor="L,B" Offset="8,0" Size="292,1" Color="90.84.64.110"/>
+		</Button>
+	</Instance>
+
+	<!-- Work that a city does on its own -->
+	<Instance Name="AutoInstance">
+		<Button ID="AutoButton" Size="308,38">
+			<ShowOnMouseOver>
+				<Box Size="308,37" Color="60.120.114.120"/>
+			</ShowOnMouseOver>
+			<Image ID="Ring" Anchor="L,C" Offset="26,0" Size="34,34" Texture="SP_WorksIcons.dds" TextureOffset="42,200">
+				<Image ID="Icon" Anchor="C,C" Size="28,28" Texture="SP_WorksIcons.dds" TextureOffset="1,109"/>
+				<Image ID="Hammer" Anchor="C,C" Offset="5,6" Size="22,22" Texture="SP_WorksIcons.dds" TextureOffset="292,200"/>
+			</Image>
+			<Label ID="AutoName" Anchor="L,C" Offset="66,0" Font="TwCenMT16" TruncateWidth="150"/>
+			<Label ID="AutoTurns" Anchor="R,C" Offset="10,-8" Font="TwCenMT14"/>
+			<Stack ID="Pips" Anchor="R,C" Offset="10,9" StackGrowth="Right" Padding="0">
+				<Image ID="Pip1" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+				<Image ID="Pip2" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+				<Image ID="Pip3" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+				<Image ID="Pip4" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+			</Stack>
+		</Button>
+	</Instance>
+
+	<!-- One of the player's own orders. The first road for idle times has the line above it -->
+	<Instance Name="OrderInstance">
+		<Box ID="OrderRow" Size="308,50" Color="0,0,0,0">
+			<Box ID="Later" Size="308,30" Color="0,0,0,0" ToolTip="TXT_KEY_LABOR_POWER_UI_ORDERS_LATER_TT" Hidden="1">
+				<Box Anchor="L,C" Offset="8,0" Size="70,1" Color="120.102.64.255"/>
+				<Label Anchor="C,C" Font="TwCenMT16" String="TXT_KEY_LABOR_POWER_UI_ORDERS_LATER" Color0="168.166.146.255" Color1="0.0.0.200"/>
+				<Box Anchor="R,C" Offset="8,0" Size="70,1" Color="120.102.64.255"/>
+			</Box>
+			<Button ID="OrderButton" Anchor="L,B" Size="308,50">
+				<ShowOnMouseOver>
+					<Box Size="308,49" Color="60.120.114.120"/>
+				</ShowOnMouseOver>
+				<Label ID="OrderPlace" Anchor="L,C" Offset="8,0" Font="TwCenMT16" Color0="168.166.146.255" Color1="0.0.0.200"/>
+				<Image ID="Ring" Anchor="L,C" Offset="26,0" Size="34,34" Texture="SP_WorksIcons.dds" TextureOffset="42,200">
+					<Image ID="Icon" Anchor="C,C" Size="28,28" Texture="SP_WorksIcons.dds" TextureOffset="1,109"/>
+					<Image ID="Hammer" Anchor="C,C" Offset="5,6" Size="22,22" Texture="SP_WorksIcons.dds" TextureOffset="292,200"/>
+				</Image>
+				<Label ID="OrderName" Anchor="L,C" Offset="66,-9" Font="TwCenMT18" TruncateWidth="128"/>
+				<Label ID="OrderSub" Anchor="L,C" Offset="66,10" Font="TwCenMT14" TruncateWidth="172" Color0="168.166.146.255" Color1="0.0.0.200"/>
+				<Label ID="OrderTurns" Anchor="R,C" Offset="52,-9" Font="TwCenMT16"/>
+				<Stack ID="Pips" Anchor="R,C" Offset="52,11" StackGrowth="Right" Padding="0">
+					<Image ID="Pip1" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+					<Image ID="Pip2" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+					<Image ID="Pip3" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+					<Image ID="Pip4" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+				</Stack>
+				<Button ID="OrderUp" Anchor="R,C" Offset="26,-11" Size="20,20" ToolTip="TXT_KEY_LABOR_POWER_UI_MOVE_UP_TT">
+					<Image Anchor="C,C" Size="14,14" Texture="SP_WorksIcons.dds" TextureOffset="180,200"/>
+				</Button>
+				<Button ID="OrderDown" Anchor="R,C" Offset="26,11" Size="20,20" ToolTip="TXT_KEY_LABOR_POWER_UI_MOVE_DOWN_TT">
+					<Image Anchor="C,C" Size="14,14" Texture="SP_WorksIcons.dds" TextureOffset="196,200"/>
+				</Button>
+				<Button ID="OrderCancel" Anchor="R,C" Offset="4,0" Size="20,24" ToolTip="TXT_KEY_LABOR_POWER_UI_CANCEL_ORDER">
+					<Image Anchor="C,C" Size="14,14" Texture="SP_WorksIcons.dds" TextureOffset="212,200"/>
+				</Button>
+				<Box Anchor="L,B" Offset="8,0" Size="292,1" Color="90.84.64.110"/>
+			</Button>
+		</Box>
+	</Instance>
+
+	<!-- A planned road: dots from tile to tile, and what a tile needs if it is more than one -->
+	<Instance Name="RoadDotInstance">
+		<WorldAnchor ID="Anchor">
+			<Image ID="Dot" Anchor="C,C" Size="14,14" Texture="SP_WorksIcons.dds" TextureOffset="260,200">
+				<Label ID="Need" Anchor="C,C" Offset="0,15" Font="TwCenMT16" FontStyle="Stroke" Color0="255.255.255.255" Color1="0.0.0.200"/>
+			</Image>
+		</WorldAnchor>
+	</Instance>
+
+	<!-- Labor Power that moves from one city to another -->
+	<Instance Name="MoveInstance">
+		<WorldAnchor ID="Anchor">
+			<Box ID="MoveBox" Anchor="C,C" Size="92,22" Color="13.21.23.238">
+				<Box ID="MoveLine" Anchor="C,B" Size="92,1" Color="143.208.232.255"/>
+				<Label ID="MoveText" Anchor="C,C" Font="TwCenMT16"/>
+			</Box>
+		</WorldAnchor>
+	</Instance>
+
+	<Container ID="RoadDots"/>
+	<Container ID="MoveSigns"/>
+
+	<Container ID="Works" Size="Full,Full" Hidden="1">
+		<Stack ID="TopBar" Anchor="L,T" Offset="330,38" StackGrowth="Right" Padding="4">
+			<Box ID="Header" Size="320,36" Color="13.21.23.238" ConsumeMouse="1" ToolTip="TXT_KEY_LABOR_POWER_UI_HEADER_TT">
+				<Box ID="HeaderTop" Size="320,1" Color="150.124.70.255"/>
+				<Box ID="HeaderBottom" Anchor="L,B" Size="320,1" Color="150.124.70.255"/>
+				<Box ID="HeaderLeft" Size="1,36" Color="150.124.70.255"/>
+				<Box ID="HeaderRight" Anchor="R,T" Size="1,36" Color="150.124.70.255"/>
+				<Image ID="HeaderHammer" Anchor="L,C" Offset="8,0" Size="30,30" Texture="SP_WorksIcons.dds" TextureOffset="316,200"/>
+				<Label ID="HeaderText" Anchor="L,C" Offset="44,0" Font="TwCenMT18"/>
+			</Box>
+			<Button ID="RoadButton" Size="84,36" ToolTip="TXT_KEY_LABOR_POWER_UI_ROAD_TT">
+				<Box Size="84,36" Color="120.102.64.255"/>
+				<Box Anchor="C,C" Size="82,34" Color="20.48.48.255"/>
+				<Box ID="RoadButtonOn" Anchor="C,C" Size="82,34" Color="120.92.36.255" Hidden="1"/>
+				<ShowOnMouseOver>
+					<Box Anchor="C,C" Size="82,34" Color="70.130.122.90"/>
+				</ShowOnMouseOver>
+				<Label ID="RoadButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="76" String="TXT_KEY_LABOR_POWER_UI_ROAD"/>
+			</Button>
+			<Button ID="MoveButton" Size="84,36" ToolTip="TXT_KEY_LABOR_POWER_UI_MOVE_TT">
+				<Box Size="84,36" Color="120.102.64.255"/>
+				<Box Anchor="C,C" Size="82,34" Color="20.48.48.255"/>
+				<Box ID="MoveButtonOn" Anchor="C,C" Size="82,34" Color="120.92.36.255" Hidden="1"/>
+				<ShowOnMouseOver>
+					<Box Anchor="C,C" Size="82,34" Color="70.130.122.90"/>
+				</ShowOnMouseOver>
+				<Label ID="MoveButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="76" String="TXT_KEY_LABOR_POWER_UI_MOVE"/>
+			</Button>
+			<Button ID="AutomationButton" Size="104,36" ToolTip="TXT_KEY_LABOR_POWER_UI_AUTOMATION_TT" Hidden="1">
+				<Box Size="104,36" Color="120.102.64.255"/>
+				<Box Anchor="C,C" Size="102,34" Color="20.48.48.255"/>
+				<ShowOnMouseOver>
+					<Box Anchor="C,C" Size="102,34" Color="70.130.122.90"/>
+				</ShowOnMouseOver>
+				<Label ID="AutomationButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="96" String="TXT_KEY_TECH_AUTOMATION_T_TITLE"/>
+			</Button>
+			<Button ID="CloseButton" Size="84,36" ToolTip="TXT_KEY_LABOR_POWER_UI_CLOSE_TT">
+				<Box Size="84,36" Color="120.102.64.255"/>
+				<Box Anchor="C,C" Size="82,34" Color="20.48.48.255"/>
+				<ShowOnMouseOver>
+					<Box Anchor="C,C" Size="82,34" Color="70.130.122.90"/>
+				</ShowOnMouseOver>
+				<Label ID="CloseButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="76" String="TXT_KEY_CLOSE"/>
+			</Button>
+		</Stack>
+
+		<!-- The list of cities and roads, or one city -->
+		<Box ID="SidePanel" Offset="6,38" Size="316,600" Color="13.21.23.238" ConsumeMouse="1">
+			<Box ID="SidePanelHead" Size="316,38" Color="20.52.52.255"/>
+			<Box ID="SidePanelLine" Offset="0,38" Size="316,1" Color="190.156.86.255"/>
+			<Box ID="SidePanelTop" Size="316,1" Color="150.124.70.255"/>
+			<Box ID="SidePanelBottom" Anchor="L,B" Size="316,1" Color="150.124.70.255"/>
+			<Box ID="SidePanelLeft" Size="1,600" Color="150.124.70.255"/>
+			<Box ID="SidePanelRight" Anchor="R,T" Size="1,600" Color="150.124.70.255"/>
+			<Label ID="SideTitle" Offset="14,9" Font="TwCenMT20" TruncateWidth="180"/>
+			<Label ID="SideCount" Anchor="R,T" Offset="14,9" Font="TwCenMT20" Color0="236.190.84.255" Color1="0.0.0.200"/>
+			<Button ID="BackButton" Anchor="R,T" Offset="8,6" Size="104,26" ToolTip="TXT_KEY_LABOR_POWER_UI_ALL_CITIES_TT">
+				<Box Size="104,26" Color="120.102.64.255"/>
+				<Box Anchor="C,C" Size="102,24" Color="20.48.48.255"/>
+				<ShowOnMouseOver>
+					<Box Anchor="C,C" Size="102,24" Color="70.130.122.90"/>
+				</ShowOnMouseOver>
+				<Label ID="BackButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="96" String="TXT_KEY_LABOR_POWER_UI_ALL_CITIES"/>
+			</Button>
+			<ScrollPanel ID="SideScroll" Offset="4,40" Size="308,100" Vertical="1" AutoScrollBar="1">
+				<Stack ID="SideStack" StackGrowth="Bottom" Padding="0">
+					<Stack ID="CityStack" StackGrowth="Bottom" Padding="0"/>
+					<Stack ID="CityBox" StackGrowth="Bottom" Padding="4">
+						<Box ID="CityHead" Size="308,32" Color="0,0,0,0">
+							<Label ID="CityHeadPower" Anchor="L,C" Offset="10,2" Font="TwCenMT20"/>
+							<Label ID="CityHeadSize" Anchor="R,C" Offset="10,2" Font="TwCenMT16" Color0="168.166.146.255" Color1="0.0.0.200"/>
+						</Box>
+						<Label ID="CityHeadState" Offset="10,0" Font="TwCenMT16" WrapWidth="288"/>
+						<Label ID="CityHeadLink" Offset="10,0" Font="TwCenMT16" WrapWidth="288" Color0="168.166.146.255" Color1="0.0.0.200"/>
+						<Stack ID="CityButtons" Offset="10,4" StackGrowth="Right" Padding="6">
+							<Button ID="LockButton" Size="141,30">
+								<Box Size="141,30" Color="120.102.64.255"/>
+								<Box Anchor="C,C" Size="139,28" Color="20.48.48.255"/>
+								<Box ID="LockButtonOn" Anchor="C,C" Size="139,28" Color="120.92.36.255" Hidden="1"/>
+								<ShowOnMouseOver>
+									<Box Anchor="C,C" Size="139,28" Color="70.130.122.90"/>
+								</ShowOnMouseOver>
+								<Label ID="LockButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="133"/>
+							</Button>
+							<Button ID="FirstButton" Size="141,30">
+								<Box Size="141,30" Color="120.102.64.255"/>
+								<Box Anchor="C,C" Size="139,28" Color="20.48.48.255"/>
+								<Box ID="FirstButtonOn" Anchor="C,C" Size="139,28" Color="120.92.36.255" Hidden="1"/>
+								<ShowOnMouseOver>
+									<Box Anchor="C,C" Size="139,28" Color="70.130.122.90"/>
+								</ShowOnMouseOver>
+								<Label ID="FirstButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="133"/>
+							</Button>
+						</Stack>
+						<Button ID="SuggestButton" Offset="10,2" Size="288,30" ToolTip="TXT_KEY_LABOR_POWER_UI_SUGGEST_ROAD_TT">
+							<Box Size="288,30" Color="120.102.64.255"/>
+							<Box Anchor="C,C" Size="286,28" Color="20.48.48.255"/>
+							<ShowOnMouseOver>
+								<Box Anchor="C,C" Size="286,28" Color="70.130.122.90"/>
+							</ShowOnMouseOver>
+							<Label ID="SuggestButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="280" String="TXT_KEY_LABOR_POWER_UI_SUGGEST_ROAD"/>
+						</Button>
+					</Stack>
+					<Box ID="OrdersTitle" Size="308,28" Color="0,0,0,0">
+						<Label ID="OrdersTitleText" Anchor="L,C" Offset="10,2" Font="TwCenMT16" String="TXT_KEY_LABOR_POWER_UI_ORDERS" Color0="236.190.84.255" Color1="0.0.0.200"/>
+					</Box>
+					<Stack ID="OrdersStack" StackGrowth="Bottom" Padding="0"/>
+					<Label ID="NoOrders" Offset="10,2" Font="TwCenMT16" WrapWidth="288" String="TXT_KEY_LABOR_POWER_UI_NO_ORDERS" Color0="168.166.146.255" Color1="0.0.0.200"/>
+					<Box ID="AutoTitle" Size="308,28" Color="0,0,0,0">
+						<Label ID="AutoTitleText" Anchor="L,C" Offset="10,2" Font="TwCenMT16" String="TXT_KEY_LABOR_POWER_UI_AUTO" Color0="236.190.84.255" Color1="0.0.0.200"/>
+					</Box>
+					<Stack ID="AutoStack" StackGrowth="Bottom" Padding="0"/>
+					<Label ID="NextText" Offset="10,4" Font="TwCenMT16" WrapWidth="288" Color0="168.166.146.255" Color1="0.0.0.200"/>
+					<Box ID="RoadsTitle" Size="308,28" Color="0,0,0,0">
+						<Label ID="RoadsTitleText" Anchor="L,C" Offset="10,2" Font="TwCenMT16" String="TXT_KEY_LABOR_POWER_UI_ROADS" Color0="236.190.84.255" Color1="0.0.0.200"/>
+					</Box>
+					<Stack ID="RoadsStack" StackGrowth="Bottom" Padding="0"/>
+					<Label ID="NoRoads" Offset="10,2" Font="TwCenMT16" WrapWidth="288" String="TXT_KEY_LABOR_POWER_UI_NO_ROADS" Color0="168.166.146.255" Color1="0.0.0.200"/>
+				</Stack>
+				<ScrollBar ID="SideScrollBar" Style="VertSlider" Length="64" Anchor="R,T" AnchorSide="O,I" Offset="0,18"/>
+				<UpButton ID="SideScrollUp" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I" Offset="0,0"/>
+				<DownButton ID="SideScrollDown" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I" Offset="0,0"/>
+			</ScrollPanel>
+			<Button ID="CancelAllButton" Anchor="C,B" Offset="0,12" Size="288,30">
+				<Box Size="288,30" Color="120.102.64.255"/>
+				<Box Anchor="C,C" Size="286,28" Color="20.48.48.255"/>
+				<ShowOnMouseOver>
+					<Box Anchor="C,C" Size="286,28" Color="70.130.122.90"/>
+				</ShowOnMouseOver>
+				<Label ID="CancelAllButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="280"/>
+			</Button>
+		</Box>
+
+		<Box ID="TileMenu" Size="292,200" Color="13.21.23.238" ConsumeMouse="1" Hidden="1">
+			<Box ID="TileMenuHead" Size="292,38" Color="20.52.52.255"/>
+			<Box ID="TileMenuLine" Offset="0,38" Size="292,1" Color="190.156.86.255"/>
+			<Box ID="TileMenuTop" Size="292,1" Color="150.124.70.255"/>
+			<Box ID="TileMenuBottom" Anchor="L,B" Size="292,1" Color="150.124.70.255"/>
+			<Box ID="TileMenuLeft" Size="1,200" Color="150.124.70.255"/>
+			<Box ID="TileMenuRight" Anchor="R,T" Size="1,200" Color="150.124.70.255"/>
+			<Label ID="TileTitle" Offset="14,9" Font="TwCenMT20" TruncateWidth="158"/>
+			<Label ID="TileCity" Anchor="R,T" Offset="14,11" Font="TwCenMT16" TruncateWidth="100" Color0="168.166.146.255" Color1="0.0.0.200"/>
+			<Stack ID="TileStack" Offset="0,44" StackGrowth="Bottom" Padding="0">
+				<Label ID="TileInfo" Offset="14,4" Font="TwCenMT16" WrapWidth="264"/>
+				<Stack ID="ChoiceStack" StackGrowth="Bottom" Padding="1"/>
+				<Box ID="TileLine" Size="292,9" Color="0,0,0,0">
+					<Box Anchor="C,C" Size="268,1" Color="120.102.64.255"/>
+				</Box>
+				<Stack ID="ActionStack" StackGrowth="Bottom" Padding="0"/>
+			</Stack>
+		</Box>
+
+		<!-- What the next click does, for a road and for a transfer. Right under the buttons -->
+		<Box ID="Strip" Anchor="L,T" Offset="232,80" Size="560,130" Color="13.21.23.238" ConsumeMouse="1" Hidden="1">
+			<Box ID="StripTop" Size="560,1" Color="150.124.70.255"/>
+			<Box ID="StripBottom" Anchor="L,B" Size="560,1" Color="150.124.70.255"/>
+			<Box ID="StripLeft" Size="1,130" Color="150.124.70.255"/>
+			<Box ID="StripRight" Anchor="R,T" Size="1,130" Color="150.124.70.255"/>
+			<Stack ID="StripTexts" Anchor="C,T" Offset="0,12" StackGrowth="Bottom" Padding="4">
+				<Label ID="StripText" Anchor="C,T" Font="TwCenMT20" WrapWidth="530"/>
+				<Label ID="StripInfo" Anchor="C,T" Font="TwCenMT16" WrapWidth="530"/>
+				<Label ID="StripWarning" Anchor="C,T" Font="TwCenMT16" WrapWidth="530"/>
+			</Stack>
+			<Stack ID="RoadButtons" Anchor="C,B" Offset="0,12" StackGrowth="Right" Padding="6">
+				<Button ID="RoadBuild" Size="130,32" ToolTip="TXT_KEY_LABOR_POWER_UI_ROAD_BUILD_TT">
+					<Box Size="130,32" Color="120.102.64.255"/>
+					<Box Anchor="C,C" Size="128,30" Color="20.48.48.255"/>
+					<ShowOnMouseOver>
+						<Box Anchor="C,C" Size="128,30" Color="70.130.122.90"/>
+					</ShowOnMouseOver>
+					<Label ID="RoadBuildText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="122" String="TXT_KEY_LABOR_POWER_UI_ROAD_BUILD"/>
+				</Button>
+				<Button ID="RoadLater" Size="130,32" ToolTip="TXT_KEY_LABOR_POWER_UI_ROAD_LATER_TT">
+					<Box Size="130,32" Color="120.102.64.255"/>
+					<Box Anchor="C,C" Size="128,30" Color="20.48.48.255"/>
+					<ShowOnMouseOver>
+						<Box Anchor="C,C" Size="128,30" Color="70.130.122.90"/>
+					</ShowOnMouseOver>
+					<Label ID="RoadLaterText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="122" String="TXT_KEY_LABOR_POWER_UI_ROAD_LATER"/>
+				</Button>
+				<Button ID="RoadUndo" Size="130,32" ToolTip="TXT_KEY_LABOR_POWER_UI_ROAD_UNDO_TT">
+					<Box Size="130,32" Color="120.102.64.255"/>
+					<Box Anchor="C,C" Size="128,30" Color="20.48.48.255"/>
+					<ShowOnMouseOver>
+						<Box Anchor="C,C" Size="128,30" Color="70.130.122.90"/>
+					</ShowOnMouseOver>
+					<Label ID="RoadUndoText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="122" String="TXT_KEY_LABOR_POWER_UI_ROAD_UNDO"/>
+				</Button>
+				<Button ID="RoadCancel" Size="130,32">
+					<Box Size="130,32" Color="120.102.64.255"/>
+					<Box Anchor="C,C" Size="128,30" Color="20.48.48.255"/>
+					<ShowOnMouseOver>
+						<Box Anchor="C,C" Size="128,30" Color="70.130.122.90"/>
+					</ShowOnMouseOver>
+					<Label ID="RoadCancelText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="122" String="TXT_KEY_CANCEL_BUTTON"/>
+				</Button>
+			</Stack>
+			<Stack ID="MoveButtons" Anchor="C,B" Offset="0,12" StackGrowth="Right" Padding="6">
+				<Button ID="MoveUndo" Size="160,32" ToolTip="TXT_KEY_LABOR_POWER_UI_MOVE_UNDO_TT">
+					<Box Size="160,32" Color="120.102.64.255"/>
+					<Box Anchor="C,C" Size="158,30" Color="20.48.48.255"/>
+					<ShowOnMouseOver>
+						<Box Anchor="C,C" Size="158,30" Color="70.130.122.90"/>
+					</ShowOnMouseOver>
+					<Label ID="MoveUndoText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="152" String="TXT_KEY_LABOR_POWER_UI_MOVE_UNDO"/>
+				</Button>
+				<Button ID="MoveDone" Size="160,32" ToolTip="TXT_KEY_LABOR_POWER_UI_MOVE_DONE_TT">
+					<Box Size="160,32" Color="120.102.64.255"/>
+					<Box Anchor="C,C" Size="158,30" Color="20.48.48.255"/>
+					<ShowOnMouseOver>
+						<Box Anchor="C,C" Size="158,30" Color="70.130.122.90"/>
+					</ShowOnMouseOver>
+					<Label ID="MoveDoneText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="152" String="TXT_KEY_LABOR_POWER_UI_MOVE_DONE"/>
+				</Button>
+			</Stack>
+		</Box>
+	</Container>
+</Context>

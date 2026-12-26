@@ -1,6 +1,7 @@
 -------------------------------------------------
 -- Help text for techs
 -------------------------------------------------
+include( "LaborPowerHelp" );
 local TechHelpStringTable = {}
 
 function GetBaseHelpTextForTech( iTechID )
@@ -413,7 +414,15 @@ function GetBaseHelpTextForTech( iTechID )
 		if numAbilities > 0 then
 			abilitiesString = abilitiesString .. "[NEWLINE] [ICON_BULLET] ";
 		end
-		abilitiesString = abilitiesString .. Locale.ConvertTextKey( "TXT_KEY_SP_TECH_AUTOMATION_T_HELP_SHORT");
+		abilitiesString = abilitiesString .. Locale.ConvertTextKey( GetLaborPowerHelpKey( "TXT_KEY_SP_TECH_AUTOMATION_T_HELP_SHORT" ) );
+		numAbilities = numAbilities + 1;
+	end
+
+	for _, line in ipairs( GetLaborPowerBonusLines( thisTech.Type ) ) do
+		if numAbilities > 0 then
+			abilitiesString = abilitiesString .. "[NEWLINE] [ICON_BULLET] ";
+		end
+		abilitiesString = abilitiesString .. line;
 		numAbilities = numAbilities + 1;
 	end
 

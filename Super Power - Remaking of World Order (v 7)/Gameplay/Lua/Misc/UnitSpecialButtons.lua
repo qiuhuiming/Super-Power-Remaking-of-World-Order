@@ -1,4 +1,5 @@
 include("UtilityFunctions")
+include("LaborPowerHelp")
 
 -------------------------------------------------------------------Automation---------------------------------------------------
 AllUnitsSleepButton = {
@@ -435,6 +436,7 @@ MilitiaToWorkerButton = {
     ToolTip = "TXT_KEY_SP_BTNNOTE_UNIT_MILITIATOWORKER", -- or a TXT_KEY_ or a function
 
     Condition = function(action, unit)
+        if IsLaborPower() then return false end -- no workers
         return unit:CanMove() and unit:GetDomainType() == DomainTypes.DOMAIN_LAND and unit:IsHasPromotion(GameInfoTypes["PROMOTION_MILITIA_COMBAT"]);
     end, -- or nil or a boolean, default is true
 
@@ -1646,5 +1648,7 @@ AutomationTButton = {
     end
 };
 LuaEvents.UnitPanelBuildAddin(AutomationTButton);
+-- Labor Power: no worker has the button, it is in the Build View
+LuaEvents.LaborPowerAutomation.Add(AutomationTButton.Build);
 
 print("UnitSpecialButtons Check Success!")

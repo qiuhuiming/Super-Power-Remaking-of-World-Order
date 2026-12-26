@@ -422,6 +422,15 @@
 					</Button>
 					<Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2" ID="ResetFooter" />
 				</Stack>
+				<!-- Labor Power, only with its game option -->
+				<Button Anchor="L,B" Size="254,27" Offset="2,0" Texture="CivilopediaButtons272x27.dds" ID="LaborPowerHeader" Hidden="1">
+					<Label Anchor="L,C" Offset="12,-2" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="LaborPowerHeaderLabel"/>
+				</Button>
+				<Stack Anchor="L,T" StackGrowth="Bottom" Padding="2" ID="LaborPowerBox" Hidden="1">
+					<Label ID="LaborPowerNumbers" Offset="8,2" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="238"/>
+					<Label ID="LaborPowerLink" Offset="8,2" Font="TwCenMT16" FontStyle="Shadow" Color0="168.166.146.255" Color1="0.0.0.200" WrapWidth="238"/>
+					<Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
+				</Stack>
 				<Button Anchor="L,B" Size="254,27" Offset="2,0" Texture="CivilopediaButtons272x27.dds" ID="GPHeader">
 					<Label Anchor="L,C" Offset="12,-2" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GPHeaderLabel" />
 				</Button>

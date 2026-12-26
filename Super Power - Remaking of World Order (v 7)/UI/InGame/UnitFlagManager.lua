@@ -5,6 +5,7 @@ print("This is the 'UI - Super Unit Manager' replacment for UnitFlagManager.lua"
 include("IconSupport");
 include("SupportFunctions");
 include("InstanceManager");
+include("LaborPowerHelp");
 local g_MilitaryManager = InstanceManager:new("NewUnitFlag", "Anchor", Controls.MilitaryFlags);
 local g_ReconUniManager = InstanceManager:new("NewUnitFlag", "Anchor", Controls.ReconUniFlags); -- SP Recon Units
 local g_CivilianManager = InstanceManager:new("NewUnitFlag", "Anchor", Controls.CivilianFlags);
@@ -2317,7 +2318,7 @@ local function AddPromotionIcon(flag, promoID, iconPositionID)
 	
 	local hoverText = string.format("[COLOR_YELLOW]%s[ENDCOLOR][NEWLINE]%s",
         Locale.ConvertTextKey(promo.Description),
-        Locale.ConvertTextKey(promo.Help)
+        Locale.ConvertTextKey(GetLaborPowerHelpKey(promo.Help))
     )
 	button:SetToolTipString(hoverText)
 end

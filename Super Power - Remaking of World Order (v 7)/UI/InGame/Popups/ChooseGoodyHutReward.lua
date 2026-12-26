@@ -3,6 +3,7 @@
 -------------------------------------------------
 include("IconSupport");
 include("InfoTooltipInclude");
+include("LaborPowerHelp");
 
 -- This global table handles how items are populated based on an identifier.
 g_NumberOfFreeItems = 0;
@@ -70,7 +71,7 @@ PopulateItems["GoodyHutBonuses"] = function(stackControl, playerID)
 		if (pPlayer:CanGetGoody(pPlot, iGoodyType, pUnit)) then
 			local controlTable = {};
 			ContextPtr:BuildInstanceForControl( "ItemInstance", controlTable, stackControl );
-			controlTable.Name:LocalizeAndSetText(info.ChooseDescription);
+			controlTable.Name:LocalizeAndSetText(GetLaborPowerHelpKey(info.ChooseDescription));
 
 			local selectionAnim = controlTable.SelectionAnim;
 

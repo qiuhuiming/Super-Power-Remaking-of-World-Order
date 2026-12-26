@@ -7,6 +7,7 @@
 -- TODO: lots !
 -- remove YieldIcons
 --==========================================================
+include( "LaborPowerHelp" )
 
 if not GameInfoCache then
 	local collectgarbage = collectgarbage
@@ -386,7 +387,7 @@ local function SetKey( t, key, value )
 end
 
 local function AddPreWrittenHelpTextAndConcat( tips, row, extraHelps ) -- assumes tips is a table
-	local tip = row and row.Help and L( row.Help ) or ""
+	local tip = row and GetHelpWithLaborPower( row ) or ""
 	if tip ~= "" then
 		if #tips > 2 then
 			insert( tips, "----------------" )
@@ -445,7 +446,10 @@ local activePlayerBeliefs = {}
 local availableBeliefs = {}
 local activePerkTypes = {}
 
-function GetHelpTextForUnit( unitID ) -- isIncludeRequirementsInfo )
+function GetHelpTextForUnit( unitID, _, laborPowerCity ) -- isIncludeRequirementsInfo )
+	if IsLaborPowerUnit( unitID ) then
+		return GetLaborPowerTrainingHelp( laborPowerCity )
+	end
 	local unit = GameInfo.Units[ unitID ]
 	if not unit then
 		return "<Unit undefined in game database>"
@@ -492,7 +496,7 @@ function GetHelpTextForUnit( unitID ) -- isIncludeRequirementsInfo )
 			end
 			-- Collect free promotion Help texts (skip PEDIA_UNIT_CATEGORY)
 			if item.PediaType ~= "PEDIA_UNIT_CATEGORY" and item.Help and item.Help ~= "" then
-				local promoHelp = L(item.Help)
+				local promoHelp = L( GetLaborPowerHelpKey( item.Help ) )
 				if promoHelp ~= "" then
 					-- Don't double-up [ICON_BULLET] prefix
 					if string.match(promoHelp, "^%s*%[ICON_BULLET%]") then
@@ -1936,6 +1940,9 @@ function GetHelpTextForBuilding( buildingID, bExcludeName, bExcludeHeader, bNoMa
 	for row in GameInfo.Building_FreeUnits( thisBuildingType ) do
 		item = GameInfo.Units[ row.UnitType ]
 		item = item and GetCivUnit( activeCivilizationType, item.Class )
+		if item and item.Class == "UNITCLASS_WORKER" and IsLaborPower() then
+			item = nil
+		end
 		if item and (row.NumUnits or 0) > 0 then
 			insert( tips, L("{1: plural 2?{1} ;}{TXT_KEY_FREE} {2}", row.NumUnits, format( "%s %s", ( item.Special and item.Special == "SPECIALUNIT_PEOPLE" and GreatPeopleIcon( item.Type ) or "" ), UnitColor( L(item.Description) ) ) ) )
 		end
@@ -3400,7 +3407,7 @@ if Game then
 	function GetProductionTooltip( city )
 
 		local isNoob = not OptionsManager.IsNoBasicHelp()
-		local cityProductionName = city:GetProductionNameKey()
+		local cityProductionName = GetCityProductionName( city )
 		local tipText = ""
 		local productionColor
 

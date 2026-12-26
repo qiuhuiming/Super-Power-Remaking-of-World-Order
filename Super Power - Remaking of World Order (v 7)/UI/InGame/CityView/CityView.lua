@@ -6,6 +6,7 @@ include( "InstanceManager" );
 include( "SupportFunctions"  );
 include( "TutorialPopupScreen" );
 include( "InfoTooltipInclude" );
+include( "LaborPowerCityView" );
 
 
 local g_BuildingIM   = InstanceManager:new( "BuildingInstance", "BuildingButton", Controls.BuildingStack );
@@ -744,15 +745,17 @@ function UpdateThisQueuedItem(city, queuedItemNumber, queueLength)
 		local thisUnitInfo = GameInfo.Units[queuedData1];
 		local portraitOffset, portraitAtlas = UI.GetUnitPortraitIcon(queuedData1, city:GetOwner());
 		IconHookup( portraitOffset, 45, portraitAtlas, Controls[controlImage] );
-		Controls[controlName]:SetText( Locale.ConvertTextKey( thisUnitInfo.Description ) );
+		Controls[controlName]:SetText( Locale.ConvertTextKey( GetTrainedUnitName( queuedData1, queuedSave ) ) );
 		if (bGeneratingProduction) then
 			Controls[controlTurns]:SetText(Locale.ConvertTextKey("TXT_KEY_PRODUCTION_HELP_NUM_TURNS", city:GetUnitProductionTurnsLeft(queuedData1, queuedItemNumber-1) ) );
 		else
 			Controls[controlTurns]:SetText(Locale.ConvertTextKey("TXT_KEY_PRODUCTION_HELP_INFINITE_TURNS"));
 		end
 		
-		if (thisUnitInfo.Help ~= nil) then
-			strToolTip = thisUnitInfo.Help;
+		if IsLaborPowerUnit( queuedData1 ) then
+			strToolTip = GetLaborPowerTrainingHelp( city );
+		elseif (thisUnitInfo.Help ~= nil) then
+			strToolTip = GetLaborPowerHelpKey( thisUnitInfo.Help );
 		end
     elseif (queuedOrderType == OrderTypes.ORDER_CONSTRUCT) then
 		local thisBuildingInfo = GameInfo.Buildings[queuedData1];
@@ -765,7 +768,7 @@ function UpdateThisQueuedItem(city, queuedItemNumber, queueLength)
 		end
 		
 		if (thisBuildingInfo.Help ~= nil) then
-			strToolTip = thisBuildingInfo.Help;
+			strToolTip = GetHelpWithLaborPower( thisBuildingInfo );
 		end
     elseif (queuedOrderType == OrderTypes.ORDER_CREATE) then
 		local thisProjectInfo = GameInfo.Projects[queuedData1];
@@ -1021,7 +1024,7 @@ function OnCityViewUpdate()
 		-------------------------------------------
 		-- Item under Production
 		-------------------------------------------
-		local szItemName = Locale.ConvertTextKey(pCity:GetProductionNameKey());
+		local szItemName = Locale.ConvertTextKey(GetCityProductionName(pCity));
 		szItemName = Locale.ToUpper(szItemName);
 		Controls.ProductionItemName:SetText(szItemName);
 		
@@ -1038,7 +1041,7 @@ function OnCityViewUpdate()
 		if unitProduction ~= -1 then
 			local thisUnitInfo = GameInfo.Units[unitProduction];
 			local portraitOffset, portraitAtlas = UI.GetUnitPortraitIcon(unitProduction, pCity:GetOwner());			
-			szHelpText = Locale.ConvertTextKey(thisUnitInfo.Help);
+			szHelpText = IsLaborPowerUnit(unitProduction) and GetLaborPowerTrainingHelp(pCity) or Locale.ConvertTextKey(thisUnitInfo.Help);
 			if IconHookup( portraitOffset, g_iPortraitSize, portraitAtlas, Controls.ProductionPortrait ) then
 				Controls.ProductionPortrait:SetHide( false );
 			else
@@ -1181,6 +1184,7 @@ function OnCityViewUpdate()
 			Controls.WorkerManagementBox:SetHide( true );
 		end
 		Controls.WorkerHeader:RegisterCallback( Mouse.eLClick, OnWorkerHeaderSelected );
+		UpdateLaborPower( pCity );
 		
 		-- add in the Great Person Meters
 		local numGPs = 0;		
@@ -2100,7 +2104,7 @@ function DoUpdateProductionInfo( bNoProduction )
 		strToolTip = strToolTip .. Locale.ConvertTextKey("TXT_KEY_PRODUCTION_HELP_NOTHING");
 	else
 		if (not pCity:IsProductionProcess()) then
-			strToolTip = strToolTip .. Locale.ConvertTextKey("TXT_KEY_PRODUCTION_HELP_TEXT", pCity:GetProductionNameKey(), strNumTurns);
+			strToolTip = strToolTip .. Locale.ConvertTextKey("TXT_KEY_PRODUCTION_HELP_TEXT", GetCityProductionName(pCity), strNumTurns);
 			strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]";
 			strToolTip = strToolTip .. Locale.ConvertTextKey("TXT_KEY_PRODUCTION_PROGRESS", iStoredProduction, iProductionNeeded);
 		end

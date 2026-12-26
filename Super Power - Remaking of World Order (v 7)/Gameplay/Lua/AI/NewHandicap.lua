@@ -1,4 +1,5 @@
 -- New Handicap
+include("LaborPowerHelp")
 local RangedUnitID = GameInfo.UnitPromotions["PROMOTION_ARCHERY_COMBAT"].ID
 local CitySiegeID = GameInfo.UnitPromotions["PROMOTION_CITY_SIEGE"].ID
 local LandAOEUnitID = GameInfo.UnitPromotions["PROMOTION_SPLASH_DAMAGE"].ID
@@ -284,7 +285,8 @@ function PlayerIntoNewEra(playerID, era) -- AI will get bonus when Human Player 
     if not player:IsMajorCiv() or handicap < 3 then return end
     -- Force AI to build improvemnts on resources since they always forget
     if player:IsHuman() then 
-        ImproveTiles(false, false)
+        -- Labor Power improves the land of the AI: no free improvements
+        if not IsLaborPower() then ImproveTiles(false, false) end
         return
     end
     

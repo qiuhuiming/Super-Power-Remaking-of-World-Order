@@ -784,6 +784,15 @@ end
 ----------------------------------------------------------------
 -- Input handling 
 ----------------------------------------------------------------
+-- Labor Power: the clicks go to LaborPower.lua
+if GameInfoTypes.INTERFACEMODE_LABOR_POWER then
+	InterfaceModeMessageHandler[GameInfoTypes.INTERFACEMODE_LABOR_POWER] = {
+		[MouseEvents.LButtonUp] = function() LuaEvents.LaborPowerClick(); return true; end,
+		[MouseEvents.RButtonDown] = function() return true; end,
+		[MouseEvents.RButtonUp] = function() LuaEvents.LaborPowerBack(); return true; end,
+	};
+end
+
 function InputHandler( uiMsg, wParam, lParam )
 	if uiMsg == MouseEvents.RButtonDown then
 		rButtonDown = true;

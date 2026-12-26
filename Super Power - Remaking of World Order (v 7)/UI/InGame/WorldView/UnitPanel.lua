@@ -3,6 +3,7 @@
 -------------------------------------------------
 include("IconSupport");
 include("InstanceManager");
+include("LaborPowerHelp");
 
 local bIsBNW = ContentManager.IsActive("6DA07636-4123-4018-B643-6575B4EC336B", ContentType.GAMEPLAY)
 if bIsBNW == true then
@@ -860,7 +861,7 @@ function UpdateUnitPromotions(unit)
 
 			-- Tooltip
 			local strToolTip = Locale.ConvertTextKey(unitPromotion.Description);
-			strToolTip = strToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey(unitPromotion.Help)
+			strToolTip = strToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey(GetLaborPowerHelpKey(unitPromotion.Help))
 			controlTable.UnitPromotionImage:SetToolTipString(strToolTip);
 		end
 	end

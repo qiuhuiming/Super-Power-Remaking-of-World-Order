@@ -118,6 +118,11 @@
 				<Label ID="CityScaleIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 				<Label ID="HappinessIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 				<Label ID="CityFocusIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
+				<!-- Labor Power: at work / of the city -->
+				<Box ID="LaborPowerIcon" Anchor="C,C" Size="50,22" Color="0,0,0,0" Hidden="1">
+					<Image ID="LaborPowerHammer" Anchor="L,C" Size="22,22" Texture="SP_WorksIcons.dds" TextureOffset="292,200"/>
+					<Label ID="LaborPowerNumber" Anchor="L,C" Offset="22,0" Font="TwCenMT16" FontStyle="Stroke" Color0="237.227.196.255" Color1="0.0.0.200"/>
+				</Box>
 				<Label ID="QuestIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 			</Stack>
 			<!-- External marks mount point (ExtMark API)

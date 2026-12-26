@@ -3,6 +3,7 @@
 
 include( "PlotMouseoverInclude" );
 include( "ResourceTooltipGenerator" );
+include( "LaborPowerHelp" );
 
 local m_fTime = 0;
 local m_iTipLevel = 0;
@@ -140,10 +141,18 @@ function Level1Tip()
 			end
 		end
 
-		-- under construction display
+		-- The unit estimate cannot see city laborers or their travel time.
+		local labor = {};
+		if HasLaborPowerTravel() then
+			LuaEvents.LaborPowerPlotTip(plot:GetPlotIndex(), labor);
+			if labor.tip then
+				TextString = TextString .. (bFirstEntry and "" or "[NEWLINE]") .. labor.tip;
+				bFirstEntry = false;
+			end
+		end
 		local UnderConstructionStr = "";
 		for pBuildInfo in GameInfo.Builds() do
-			if (plot:GetBuildProgress(pBuildInfo.ID) > 0) then
+			if (pBuildInfo.ID ~= labor.build and plot:GetBuildProgress(pBuildInfo.ID) > 0) then
 				local iTurnsLeft = plot:GetBuildTurnsLeft(pBuildInfo.ID, 0, 0) + 1;
 				if (iTurnsLeft < 4000 and iTurnsLeft > 0) then
 					if (bFirstEntry) then

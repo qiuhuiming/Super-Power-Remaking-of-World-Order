@@ -370,7 +370,16 @@
 			<Where ProcessType="PROCESS_RESEARCH"/>
 		</Update>
 	</Process_Flavors>
-	
-	
 
+	<!--**********************************Labor Power**********************-->
+	<!-- The ID is above those of the engine's own interface modes (InterfaceModeTypes), 23 is taken there -->
+	<InterfaceModes>
+		<Row>
+			<ID>24</ID>
+			<Type>INTERFACEMODE_LABOR_POWER</Type>
+			<Description>TXT_KEY_LABOR_POWER_UI_WORKS</Description>
+			<CursorType>CURSOR_DEFAULT</CursorType>
+			<Visible>0</Visible>
+		</Row>
+	</InterfaceModes>
 </GameData>

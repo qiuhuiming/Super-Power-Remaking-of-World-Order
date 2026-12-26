@@ -412,6 +412,89 @@
 			<CivilopediaHeaderType>HEADER_UNITS</CivilopediaHeaderType>
 		</Row>
 
+
+		<!--************************************Labor Power (GAMEOPTION_SP_CITY_CREWS)********************************-->
+		<Row>
+			<Type>CONCEPT_LABOR_POWER</Type>
+			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_TOPIC</Topic>
+			<Description>TXT_KEY_CONCEPT_LABOR_POWER_TOPIC</Description>
+			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_SUMMARY</Summary>
+			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_ADVISOR_QUESTION</AdvisorQuestion>
+			<Advisor>ECONOMIC</Advisor>
+			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
+		</Row>
+		<Row>
+			<Type>CONCEPT_LABOR_POWER_TRAINING</Type>
+			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_TOPIC</Topic>
+			<Description>TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_TOPIC</Description>
+			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_SUMMARY</Summary>
+			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_ADVISOR_QUESTION</AdvisorQuestion>
+			<Advisor>ECONOMIC</Advisor>
+			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
+		</Row>
+		<Row>
+			<Type>CONCEPT_LABOR_POWER_SHARING</Type>
+			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_SHARING_TOPIC</Topic>
+			<Description>TXT_KEY_CONCEPT_LABOR_POWER_SHARING_TOPIC</Description>
+			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_SHARING_SUMMARY</Summary>
+			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_SHARING_ADVISOR_QUESTION</AdvisorQuestion>
+			<Advisor>ECONOMIC</Advisor>
+			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
+		</Row>
+		<Row>
+			<Type>CONCEPT_LABOR_POWER_AUTOMATIC</Type>
+			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_TOPIC</Topic>
+			<Description>TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_TOPIC</Description>
+			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_SUMMARY</Summary>
+			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_ADVISOR_QUESTION</AdvisorQuestion>
+			<Advisor>ECONOMIC</Advisor>
+			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
+		</Row>
+		<Row>
+			<Type>CONCEPT_LABOR_POWER_ORDERS</Type>
+			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_ORDERS_TOPIC</Topic>
+			<Description>TXT_KEY_CONCEPT_LABOR_POWER_ORDERS_TOPIC</Description>
+			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_ORDERS_SUMMARY</Summary>
+			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_ORDERS_ADVISOR_QUESTION</AdvisorQuestion>
+			<Advisor>ECONOMIC</Advisor>
+			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
+		</Row>
+		<Row>
+			<Type>CONCEPT_LABOR_POWER_ROADS</Type>
+			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_ROADS_TOPIC</Topic>
+			<Description>TXT_KEY_CONCEPT_LABOR_POWER_ROADS_TOPIC</Description>
+			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_ROADS_SUMMARY</Summary>
+			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_ROADS_ADVISOR_QUESTION</AdvisorQuestion>
+			<Advisor>ECONOMIC</Advisor>
+			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
+		</Row>
+		<Row>
+			<Type>CONCEPT_LABOR_POWER_ABROAD</Type>
+			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_TOPIC</Topic>
+			<Description>TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_TOPIC</Description>
+			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_SUMMARY</Summary>
+			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_ADVISOR_QUESTION</AdvisorQuestion>
+			<Advisor>ECONOMIC</Advisor>
+			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
+		</Row>
+		<Row>
+			<Type>CONCEPT_LABOR_POWER_BONUSES</Type>
+			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_BONUSES_TOPIC</Topic>
+			<Description>TXT_KEY_CONCEPT_LABOR_POWER_BONUSES_TOPIC</Description>
+			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_BONUSES_SUMMARY</Summary>
+			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_BONUSES_ADVISOR_QUESTION</AdvisorQuestion>
+			<Advisor>ECONOMIC</Advisor>
+			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
+		</Row>
+		<Row>
+			<Type>CONCEPT_LABOR_POWER_NO_WORKERS</Type>
+			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_TOPIC</Topic>
+			<Description>TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_TOPIC</Description>
+			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_SUMMARY</Summary>
+			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_ADVISOR_QUESTION</AdvisorQuestion>
+			<Advisor>ECONOMIC</Advisor>
+			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
+		</Row>
 	</Concepts>
 		<!--************************************Victory********************************-->
 	<Concepts>

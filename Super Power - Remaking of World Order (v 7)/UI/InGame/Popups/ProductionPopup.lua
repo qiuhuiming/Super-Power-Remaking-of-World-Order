@@ -80,6 +80,8 @@ end
 -------------------------------------------------
 -- On Production Selected
 -------------------------------------------------
+local g_bUntilFull = false;		-- Labor Power: the order repeats until the city is full
+
 function ProductionSelected( ePurchaseEnum, iData)
 	
 	local eOrder;
@@ -131,7 +133,9 @@ function ProductionSelected( ePurchaseEnum, iData)
 	end
     
     if g_IsProductionMode then
-		Game.CityPushOrder(city, eOrder, iData, false, not g_append, true);
+		-- Labor Power goes to the front, and what the city was producing waits behind it
+		local bFront = not g_append and eOrder == OrderTypes.ORDER_TRAIN and IsLaborPowerUnit(iData);
+		Game.CityPushOrder(city, eOrder, iData, g_bUntilFull, not g_append and not bFront, not bFront);
     else
 		if (eOrder == OrderTypes.ORDER_TRAIN) then
 			if (city:IsCanPurchase(true, true, iData, -1, -1, eYield)) then
@@ -170,6 +174,12 @@ end
 
 -------------------------------------------------
 -------------------------------------------------
+local function OnLaborPowerUntilFull( ePurchaseEnum, iData )
+	g_bUntilFull = true;
+	ProductionSelected( ePurchaseEnum, iData );
+	g_bUntilFull = false;
+end
+
 function OnCityButton( x, y )
     OnClose();
     UI.DoSelectCityAtPlot( Map.GetPlot( x, y ) );
@@ -657,6 +667,11 @@ function UpdateWindow( city )
 	
 	for _, unit in ipairs(listUnits) do
 		AddProductionButton(unit.ID, unit.Description, unit.OrderType, unit.Cost, 1, unit.Disabled, unit.YieldType);
+		-- Labor Power has a second line, to train until the city is full
+		local training = g_IsProductionMode and not unit.Disabled and GetLaborPowerTraining(city, unit.ID);
+		if training and not training.Repeat then
+			AddProductionButton(unit.ID, unit.Description, unit.OrderType, unit.Cost, 1, false, unit.YieldType, true);
+		end
 	end
 	for _, building in ipairs(listBuildings) do
 		AddProductionButton(building.ID, building.Description, building.OrderType, building.Cost, 2, building.Disabled, building.YieldType);
@@ -772,7 +787,7 @@ function UpdateWindow( city )
 		
 		bJustFinishedSomething = false;
 		
-		strItemName = Locale.ConvertTextKey(city:GetProductionNameKey());
+		strItemName = Locale.ConvertTextKey(GetCityProductionName(city));
 		
 		-- Description and picture of Item under Production
 		unitProduction = city:GetProductionUnit();
@@ -788,7 +803,7 @@ function UpdateWindow( city )
 		-- Just finished a Unit
 		if (m_gOrderType == OrderTypes.ORDER_TRAIN) then
 			unitProduction = m_gFinishedItemType;
-			strItemName = Locale.ConvertTextKey(GameInfo.Units[unitProduction].Description);
+			strItemName = Locale.ConvertTextKey(GetTrainedUnitName(unitProduction));
 			
 		-- Just finished a Building/Wonder
 		elseif (m_gOrderType == OrderTypes.ORDER_CONSTRUCT) then
@@ -819,7 +834,7 @@ function UpdateWindow( city )
 			Controls.ProductionPortrait:SetHide( false );
 			
 			-- Info for this thing
-			strToolTip = Locale.ConvertTextKey(GetHelpTextForUnit(unitProduction, true)) .. "[NEWLINE][NEWLINE]" .. strToolTip;
+			strToolTip = Locale.ConvertTextKey(GetHelpTextForUnit(unitProduction, true, city)) .. "[NEWLINE][NEWLINE]" .. strToolTip;
 			
 		else
 			Controls.ProductionPortrait:SetHide( true );
@@ -961,14 +976,16 @@ function UpdateWindow( city )
 			queuedOrderType, queuedData1, queuedData2, queuedSave, queuedRush = city:GetOrderFromQueue( i-1 );
 			if (queuedOrderType == OrderTypes.ORDER_TRAIN) then
 				local thisUnitInfo = GameInfo.Units[queuedData1];
-				Controls[controlName]:SetText( Locale.ConvertTextKey( thisUnitInfo.Description ) );
+				Controls[controlName]:SetText( Locale.ConvertTextKey( GetTrainedUnitName( queuedData1, queuedSave ) ) );
 				if (bGeneratingProduction) then
 					Controls[controlTurns]:SetText( Locale.ConvertTextKey("TXT_KEY_PRODUCTION_HELP_NUM_TURNS", city:GetUnitProductionTurnsLeft(queuedData1, i-1) ) );
 				else
 					Controls[controlTurns]:SetText( g_strInfiniteTurns );
 				end 
-				if (thisUnitInfo.Help ~= nil) then
-					strToolTip = thisUnitInfo.Help;
+				if IsLaborPowerUnit(queuedData1) then
+					strToolTip = GetLaborPowerTrainingHelp(city);
+				elseif (thisUnitInfo.Help ~= nil) then
+					strToolTip = GetLaborPowerHelpKey(thisUnitInfo.Help);
 				end
 			elseif (queuedOrderType == OrderTypes.ORDER_CONSTRUCT) then
 				local thisBuildingInfo = GameInfo.Buildings[queuedData1];
@@ -986,7 +1003,7 @@ function UpdateWindow( city )
 					Controls[controlTurns]:SetText( g_strInfiniteTurns );
 				end
 				if (thisBuildingInfo.Help ~= nil) then
-					strToolTip = thisBuildingInfo.Help;
+					strToolTip = GetHelpWithLaborPower(thisBuildingInfo);
 				end
 			elseif (queuedOrderType == OrderTypes.ORDER_CREATE) then
 				local thisProjectInfo = GameInfo.Projects[queuedData1];
@@ -1200,7 +1217,7 @@ local nullOffset = Vector2( 0, 0 );
 ----------------------------------------------------------------        
 -- Add a button based on the item info
 ----------------------------------------------------------------        
-function AddProductionButton( id, description, orderType, turnsLeft, column, isDisabled, ePurchaseYield )	
+function AddProductionButton( id, description, orderType, turnsLeft, column, isDisabled, ePurchaseYield, bUntilFull )	
 	local controlTable;
 	
 	local pCity = GetCurrentCity();
@@ -1213,6 +1230,7 @@ function AddProductionButton( id, description, orderType, turnsLeft, column, isD
 	local iBuilding = -1;
 	local iProject = -1;
 	local iProcess = -1;
+	local laborPower = nil;
 	
 	if column == 1 then -- we are a unit
 		iUnit = id;
@@ -1231,10 +1249,13 @@ function AddProductionButton( id, description, orderType, turnsLeft, column, isD
 		
 		-- Tooltip
 		local bIncludeRequirementsInfo = false;
-		local strToolTip = Locale.ConvertTextKey(GetHelpTextForUnit(id, bIncludeRequirementsInfo));
+		laborPower = GetLaborPowerTraining(pCity, id);
+		local strToolTip = bUntilFull and Locale.ConvertTextKey("TXT_KEY_LABOR_POWER_UI_TRAIN_UNTIL_FULL_TT") or Locale.ConvertTextKey(GetHelpTextForUnit(id, bIncludeRequirementsInfo, pCity));
 		
 		-- Disabled help text
-		if (isDisabled) then
+		if (isDisabled and laborPower and (g_IsProductionMode and laborPower.Why or laborPower.GoldWhy)) then
+			strToolTip = strToolTip .. "[NEWLINE][COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey(g_IsProductionMode and laborPower.Why or laborPower.GoldWhy) .. "[ENDCOLOR]";
+		elseif (isDisabled) then
 			if (g_IsProductionMode) then
 				local strDisabledInfo = pCity:CanTrainTooltip(id);
 				if (strDisabledInfo ~= nil and strDisabledInfo ~= "") then
@@ -1354,8 +1375,15 @@ function AddProductionButton( id, description, orderType, turnsLeft, column, isD
     
     local nameString = Locale.ConvertTextKey( description );
     
-    listOfStrings[tostring(controlTable.Button)] = description;
+    listOfStrings[tostring(controlTable.Button)] = laborPower and "TXT_KEY_CONCEPT_LABOR_POWER_TOPIC" or description;
     
+    -- Labor Power: how much the city has, and the price that is always the same
+    if laborPower then
+		nameString = bUntilFull and Locale.ConvertTextKey("TXT_KEY_LABOR_POWER_UI_TRAIN_UNTIL_FULL") or GetLaborPowerTrainingName(laborPower);
+		if g_IsProductionMode then
+			turnsLeft = turnsLeft .. "   " .. laborPower.Price .. " [ICON_PRODUCTION]";
+		end
+    end
     controlTable.UnitName:SetText( nameString );
     if g_IsProductionMode then
 		controlTable.NumTurns:SetText(turnsLeft);
@@ -1409,7 +1437,7 @@ function AddProductionButton( id, description, orderType, turnsLeft, column, isD
     if(isDisabled) then
 		controlTable.DisabledBox:SetHide(false);	
     else
-		controlTable.Button:RegisterCallback( Mouse.eLClick, ProductionSelected );
+		controlTable.Button:RegisterCallback( Mouse.eLClick, bUntilFull and OnLaborPowerUntilFull or ProductionSelected );
     	controlTable.DisabledBox:SetHide(true);
     end
     

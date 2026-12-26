@@ -12,12 +12,16 @@
 			<LuaContext FileName="Assets/UI/InGame/GenericWorldAnchor" />
 			<!-- SP Mod: PlotNamePopup loaded here so its WorldAnchors render behind UnitFlagManager -->
 			<LuaContext FileName="Assets/UI/InGame/PlotName/PlotNamePopup" ID="PlotNamePopup" />
+			<!-- SP Mod: signs of Labor Power on the map, behind the unit flags -->
+			<LuaContext FileName="Assets/UI/InGame/LaborPower/LaborPowerSigns" ID="LaborPowerSigns" />
 			<LuaContext FileName="Assets/UI/InGame/UnitFlagManager" ID="UnitFlagManager" />
 			<LuaContext FileName="Assets/UI/InGame/CityBannerManager" ID="CityBannerManager"/>
 			<Container ID="SelectedUnitContainer" />
 		</Container>
 		<Container ID="PopupTextContainer"/>
 		<LuaContext FileName="Assets/UI/InGame/WorldView/WorldView" ID="WorldView"/>
+		<!-- SP Mod: orders for Labor Power -->
+		<LuaContext FileName="Assets/UI/InGame/LaborPower/LaborPower" ID="LaborPower"/>
 		<LuaContext FileName="Assets/UI/InGame/CityView/CityView" ID="CityView" Hidden="True"/>
 		<LuaContext FileName="Assets/UI/InGame/TechTree/TechTree" ID="TechTree" Hidden="True"/>
     <LuaContext FileName="Assets/UI/FrontEnd/Multiplayer/StagingRoom" ID="StagingRoom" Hidden="1"/>

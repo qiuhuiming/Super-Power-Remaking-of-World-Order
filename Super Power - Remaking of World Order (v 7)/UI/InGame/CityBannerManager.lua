@@ -6,6 +6,7 @@ include("InstanceManager")
 include("InfoTooltipInclude")
 include("CityStateStatusHelper")
 include("CorruptionUIUtils")
+include("LaborPowerBanner")
 
 local g_TeamIM = InstanceManager:new("TeamCityBanner", "Anchor", Controls.CityBanners)
 local g_OtherIM = InstanceManager:new("OtherCityBanner", "Anchor", Controls.CityBanners)
@@ -609,7 +610,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 		end
 
 		if Players[Game.GetActivePlayer()]:IsObserver() then
-			convertedKey = convertedKey .. " " .. Locale.ConvertTextKey(city:GetProductionNameKey())
+			convertedKey = convertedKey .. " " .. Locale.ConvertTextKey(GetCityProductionName(city))
 			local iTurnsLeft = city:GetProductionTurnsLeft()
 			if iTurnsLeft < 999 then
 				convertedKey = convertedKey .. "(" .. iTurnsLeft .. ")"
@@ -1101,7 +1102,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 		end
 
 		-- Update Production Name
-		local cityProductionName = city:GetProductionNameKey()
+		local cityProductionName = GetCityProductionName(city)
 		if cityProductionName == nil or string.len(cityProductionName) == 0 then
 			cityProductionName = "TXT_KEY_PRODUCTION_NO_PRODUCTION"
 		end
@@ -1115,7 +1116,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 					controls.CityBannerLeftBackground:SetToolTipString(tooltipString)
 				elseif city:IsProductionUnit() then
 					local cityProductionUnit = city:GetProductionUnit()
-					local tooltipString = GetHelpTextForUnit(cityProductionUnit)
+					local tooltipString = GetHelpTextForUnit(cityProductionUnit, false, city)
 					controls.CityBannerLeftBackground:SetToolTipString(tooltipString)
 				elseif city:IsProductionBuilding() then
 					local cityProductionBuilding = city:GetProductionBuilding()
@@ -1268,6 +1269,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 
 	-- Icon-row marks must be added before IconsStack is laid out
 	ApplyExtIcons(cityBanner)
+	UpdateLaborPowerBanner(cityBanner)
 
 	controls.IconsStack:CalculateSize()
 	controls.IconsStack:ReprocessAnchoring()
@@ -1528,6 +1530,16 @@ function OnCityUpdate()
 	end
 end
 Events.SerialEventCityInfoDirty.Add(OnCityUpdate)
+
+-- Only the numbers of Labor Power, not the whole banner
+ListenToLaborPowerBanners(function()
+	for _, cityBanner in pairs(Instances[Game.GetActivePlayer()] or {}) do
+		if UpdateLaborPowerBanner(cityBanner) then
+			cityBanner.SubControls.IconsStack:CalculateSize()
+			cityBanner.SubControls.IconsStack:ReprocessAnchoring()
+		end
+	end
+end)
 
 -- ExtMark API: callers can trigger a full refresh from this point on
 g_ExtRefreshAll = OnCityUpdate
@@ -1816,6 +1828,10 @@ end
 ------------------------------------------------------------
 ------------------------------------------------------------
 function OnBannerClick(x, y)
+	if IsLaborPowerMode() then
+		LuaEvents.LaborPowerClickBanner(x, y)
+		return
+	end
 	local plot = Map.GetPlot(x, y)
 	if plot then
 		local playerID = plot:GetOwner()
@@ -1932,11 +1948,13 @@ end
 ------------------------------------------------------------
 ------------------------------------------------------------
 function OnInterfaceModeChanged(oldInterfaceMode, newInterfaceMode)
-	local disableBanners = newInterfaceMode ~= InterfaceModeTypes.INTERFACEMODE_SELECTION
+	local bLaborPower = IsLaborPowerMode(newInterfaceMode)
+	local disableBanners = newInterfaceMode ~= InterfaceModeTypes.INTERFACEMODE_SELECTION and not bLaborPower
 	for iPlayer, playerCityBanners in pairs(Instances) do
 		for iCity, cityBanner in pairs(playerCityBanners) do
 			cityBanner.SubControls.BannerButton:SetDisabled(disableBanners)
 			cityBanner.SubControls.BannerButton:EnableToolTip(not disableBanners)
+			SetLaborPowerBannerClick(cityBanner.SubControls.BannerButton, bLaborPower)
 		end
 	end
 end

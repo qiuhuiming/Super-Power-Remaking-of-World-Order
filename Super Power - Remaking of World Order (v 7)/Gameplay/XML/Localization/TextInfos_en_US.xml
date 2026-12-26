@@ -8162,7 +8162,7 @@
 				[COLOR_POSITIVE_TEXT]Maritime Infrastructure[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]+3 [ICON_PRODUCTION] Production in all coastal Cities.
 				[NEWLINE][ICON_BULLET]+1 [ICON_PRODUCTION] Production for every Fishing Net, Workboats and Offshore Platform.
-				[NEWLINE]Then rate your workers building the maritime improvement +50%.
+				[NEWLINE][ICON_BULLET]+50% construction speed for Improvements at sea.
 
 			</Text>
 		</Replace>
@@ -10154,7 +10154,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_FISHERY_MOD_HELP">
 			<Text>
-				Breed a fish resource on costal tiles without resources. Then the worker will automatically build [COLOR_POSITIVE_TEXT]Fishing Net[ENDCOLOR] to improve it and increase the city's [ICON_FOOD] Food output.
+				Breed a fish resource on costal tiles without resources. A [COLOR_POSITIVE_TEXT]Fishing Net[ENDCOLOR] is then built automatically to improve it and increase the city's [ICON_FOOD] Food output.
 				[NEWLINE][NEWLINE]May only be constructed in a coastal tile without resources.
 				[NEWLINE][NEWLINE]May not be constructed adjacent to another tile is currently under fish farming.
 			</Text>
@@ -10207,7 +10207,7 @@
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_GAS_RIG_MOD_HELP">
 			<Text>
-				Drill out a natural gas resource on ocean tiles without resources. Then the worker will automatically build an [COLOR_POSITIVE_TEXT]Offshore Platform[ENDCOLOR] to improve it and increase the city's [ICON_PRODUCTION]Production output.
+				Drill out a natural gas resource on ocean tiles without resources. An [COLOR_POSITIVE_TEXT]Offshore Platform[ENDCOLOR] is then built automatically to improve it and increase the city's [ICON_PRODUCTION]Production output.
 				[NEWLINE][NEWLINE]Must be built on Ocean Tiles without resources.
 				[NEWLINE][NEWLINE]May not be constructed adjacent to another tile is currently under natural gas drilling.
 			</Text>
@@ -10708,7 +10708,7 @@
 			<Text>
 				[ICON_BULLET]+1 [ICON_PRODUCTION] Production for every Quarry, Fishing Net. 
 				[NEWLINE][ICON_BULLET]+2 [ICON_PRODUCTION] Production for every Strategic Resources. 
-				[NEWLINE][ICON_BULLET]+25% speed for worker's Tile Improvement construction rate.
+				[NEWLINE][ICON_BULLET]+25% Tile Improvement construction speed.
 			</Text>
 		</Replace>
 		
@@ -10887,7 +10887,7 @@
 		
 		<Replace Tag="TXT_KEY_TRAIT_GREAT_ANDEAN_ROAD">
 			<Text>
-				[ICON_BULLET]Units ignore terrain costs when moving into any tile with Hills.Civilian units can enter mountain tiles. No maintenance costs for improvements in Hills; half cost elsewhere. Workers can remove [ICON_RES_SHEEP] Sheep on the tiles with Hills.
+				[ICON_BULLET]Units ignore terrain costs when moving into any tile with Hills.Civilian units can enter mountain tiles. No maintenance costs for improvements in Hills; half cost elsewhere. [ICON_RES_SHEEP] Sheep on Hills can be removed.
 				[NEWLINE][ICON_BULLET]Settlers will not lose HP if end turns on mountain tiles, and can build cities on them.Mountain cities gain additional [ICON_RESEARCH]science and [ICON_FOOD]food (increases by eras).
 			</Text>
 		</Replace>
@@ -11319,7 +11319,7 @@
 				[NEWLINE][NEWLINE][COLOR_YIELD_FOOD]Operation:[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]Fixed Unit, can NOT move.
 				[NEWLINE][ICON_BULLET]After finishing building a Citadel Improvement, a Citadel Unit is created on that tile Citadel.
-				[NEWLINE][ICON_BULLET]If you order your worker to change the Citadel Improvement into other kinds of Improvements, its Citadel Unit will be also removed.
+				[NEWLINE][ICON_BULLET]If the Citadel Improvement is replaced by another kind of Improvement, its Citadel Unit will be also removed.
 				[NEWLINE][ICON_BULLET]If the city where the Citadel is captured by the enemy, the Citadel Unit suffers -50 HP per turn and -50% [ICON_STRENGTH]Combat Strength due to lack of supply, so it will be destroyed in two turns if you don't retake that city.
 				[NEWLINE][ICON_BULLET]The Citadel units are structures indeed so they can NOT earn Promotions.
 				[NEWLINE][ICON_BULLET]Land-based Aircrafts are allowed to deployed on the Citadel tile with a Firebase or Military Airbase.
@@ -17065,6 +17065,765 @@
 			<Text>Inland cities within two tiles of an unpillaged Naval Port you own can build Wood Docks and Shipyards. Warships built or purchased there launch at the nearest available port. Normal requirements still apply. Coastal cities continue to launch ships in the city center.</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_LABOR_POWER">
+			<Text>SP-Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_LABOR_POWER_HELP">
+			<Text>Replaces Workers with Labor Power. Your cities improve and repair the land on their own, carry out your orders first and build the roads you plan.[NEWLINE][NEWLINE][ICON_BULLET]Each city starts with 1 Labor Power and gains 1 for every new city size it reaches. Cities can also train it.[NEWLINE][ICON_BULLET]Cities connected to the [ICON_CAPITAL] Capital share their Labor Power.[NEWLINE][ICON_BULLET]Worker units cannot be trained or received. Effects that gave Workers help Labor Power instead.[NEWLINE][ICON_BULLET]Computer players follow the same rules.[NEWLINE][NEWLINE]Can only be chosen for a new game. See “SP: Labor Power” in the Civilopedia for details.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_REWARD">
+			<Text>finished Tile Improvement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_STOPPED">
+			<Text>Work has stopped.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_LABOR_POWER">
+			<Text>You have no Labor Power here.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_TOO_FEW">
+			<Text>You do not have enough Labor Power for this.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_CANNOT_BUILD">
+			<Text>This cannot be built here right now.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_TECH">
+			<Text>You need another technology first.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_SEA">
+			<Text>Labor Power cannot work at sea until you research Fishery.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NOT_OWN_LAND">
+			<Text>This can be built only inside your borders.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_WAR">
+			<Text>To work in this land, you need Open Borders or a war with its owner.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_TROOP">
+			<Text>Work in enemy land needs one of your combat units on this tile or next to it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_ENEMY">
+			<Text>An enemy combat unit is here.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_CAP">
+			<Text>You need more land units in this enemy land before more Labor Power can work there.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_TOO_FAR">
+			<Text>This tile is too far from your cities, or on another landmass.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_ROAD_TECH">
+			<Text>You cannot build roads yet.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_PATH">
+			<Text>No road can reach this tile.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_ROAD_EXISTS">
+			<Text>A road already connects these tiles.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_WORKS">
+			<Text>Build View</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_WORKS_TT">
+			<Text>Build View (J)[NEWLINE]See what your Labor Power builds, give orders, plan roads and send Labor Power from city to city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NAME_AT">
+			<Text>{1}, {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TURNS">
+			<Text>{1} {1: plural 1?turn; other?turns;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TILES">
+			<Text>{1} {1: plural 1?tile; other?tiles;} left</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_WAITING">
+			<Text>waiting</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_REPAIR">
+			<Text>Repair</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_REPAIR_WHAT">
+			<Text>Repair: {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CLEAR">
+			<Text>Clear: {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_STOPPED">
+			<Text>stopped</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_TO">
+			<Text>Road to {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LABOR">
+			<Text>Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_ORDER">
+			<Text>Your order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_LABOR_POWER">
+			<Text>Automatic work</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_WORKING">
+			<Text>{1} Labor Power working</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_COMING">
+			<Text>{1} Labor Power on the way, arrives in {2} {2: plural 1?turn; other?turns;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_WAITING">
+			<Text>Waiting for Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LEFT_ALONE">
+			<Text>Left alone: no automatic work or repairs here.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_HEADER_TT">
+			<Text>This is the Labor Power of all your cities. Without orders it chooses the most important work itself.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ORDERS">
+			<Text>Your orders</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NO_ORDERS">
+			<Text>No orders. Click a tile of this city to give one.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ORDERS_LATER">
+			<Text>build later</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ORDERS_LATER_TT">
+			<Text>Roads below this line are built after your orders, priority cities and the tiles your Citizens work.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_UP_TT">
+			<Text>Move up[NEWLINE]Shift+click: move to the top</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_DOWN_TT">
+			<Text>Move down[NEWLINE]Shift+click: move to the bottom</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ORDER">
+			<Text>Cancel this order</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ORDER_TT">
+			<Text>Labor Power will choose its own work here again.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ALL">
+			<Text>Cancel all orders</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ALL_SURE">
+			<Text>Click again to cancel all</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ALL_TT">
+			<Text>Cancels all orders of this city. Click twice to confirm.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CLOSE_TT">
+			<Text>Return to the map (J or Esc)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NOTHING">
+			<Text>Nothing can be built here.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_WANTED">
+			<Text>Labor Power would choose this on its own.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LABOR_POWER_NEEDED">
+			<Text>Needs {1} Labor Power here.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_REPLACES">
+			<Text>Replaces: {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LEAVE_ALONE">
+			<Text>Leave this tile alone</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LEAVE_ALONE_TT">
+			<Text>No automatic work or repairs here until you allow it again. You can still give orders.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_RELEASE">
+			<Text>Allow automatic work</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_RELEASE_TT">
+			<Text>Labor Power may work here on its own again.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_REMOVE_SHEEP">
+			<Text>Remove the sheep</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD">
+			<Text>Road</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_TT">
+			<Text>Plan a road: click where it starts, then any number of tiles that it must pass.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_FROM">
+			<Text>Road from here</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_FROM_TT">
+			<Text>The road starts on this tile. Then click the tiles that it must pass.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_CANCEL">
+			<Text>Cancel this road</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_CANCEL_TT">
+			<Text>Finished parts of the road stay.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_START">
+			<Text>Road: click where it starts</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_END">
+			<Text>Road: click where it goes</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_COST">
+			<Text>{1} {1: plural 1?tile; other?tiles;}, about {2} {2: plural 1?turn; other?turns;}, you pay {3} [ICON_GOLD] Gold per turn</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_NEUTRAL">
+			<Text>Outside your borders: {1} {1: plural 1?tile; other?tiles;}, {2} Labor Power per tile</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_ENEMY">
+			<Text>Enemy land: {1} Labor Power per tile. Your {3} land {3: plural 1?unit; other?units;} there {3: plural 1?allows; other?allow;} up to {2} ({4} per unit).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_NO_LIGHTNING">
+			<Text>Your units cannot use roads in enemy land without the Lightning Warfare policy.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_BUILD">
+			<Text>Build road</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_BUILD_TT">
+			<Text>Puts the road ahead of all automatic work.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_LATER">
+			<Text>Build later</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_LATER_TT">
+			<Text>Builds the road after your orders, priority cities and the tiles your Citizens work. You can move it up in the list of roads at any time.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_AUTOMATION_TT">
+			<Text>Improves all your unimproved resources and repairs all pillaged Improvements at once. You can use it again at any time.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_HEADER">
+			<Text>Labor Power: {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_HEADER_TT">
+			<Text>Give orders and transfer Labor Power in the Build View (J).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_CONNECTED">
+			<Text>Connected: shares Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_CONNECTED_TT">
+			<Text>Cities connected to the Capital can share Labor Power. Check the Build View for arrival times.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_ALONE">
+			<Text>Not connected: shares no Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_ALONE_TT">
+			<Text>This city does not share Labor Power. Connect it to the Capital, or transfer Labor Power by hand.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_PRIORITY_SET">
+			<Text>Work here first</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_PRIORITY_SET_TT">
+			<Text>Shared Labor Power comes to this city first and leaves less important work elsewhere. Your orders still go before it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_PRIORITY_ON">
+			<Text>Priority city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_PRIORITY_ON_TT">
+			<Text>Labor Power comes to this city first. Click to end its priority.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SUGGEST_ROAD">
+			<Text>Suggest a road</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SUGGEST_ROAD_TT">
+			<Text>Shows a road that would connect this city to the Capital. You decide whether to build it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT">
+			<Text>Next: {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_JOIN">
+			<Text>{1}, {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_NOTHING">
+			<Text>Next: no work is waiting</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_REPAIR">
+			<Text>{1} {1: plural 1?repair; other?repairs;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_NEWLAND">
+			<Text>{1} in occupied land</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_LOCKED">
+			<Text>{1} locked {1: plural 1?tile; other?tiles;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_WORKED">
+			<Text>{1} worked {1: plural 1?tile; other?tiles;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_RESOURCE">
+			<Text>{1} {1: plural 1?resource; other?resources;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_REST">
+			<Text>{1} other {1: plural 1?tile; other?tiles;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_ROAD_FINISHED">
+			<Text>Road finished</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_ROAD_FINISHED_TEXT">
+			<Text>Your road to {1} is finished.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_STOPPED">
+			<Text>Work stopped</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_STOPPED_TEXT">
+			<Text>{1}: work has stopped. {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_LOST">
+			<Text>Labor Power lost</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_LOST_TEXT">
+			<Text>{1}: {3} Labor Power lost. It returns to its home city after {2} turns.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_NOT_CONNECTED">
+			<Text>City not connected</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_NOT_CONNECTED_TEXT">
+			<Text>{1} is not connected to the Capital, so it does not share Labor Power. The Build View (J) can suggest a road.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_MORE">
+			<Text>and {1} more</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITIES">
+			<Text>Cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ALL_CITIES">
+			<Text>All cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ALL_CITIES_TT">
+			<Text>Back to the list of cities and roads (right click)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_OF">
+			<Text>{1} / {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_POWER">
+			<Text>Labor Power: {1} of {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_ORDERS">
+			<Text>{1} {1: plural 1?order; other?orders;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_PLUS">
+			<Text>+{1} coming</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_IDLE">
+			<Text>{1} idle</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_WORKING">
+			<Text>{1} working</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_TRAVELLING">
+			<Text>{1} on the way</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_LOST">
+			<Text>{1} lost</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_INCOMING">
+			<Text>{1} coming from other cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_AWAY">
+			<Text>{1} {1: plural 1?helps; other?help;} other cities.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_HELPERS">
+			<Text>{1} from other cities {1: plural 1?helps; other?help;} here.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIZE_TOWN">
+			<Text>Town</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIZE_SMALL">
+			<Text>Small city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIZE_MEDIUM">
+			<Text>Medium city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIZE_LARGE">
+			<Text>Large city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIZE_XL">
+			<Text>XL city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIZE_XXL">
+			<Text>XXL city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIZE_GLOBAL">
+			<Text>Global city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_AUTO">
+			<Text>Automatic work</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LOCK_SET">
+			<Text>Lock Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LOCK_SET_TT">
+			<Text>The Labor Power of this city will work only on its own tiles, even if orders wait in other cities. Others may still help here, and you can still transfer Labor Power by hand.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LOCK_ON">
+			<Text>Labor Power locked</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LOCK_ON_TT">
+			<Text>The Labor Power of this city works only on its own tiles. Click to unlock it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ORDER_WAITS">
+			<Text>No Labor Power can come now. The order will wait.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROADS">
+			<Text>Roads</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NO_ROADS">
+			<Text>No planned roads. Click “Road” at the top to plan one.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ROADS">
+			<Text>Cancel all roads</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ROADS_TT">
+			<Text>Cancels all planned roads. Finished parts stay. Click twice to confirm.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_MORE">
+			<Text>Click more tiles to make it longer, or build it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_UNDO">
+			<Text>Undo last tile</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_UNDO_TT">
+			<Text>Takes back the tile you clicked last (right click)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE">
+			<Text>Transfer</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_TT">
+			<Text>Send Labor Power from city to city: click the city that gives, then the city that gets it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_SIGN">
+			<Text>{1} in {2} {2: plural 1?turn; other?turns;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_ROUTE">
+			<Text>No passable route between these cities. Check borders and blockades.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_LAND_MOVES">
+			<Text>Labor Power land movement {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_SEA_MOVES">
+			<Text>Labor Power sea movement {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_COAST_TRAVEL">
+			<Text>Labor Power can travel between cities along the coast.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_OCEAN_TRAVEL">
+			<Text>Labor Power can cross the ocean between cities.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_UNKNOWN_CITY">
+			<Text>Former city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ARRIVAL">
+			<Text>{1} · arrives on turn {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_FINISH">
+			<Text>{1} · estimated finish on turn {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_RETURN">
+			<Text>Returning</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SUPPORT">
+			<Text>Support</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ARRIVED">
+			<Text>Arrived</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_JOURNEY">
+			<Text>{1} ×{2}  {3} to {4} · {5}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LAST_FROM">
+			<Text>{1} on the way. The last helper comes from {3} and can start on turn {2}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LAST_ARRIVAL">
+			<Text>{1} on the way. All ready by turn {2}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_RATE">
+			<Text>{1} work per Labor Power per turn before the first-turn extra.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_AVAILABLE">
+			<Text>Available from {1} on turn {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_FINISH">
+			<Text>Estimated finish on turn {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_PREVIEW">
+			<Text>Transfer from {1} to {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_DEPART">
+			<Text>Departing from {1} · {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_HOVER_CITY">
+			<Text>Hover over a destination to preview the trip.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_TRAVEL_RULES">
+			<Text>[COLOR_YELLOW]Travel between cities[ENDCOLOR][NEWLINE]Support, return trips and permanent transfers use the quickest open route. Roads, railroads, terrain and rivers affect travel time. Sea travel includes both land legs. Total extra time to embark and disembark is {1} [ICON_TURNS_REMAINING]. Blocked routes and ports can delay arrival.[NEWLINE][ICON_BULLET]Land movement starts at {2}. The Pyramids add 1.[NEWLINE][ICON_BULLET]Sea movement starts at {3}. Optics opens the coast and Navigation opens the ocean. Astronomy and the Maritime opener each add 1. Steam Power and Refrigeration each add 2.[NEWLINE][NEWLINE]Automatic work reserves a place for help only when it finishes the job sooner than local Labor Power could, including those about to finish another job. Local Labor Power wins ties. Helpers can continue working there until no useful work remains. A lock at home brings them back after their current job.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_RATE_RULES">
+			<Text>After all other bonuses, Labor Power works at {1}% of the resulting rate. The first turn of a new job adds one extra share of work for the whole tile. Completion estimates include time spent waiting for help and can change as conditions change.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_FROM">
+			<Text>Transfer: click the city that gives Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_TO">
+			<Text>From {1}: click the city that gets Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_MORE">
+			<Text>{1} to {2}: click again to send 1 more</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_CAN_GIVE">
+			<Text>{1} can give {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_ROOM">
+			<Text>{1} has room for {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_NO_CITY">
+			<Text>Click one of your own cities.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_UNDO">
+			<Text>Undo last transfer</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_UNDO_TT">
+			<Text>Takes back the last transfer. Possible until the turn ends.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_DONE">
+			<Text>Done</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_DONE_TT">
+			<Text>What you sent stays on its way.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NAME_WHY">
+			<Text>{1}: {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TRAIN">
+			<Text>Labor Power {1} / {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TRAIN_TT">
+			<Text>Adds 1 Labor Power to this city for good. It starts to work at once, and no unit appears.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TRAIN_COST">
+			<Text>Costs {1} [ICON_PRODUCTION] Production, always the same, or {2} [ICON_GOLD] Gold.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TRAIN_COMING">
+			<Text>{1} more on the way here from other cities.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TRAIN_CAP">
+			<Text>The limit grows with the size of the city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_SAME_CITY">
+			<Text>Choose another city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_KEEP_ONE">
+			<Text>A city keeps at least 1 Labor Power.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_ALL_MISSING">
+			<Text>All Labor Power of this city was lost to an enemy. It returns after some turns.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_CITY_FULL">
+			<Text>This city already has as much Labor Power as its size allows.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_RAZING">
+			<Text>This city is being razed.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_UNDO">
+			<Text>This can no longer be undone.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_GIVER_FULL">
+			<Text>The city that gave it is full again.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_CITY_STATE">
+			<Text>City-States do not train Labor Power.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_PUPPET">
+			<Text>Puppet cities do not train Labor Power.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_RESISTANCE">
+			<Text>Nothing can be bought in a city in resistance.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_GOLD">
+			<Text>You do not have enough Gold.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TRAIN_UNTIL_FULL">
+			<Text>Labor Power until full</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TRAIN_UNTIL_FULL_TT">
+			<Text>Trains Labor Power again and again until the city has as much as its size allows.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_TOPIC">
+			<Text>SP: Training and Transfers</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_ADVISOR_QUESTION">
+			<Text>How do I get more Labor Power?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_SUMMARY">
+			<Text>A city can train Labor Power for itself or receive it from your other cities. Both stop at the limit set by the size of the city. Labor Power on its way to the city counts.[NEWLINE][NEWLINE][COLOR_YELLOW]Training[ENDCOLOR][NEWLINE]Choose Labor Power in the production list, where the Worker used to be.[NEWLINE][ICON_BULLET]1 Labor Power costs 10 [ICON_PRODUCTION] Production at Standard speed. The price is the same for every one and in every era.[NEWLINE][ICON_BULLET]You can also buy it with [ICON_GOLD] Gold.[NEWLINE][ICON_BULLET]No unit appears. The city has 1 more Labor Power, and it starts to work at once.[NEWLINE][ICON_BULLET]It goes to the front of the production queue. What the city was producing waits.[NEWLINE][ICON_BULLET]“Labor Power until full” trains one after another until the city reaches its limit.[NEWLINE][ICON_BULLET]Puppet cities and cities being razed cannot train Labor Power.[NEWLINE][NEWLINE][COLOR_YELLOW]Transfers[ENDCOLOR][NEWLINE]Click “Transfer” in the Build View, then the city that gives and the city that gets. Each further click sends 1 more.[NEWLINE][ICON_BULLET]Hover over the destination to check the travel time before sending. Labor Power stays in the new city after arrival.[NEWLINE][ICON_BULLET]Idle Labor Power leaves first. Each city keeps at least 1.[NEWLINE][ICON_BULLET]The cities do not have to be connected.[NEWLINE][ICON_BULLET]You can undo a transfer until the turn ends.[NEWLINE][ICON_BULLET]If you lose the city that should get it, it returns to the city that gave it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_CHICHEN_ITZA_HELP_LABOR_POWER">
+			<Text>Requires Liberty. +50% Tile Improvement construction speed. [NEWLINE]+1 [ICON_MOVES] Movement for all Civilian Units. [NEWLINE][NEWLINE]+2 [ICON_TOURISM] Tourism when Archaeology is discovered.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_CITIZENSHIP_HELP_LABOR_POWER">
+			<Text>[COLOR_POSITIVE_TEXT]Citizenship[ENDCOLOR]
+				[NEWLINE][ICON_BULLET]Labor Power of a new city works twice as fast for its first 15 turns.
+				[NEWLINE][ICON_BULLET]+2 [ICON_RES_MANPOWER] Manpower per city.
+				[NEWLINE][ICON_BULLET]Gain +25 one-time [ICON_PRODUCTION] production for all cities.
+				</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP_LABOR_POWER">
+			<Text>[COLOR_POSITIVE_TEXT]Maritime[ENDCOLOR] provides bonuses to coastal states and enhance the navy.
+
+				[NEWLINE][NEWLINE]Opening Effect:
+				[NEWLINE][ICON_BULLET]Newly-trained Settlers will no longer lose HP if ends turns outside friendly territory.
+				[NEWLINE][ICON_BULLET]+1 [ICON_MOVES] Movement for Embarked Units, Settlers, Archaeologists, Great Prophet and Missionaries,all of your navies can enter ocean.
+				[NEWLINE][ICON_BULLET]Coastal cities share Labor Power even without a road to the [ICON_CAPITAL] Capital.
+				[NEWLINE][ICON_BULLET]+3 [ICON_MOVES] Movement for Great Admirals.
+				[NEWLINE][ICON_BULLET]World Wonder Unlocked: Port of Rotterdam.
+				[NEWLINE][ICON_BULLET]National Wonder Unlocked: Venice Armory.
+				[NEWLINE][NEWLINE]Finishing Bonus:
+				[NEWLINE][ICON_BULLET]A Great Admiral appears.
+				[NEWLINE][ICON_BULLET]Great Admirals are earned 50% faster.
+				[NEWLINE][ICON_BULLET]Allows the purchase of Great Admirals with [ICON_PEACE] Faith starting in the Industrial Era. Your Admirals would not be consumed when building the Military Academy.
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_TECH_AUTOMATION_T_HELP_LABOR_POWER">
+			<Text>After researching Automation, an Automation button appears in the Build View (J). It improves all your unimproved resources and repairs all pillaged Improvements at once, as often as you like. [NEWLINE] [NEWLINE]It does not clear Fallout or build roads.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_TECH_AUTOMATION_T_HELP_SHORT_LABOR_POWER">
+			<Text>A button in the Build View (J) improves all unimproved resources and repairs all pillaged Improvements at once</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_BUTTON">
+			<Text>Demand a finished Tile Improvement - will lose {1_NumInfluence} [ICON_INFLUENCE] Influence</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_COST_NO_LABOR_POWER">
+			<Text>{1} {1: plural 1?tile; other?tiles;}, not enough Labor Power, you pay {2} [ICON_GOLD] Gold per turn</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_AT_SEA">
+			<Text>Labor Power can work at sea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GOODY_CHOOSE_WORKER_LABOR_POWER">
+			<Text>Convince the lost tribe to finish a Tile Improvement near your closest city.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TECH_ADV_ENGINEERING_HELP_LABOR_POWER">
+			<Text>Researching this new technology will unlock new buildings, wonders, units and elite units. [NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Tile Improvement[ENDCOLOR] construction speed increased by 25%. [NEWLINE][NEWLINE]Allows [COLOR_POSITIVE_TEXT]Labor Power[ENDCOLOR] to dig a Tunnel through a mountain.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CIV5_SPECIALTERRAIN_MOUNTAINS_TEXT_LABOR_POWER">
+			<Text>Mountains are impassable, except to air units, Inca's civilians and Chasqui. However, after researching the Advanced Engineering, all workers can quarry the mountain. workers building roads or railways in mountain can make the terrain accessible to other ground units. With SP-Labor Power there are no Workers: order a Tunnel in the Build View instead.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_UNITS_MILITIA_STRATEGY_LABOR_POWER">
+			<Text>[COLOR_UNIT_TEXT]Role:[ENDCOLOR] [NEWLINE][ICON_BULLET]Garrison [NEWLINE][ICON_BULLET]Guerrilla [NEWLINE][ICON_BULLET]Medic [NEWLINE][ICON_BULLET]Cannon Fodder  [NEWLINE][NEWLINE][COLOR_YIELD_FOOD]Operation:[ENDCOLOR] [NEWLINE][ICON_BULLET]Can fortify by clicking the "Fortify" button or pressing "F". It will +50% [ICON_STRENGTH]Combat Strength when defending at the begining of the next turn. When it moves, it will lose its fortification.   [NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Pros:[ENDCOLOR]  [NEWLINE][ICON_BULLET]Cheap training cost and maintenance [NEWLINE][ICON_BULLET]Receive Comabt Bonus inside Friendly Territory [NEWLINE][ICON_BULLET]Cause less casualties if destroyed [NEWLINE][ICON_BULLET]Can heal other units  [NEWLINE][NEWLINE][COLOR_NEGATIVE_TEXT]Cons:[ENDCOLOR] [NEWLINE][ICON_BULLET]Poorly trained, too weak to fight in the frontline against enemy regular army [NEWLINE][ICON_BULLET]Poor motility [NEWLINE][ICON_BULLET]Penalty outside Friendly Territory  [NEWLINE][NEWLINE][COLOR_CYAN]Tactics:[ENDCOLOR] [NEWLINE][ICON_BULLET]Transfer your first Warrior to a Worker, if there are available resources nearby, to speed up the development of your first city. [NEWLINE][ICON_BULLET]If you are embroiled in an unexpected war, or attacked by barbarians, but you have no or few military units. Transfer your Workers to Militia Units to buy you some time. [NEWLINE][ICON_BULLET]Bring some Militia Units with "Military Reserve" promotion to frontline during an invasion to serve as medical troops. What's more, they are competent cannon fodder to waste enemy's firepower.  [NEWLINE][NEWLINE][COLOR_MAGENTA]Counter Tactics:[ENDCOLOR] [NEWLINE][ICON_BULLET]They cannot defeat your professional army in a fair fight. If outnumbered, call artillery or air-ground support like in the real life. [NEWLINE][ICON_BULLET]Use Special Forces or Hit-and-run units to deal with them by their great combat bonus or mobility.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_BRAZILIAN_LABOR_HELP_LABOR_POWER">
+			<Text>Brazilian Labor is unique civilian unit of Nrazil, replacing the Worker. It can move ignore terrain cost and build improvements 25% faster than ordinary Workers. [NEWLINE][NEWLINE]With SP-Labor Power this unit does not exist. Labor Power of Brazil works 25% faster instead.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_HELP_WORKER_LABOR_POWER">
+			<Text>Improves [ICON_FOOD] Food [ICON_PRODUCTION] Production and [ICON_GOLD] Gold by constructing Improvements on map tiles outside of Cities, both on land on on water tiles. [NEWLINE][NEWLINE]If a Worker or Settler is captured by enemy combat units, it will be KILLED. Yeah, you humans are so uncivilized to take AI's workers for free. [NEWLINE][NEWLINE]With SP-Labor Power there are no Workers. See “SP: Labor Power” in Game Concepts.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_MILITIA_COMBAT_HELP_LABOR_POWER">
+			<Text>Land Militia Unit, very cheap Land Unit for City Garrison or Guerrilla Warfare, also serve as a Medic team or Cannon Fodder.  [NEWLINE][ICON_BULLET]Can consume itself to restore 50 HP for another Military Unit. [NEWLINE][ICON_BULLET]Can build Citadels and Naval Ports. [NEWLINE][ICON_BULLET]This unit Heals 15 Additional HP per turn when inside [COLOR_POSITIVE_TEXT]Friendly Territory[ENDCOLOR]. [NEWLINE][ICON_BULLET]+25% [ICON_STRENGTH] Combat Strength when fighting inside [COLOR_POSITIVE_TEXT]Friendly Territory[ENDCOLOR]. [NEWLINE][ICON_BULLET]+50% [ICON_STRENGTH] Combat Strength when attacking [COLOR_POSITIVE_TEXT]Cities[ENDCOLOR]. [NEWLINE][ICON_BULLET]-25% [ICON_STRENGTH] Combat Strength when fighting outside [COLOR_NEGATIVE_TEXT]Friendly Territory[ENDCOLOR]. [NEWLINE] [NEWLINE][ICON_BULLET]Weak vs [COLOR_NEGATIVE_TEXT]Regular Army[ENDCOLOR] and [COLOR_NEGATIVE_TEXT]Special Forces[ENDCOLOR]. [NEWLINE][ICON_BULLET]Does not block foreign [COLOR_POSITIVE_TEXT]Expansion Units[ENDCOLOR] (Settlers, etc).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_SPEED">
+			<Text>{1}% Labor Power speed</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_SPEED_BUILD">
+			<Text>{1}% Labor Power speed: {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_NEW_CITY_SPEED">
+			<Text>{1}% Labor Power speed in a new city for its first {2} turns</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_COAST_SHARES">
+			<Text>Coastal cities share Labor Power even without a road to the [ICON_CAPITAL] Capital</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_CAP">
+			<Text>{1} Labor Power limit in every city</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRAINING_COST">
+			<Text>{1}% cost of training Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_NEED_UNOWNED">
+			<Text>{1} Labor Power needed per tile outside your borders, except in enemy land</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_NEED_ENEMY">
+			<Text>{1} Labor Power needed per tile in enemy land</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRANSFER_TURNS">
+			<Text>Turns that a transfer of Labor Power takes: {1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_ENEMY_LAND_PER_UNIT">
+			<Text>{1} Labor Power allowed in enemy land for each of your land units there</Text>
+		</Row>
+		<Replace Tag="TXT_KEY_GOODY_WORKER">
+			<Text>You find survivors among the ruins, and they agree to work for your empire!</Text>
+		</Replace>
+		<Row Tag="TXT_KEY_LABOR_POWER_PEDIA_NOTE">
+			<Text>[COLOR_WARNING_TEXT]There are no Workers in this game.[ENDCOLOR] It is played with SP-Labor Power, and Labor Power does the work described here. See “SP: Labor Power” in this section.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_TOPIC">
+			<Text>SP: Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_SUMMARY">
+			<Text>In games with SP-Labor Power there are no Workers. Your cities use Labor Power to improve and repair the land on their own. You decide what matters most: you give orders, plan roads, and choose which cities get more Labor Power.[NEWLINE][NEWLINE][COLOR_YELLOW]Turning It On[ENDCOLOR][NEWLINE]Select SP-Labor Power in the Game Options of Advanced Setup when you create a new game. It is off by default and cannot be changed during a game.[NEWLINE][NEWLINE][COLOR_YELLOW]Labor Power of a City[ENDCOLOR][NEWLINE]Labor Power belongs to a city and stays there until you transfer it.[NEWLINE][ICON_BULLET]A new city starts with 1. Your first [ICON_CAPITAL] Capital starts with 2.[NEWLINE][ICON_BULLET]A city gains 1 each time it reaches a new size for the first time.[NEWLINE][ICON_BULLET]Cities can train more. See “SP: Training and Transfers”.[NEWLINE][NEWLINE]The size of a city also sets the most it can have:[NEWLINE][ICON_BULLET]Town (1 to 5 [ICON_CITIZEN] Citizens): 3[NEWLINE][ICON_BULLET]Small (6 to 14): 4[NEWLINE][ICON_BULLET]Medium (15 to 25): 6[NEWLINE][ICON_BULLET]Large (26 to 39): 10[NEWLINE][ICON_BULLET]XL (40 to 59): 15[NEWLINE][ICON_BULLET]XXL (60 to 79): 20[NEWLINE][ICON_BULLET]Global (80 or more): 30[NEWLINE][NEWLINE]Labor Power has no upkeep. A city that loses [ICON_CITIZEN] Citizens keeps all it has, but gets no more while it is above its limit. A city that changes its owner keeps its Labor Power.[NEWLINE][NEWLINE][COLOR_YELLOW]The Build View[ENDCOLOR][NEWLINE]Press J or click the hammer button next to the minimap. The list on the left shows all your cities and planned roads. Click a city or one of its tiles to see only that city, its orders, and what it builds on its own.[NEWLINE][NEWLINE]On the map, the city banner shows how much Labor Power is working and how much the city has. It turns blue when some is idle.[NEWLINE][NEWLINE]See “SP: Work Orders”, “SP: Planning Roads”, “SP: Automatic Work” and “SP: Sharing Labor Power” for details.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ADVISOR_QUESTION">
+			<Text>What is Labor Power?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_SHARING_TOPIC">
+			<Text>SP: Sharing Labor Power</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_SHARING_SUMMARY">
+			<Text>Cities connected to the [ICON_CAPITAL] Capital share their Labor Power. A city uses its own for its own orders first. What it does not need goes to the most important work waiting in the other connected cities, and comes back when nothing is left to do there.[NEWLINE][NEWLINE][ICON_BULLET]Work in the same city starts at once.[NEWLINE][ICON_BULLET]Select a city in the Build View to see who is helping there.[NEWLINE][ICON_BULLET]With the Maritime policy, coastal cities share Labor Power even without a connection.[NEWLINE][NEWLINE][COLOR_YELLOW]Priority Cities[ENDCOLOR][NEWLINE]Click a city in the Build View and choose “Work here first”. Shared Labor Power then comes to this city before all other automatic work, and leaves less important work elsewhere. Your orders still go first.[NEWLINE][NEWLINE][COLOR_YELLOW]Locked Labor Power[ENDCOLOR][NEWLINE]“Lock Labor Power” keeps the Labor Power of a city at home. It works only on tiles of its own city, even if orders wait elsewhere. If it is helping another city, it finishes the tile and comes home. Other cities can still help here, and you can still transfer Labor Power by hand.[NEWLINE][NEWLINE][COLOR_YELLOW]Cities That Are Not Connected[ENDCOLOR][NEWLINE]Such a city has only its own Labor Power. None comes to help or leaves on its own.[NEWLINE][ICON_BULLET]“Suggest a road” in the Build View shows a road to the Capital.[NEWLINE][ICON_BULLET]“Transfer” sends Labor Power there for good. See “SP: Training and Transfers”.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_SHARING_ADVISOR_QUESTION">
+			<Text>How do cities share Labor Power?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_TOPIC">
+			<Text>SP: Automatic Work</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_SUMMARY">
+			<Text>Labor Power follows this order:[NEWLINE][ICON_BULLET]Your orders and planned roads[NEWLINE][ICON_BULLET]Priority cities[NEWLINE][ICON_BULLET]Repairs, and luxury and strategic resources, in puppet and occupied cities[NEWLINE][ICON_BULLET]Tiles you locked in the city screen[NEWLINE][ICON_BULLET]Other tiles your [ICON_CITIZEN] Citizens work[NEWLINE][ICON_BULLET]Roads you marked “Build later”[NEWLINE][ICON_BULLET]Other luxury and strategic resources[NEWLINE][ICON_BULLET]All other tiles in reach of your cities[NEWLINE][NEWLINE]In each step, repairs come first, then work that has already begun.[NEWLINE][NEWLINE][COLOR_YELLOW]What It Builds[ENDCOLOR][NEWLINE][ICON_BULLET]On a resource: the Improvement that connects it. Without the technology, the tile waits.[NEWLINE][ICON_BULLET]Forest: Lumber Mill. Jungle: Trading Post. Hills: Mine.[NEWLINE][ICON_BULLET]Flat land: Farm, or a Trading Post where a Farm is not possible.[NEWLINE][ICON_BULLET]At sea: resources only, after you research Fishery.[NEWLINE][ICON_BULLET]It also clears Fallout.[NEWLINE][NEWLINE][COLOR_YELLOW]Unique Improvements[ENDCOLOR][NEWLINE]Labor Power connects resources first, then prefers your civilization’s regular Unique Improvements over terrain defaults. Until you unlock one, work continues as usual. Afterward, Labor Power can replace Farms, Mines, Lumber Mills and Trading Posts it built automatically. It keeps improvements you ordered, those of unknown origin and those inherited when a tile changed hands.[NEWLINE]Labor Power clears Forest or Jungle only to connect a resource. You still need to order resource creation and work on Mountains. Computer players consider some Unique Improvements only on a share of eligible tiles. They can also plant coffee and domesticate animals automatically. Each tile gets a fixed roll for each unique action. Ending the turn or reloading the game leaves the roll unchanged.[NEWLINE][NEWLINE]To protect a tile, click it in the Build View and choose “Leave this tile alone”. Labor Power will then not build or repair anything there without an order.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_ADVISOR_QUESTION">
+			<Text>What does Labor Power build on its own?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ORDERS_TOPIC">
+			<Text>SP: Work Orders</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ORDERS_SUMMARY">
+			<Text>Press J to open the Build View, click a tile and choose what to build. The menu shows how many turns it takes. Orders go before all automatic work.[NEWLINE][NEWLINE][COLOR_YELLOW]Labor Power on One Tile[ENDCOLOR][NEWLINE]Labor Power finishes one tile at a time. Up to 2 work on a tile before the next one starts.[NEWLINE][ICON_BULLET]2 work twice as fast as 1. The second one comes only if it saves at least one turn.[NEWLINE][ICON_BULLET]On the first turn of new work, 1 extra Labor Power is counted.[NEWLINE][ICON_BULLET]Automatic work follows the same rule.[NEWLINE][NEWLINE][COLOR_YELLOW]The Order List[ENDCOLOR][NEWLINE]Each city has its own list of orders for its tiles. Click the city in the Build View to see it.[NEWLINE][ICON_BULLET]Orders are filled from top to bottom. A new order goes to the end.[NEWLINE][ICON_BULLET]The arrows move an order up or down. Shift+click moves it to the top or the bottom.[NEWLINE][ICON_BULLET]The Labor Power of a city serves the orders of its own city first, then planned roads, then the orders of other connected cities.[NEWLINE][ICON_BULLET]An order takes Labor Power from automatic work and from orders below it in the same list.[NEWLINE][ICON_BULLET]If work cannot go on, the list shows the reason. The order stays until you cancel it.[NEWLINE][NEWLINE]Roads have a list of their own. See “SP: Planning Roads”.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ORDERS_ADVISOR_QUESTION">
+			<Text>How do I give orders to Labor Power?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ROADS_TOPIC">
+			<Text>SP: Planning Roads</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ROADS_SUMMARY">
+			<Text>Labor Power builds only the roads that you plan. Click “Road” in the Build View and then where the road starts. Then click any number of tiles that it must pass. The road takes the best way between them. Before you confirm, you see the tiles, the turns and the [ICON_GOLD] Gold you will pay each turn.[NEWLINE][NEWLINE][ICON_BULLET]Right click or “Undo last tile” takes back the last tile.[NEWLINE][ICON_BULLET]“Build road” puts the road ahead of all automatic work.[NEWLINE][ICON_BULLET]“Build later” builds it after your orders, priority cities and the tiles your [ICON_CITIZEN] Citizens work. You can move it up in the list of roads at any time.[NEWLINE][ICON_BULLET]A road grows from the ends that already meet a city or another road. Several tiles can be built at the same time.[NEWLINE][ICON_BULLET]Each tile needs 1 Labor Power inside your borders. More would not make it faster.[NEWLINE][ICON_BULLET]You pay the maintenance of roads inside your borders and of those you build in land that nobody owns.[NEWLINE][ICON_BULLET]When you can build Railroads, plan the same route again to upgrade the road.[NEWLINE][ICON_BULLET]Pillaged roads inside your borders are repaired automatically.[NEWLINE][NEWLINE]A road to the [ICON_CAPITAL] Capital also lets a city share Labor Power. Click a city that is not connected in the Build View, then “Suggest a road”.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ROADS_ADVISOR_QUESTION">
+			<Text>How does Labor Power build roads?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_TOPIC">
+			<Text>SP: Work beyond Your Borders</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_SUMMARY">
+			<Text>Labor Power works outside your borders only for your orders and roads, on the same landmass and within 30 tiles of one of your cities.[NEWLINE][NEWLINE][ICON_BULLET]Land that nobody owns: roads, repairs, and Improvements that may be built outside borders. Each tile needs 2 Labor Power.[NEWLINE][ICON_BULLET]Land of others, with Open Borders or when a City-State asks you for a road: roads and repairs. Each tile needs 2 Labor Power.[NEWLINE][ICON_BULLET]Enemy land: roads need 4 Labor Power per tile, repairs need 2.[NEWLINE][NEWLINE]This Labor Power is a minimum and does not make the work faster. After the work, Labor Power waits there for up to 2 turns for your next order, then goes home.[NEWLINE][NEWLINE][COLOR_YELLOW]Work in Enemy Land[ENDCOLOR][NEWLINE][ICON_BULLET]One of your combat units must stand on the tile or next to it.[NEWLINE][ICON_BULLET]Each of your land combat units in the land of that enemy allows 2 Labor Power there.[NEWLINE][ICON_BULLET]Your units can use enemy roads only with the Lightning Warfare policy.[NEWLINE][NEWLINE][COLOR_YELLOW]Losing Labor Power[ENDCOLOR][NEWLINE]If an enemy combat unit enters a tile where Labor Power works, that Labor Power is lost. Its home city provides it again after 5 turns. If you lose a city, Labor Power there from your other cities is lost for 10 turns. No work can begin while you see an enemy combat unit on the tile. Barbarians count as enemies.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_ADVISOR_QUESTION">
+			<Text>Can Labor Power work outside my borders?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_BONUSES_TOPIC">
+			<Text>SP: Labor Power Bonuses</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_BONUSES_SUMMARY">
+			<Text>Everything that raises Tile Improvement construction speed also speeds up Labor Power:[NEWLINE][ICON_BULLET]+25% each: Iron Working, Civil Service, Steam Power, Advanced Engineering and Liberty[NEWLINE][ICON_BULLET]+50%: the Pyramids. Half of it replaces their free Workers.[NEWLINE][ICON_BULLET]+25%: the Ottomans[NEWLINE][NEWLINE]These bonuses are added together. The following ones then multiply the result:[NEWLINE][ICON_BULLET]Brazil: +25%, in place of the Brazilian Labor unit[NEWLINE][ICON_BULLET]Five-Year Plan: +100% for Mines, Quarries, Lumber Mills, Oil Wells, Offshore Platforms and Workboats[NEWLINE][ICON_BULLET]Maritime Infrastructure: +50% for work at sea, added to the Five-Year Plan[NEWLINE][ICON_BULLET]Citizenship: +100% around a new city for 15 turns after you found or capture it, in place of free Workers[NEWLINE][NEWLINE][COLOR_YELLOW]Other Effects[ENDCOLOR][NEWLINE][ICON_BULLET]Fishery: Labor Power can work at sea.[NEWLINE][ICON_BULLET]Maritime: coastal cities share Labor Power without a connection to the [ICON_CAPITAL] Capital.[NEWLINE][ICON_BULLET]Automation: a button in the Build View improves all your unimproved resources and repairs all pillaged Improvements at once. It does not clear Fallout or build roads.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_BONUSES_ADVISOR_QUESTION">
+			<Text>How can Labor Power work faster?</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_TOPIC">
+			<Text>SP: Games without Workers</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_SUMMARY">
+			<Text>With SP-Labor Power, nobody has Workers. They cannot be trained, bought or received, and no one starts the game with them.[NEWLINE][NEWLINE][ICON_BULLET]Militia, Legions, Archaeologists and Great People still build what they could build before.[NEWLINE][ICON_BULLET]Militia can no longer become Workers.[NEWLINE][ICON_BULLET]Ancient Ruins and City-States that would give you a Worker finish one waiting Tile Improvement near the closest of your cities instead. If no work is waiting, this reward is not offered.[NEWLINE][ICON_BULLET]The Pyramids and Citizenship speed up Labor Power instead of giving Workers. See “SP: Labor Power Bonuses”.[NEWLINE][ICON_BULLET]The Inca remove [ICON_RES_SHEEP] Sheep from Hills with the tile menu of the Build View.[NEWLINE][NEWLINE][COLOR_YELLOW]Computer Players and City-States[ENDCOLOR][NEWLINE]They use Labor Power under the same rules as you.[NEWLINE][ICON_BULLET]Computer players train Labor Power when work is waiting. City-States do not train it, and their Capital starts with 1.[NEWLINE][ICON_BULLET]Computer players train Labor Power when work is waiting. City-States do not train it, and their Capital starts with 1.[NEWLINE][ICON_BULLET]Computer players keep one fifth of the Worker speed bonus of their difficulty level. This is +40% on Microstate, +60% on Rising Powers and +100% on Superpowers.[NEWLINE][ICON_BULLET]They plan their own roads.[NEWLINE][ICON_BULLET]They no longer receive free Improvements when you enter a new era.[NEWLINE][ICON_BULLET]City-States with nothing else to do also turn Jungle into Farms.[NEWLINE][ICON_BULLET]Barbarians have no Labor Power.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_ADVISOR_QUESTION">
+			<Text>What replaces Workers when SP-Labor Power is on?</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_GAME_OPTION_PROJECT_CAPTURE">
 			<Text>
 				SP - [COLOR_GREY]Elite Project Capture[ENDCOLOR]
@@ -17993,7 +18752,7 @@
 			<Text>Razing city can be completed in 1 turn after you discover "Dynamite" technology</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_SETUP_SCREEN_HELP_4">
-			<Text>You can improve all plots in country with one click of Workers after you discover "Automation" technology</Text>
+			<Text>You can improve all plots in country with one click after you discover "Automation" technology</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_SETUP_SCREEN_HELP_5">
 			<Text>Polynesian Coastal City must be adjacent to land and it can be separated by Land City as little as 3 plots</Text>
@@ -18539,7 +19298,7 @@
 		</Row>
 
 		<Replace Tag="TXT_KEY_CIV5_IMPROVEMENTS_OFFSHOREPLATFORM_TEXT">
-			<Text>The offshore platform is an important late-game improvement as it can provide additional [ICON_PRODUCTION] Production output of the Ocean plot. It can also provides access to the highly-prized oil resource when you built it on the oil, but only when that resource is in the ocean (workers construct wells to access oil that is on land). </Text>
+			<Text>The offshore platform is an important late-game improvement as it can provide additional [ICON_PRODUCTION] Production output of the Ocean plot. It can also provides access to the highly-prized oil resource when you built it on the oil, but only when that resource is in the ocean (oil on land needs an Oil Well). </Text>
 		</Replace>
 		<Row Tag="TXT_KEY_AFC_COMBAT_BONUS">
 			<Text>Away From Capital Bonus</Text>

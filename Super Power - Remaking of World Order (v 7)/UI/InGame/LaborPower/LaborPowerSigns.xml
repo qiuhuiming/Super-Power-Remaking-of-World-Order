@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha">
+	<!-- Work on the map: what is built, the turns left, who works there and who comes -->
+	<Instance Name="SignInstance">
+		<WorldAnchor ID="Anchor">
+			<Image ID="Ring" Anchor="C,C" Size="40,40" Texture="SP_WorksIcons.dds" TextureOffset="0,200">
+				<Image ID="Icon" Anchor="C,C" Size="34,34" Texture="SP_WorksIcons.dds" TextureOffset="1,1"/>
+				<Image ID="Hammer" Anchor="C,C" Offset="6,7" Size="22,22" Texture="SP_WorksIcons.dds" TextureOffset="292,200"/>
+				<Image ID="Badge" Anchor="C,C" Offset="15,-13" Size="22,22" Texture="SP_WorksIcons.dds" TextureOffset="78,200">
+					<Label ID="Number" Anchor="C,C" Offset="0,-1" Font="TwCenMT16" FontStyle="Stroke" Color0="255.255.255.255" Color1="0.0.0.200"/>
+				</Image>
+				<Image ID="Alert" Anchor="C,C" Offset="15,-13" Size="22,22" Texture="SP_WorksIcons.dds" TextureOffset="102,200"/>
+				<Stack ID="Pips" Anchor="C,C" Offset="0,25" StackGrowth="Right" Padding="0">
+					<Image ID="Pip1" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+					<Image ID="Pip2" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+					<Image ID="Pip3" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+					<Image ID="Pip4" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+				</Stack>
+			</Image>
+			<Image ID="Lock" Anchor="C,C" Size="28,28" Texture="SP_WorksIcons.dds" TextureOffset="126,200" Hidden="1"/>
+		</WorldAnchor>
+	</Instance>
+	<Container ID="Signs"/>
+</Context>

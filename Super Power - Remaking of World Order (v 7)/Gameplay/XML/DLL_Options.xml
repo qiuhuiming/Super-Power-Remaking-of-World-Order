@@ -601,6 +601,13 @@
 			<Default>0</Default>
 			<Visible>1</Visible>
 		</Row>
+		<Row>
+			<Type>GAMEOPTION_SP_CITY_CREWS</Type>
+			<Description>TXT_KEY_GAME_OPTION_SP_LABOR_POWER</Description>
+			<Help>TXT_KEY_GAME_OPTION_SP_LABOR_POWER_HELP</Help>
+			<Default>0</Default>
+			<Visible>1</Visible>
+		</Row>
 
 		<Update>
 			<Where Type="GAMEOPTION_POLICY_SAVING"/>
