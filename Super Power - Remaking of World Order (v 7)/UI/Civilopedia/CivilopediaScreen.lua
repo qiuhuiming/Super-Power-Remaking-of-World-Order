@@ -2158,7 +2158,8 @@ CivilopediaCategory[CategoryGameConcepts].SelectArticle = function( conceptID, s
 			
 			-- update the summary
 			if thisConcept.Summary then
-				local summary = Locale.ConvertTextKey( thisConcept.Summary );
+				local summary = thisConcept.Type == "CONCEPT_LABOR_POWER_SHARING" and Locale.ConvertTextKey( thisConcept.Summary, GameDefines.LABOR_POWER_AID_TURNS )
+					or Locale.ConvertTextKey( thisConcept.Summary );
 				if thisConcept.Type == "CONCEPT_LABOR_POWER_SHARING" and HasLaborPowerTravel() then
 					summary = summary .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LABOR_POWER_TRAVEL_RULES",
 						GameDefines.LABOR_POWER_SEA_TRANSFER_TURNS, GameDefines.LABOR_POWER_LAND_MOVES, GameDefines.LABOR_POWER_SEA_MOVES)

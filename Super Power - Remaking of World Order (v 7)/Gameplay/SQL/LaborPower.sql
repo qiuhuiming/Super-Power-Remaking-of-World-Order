@@ -47,11 +47,13 @@ UPDATE LaborPower_UniqueBuilds SET AIChance = 25 WHERE BuildType = 'BUILD_SHOSHO
 
 -- LP only. Work rate is a final multiplier, after all worker and difficulty bonuses.
 -- Sea transfer covers loading and unloading together, once per voyage.
+-- Aid: a city sends help by itself only if the whole trip takes at most this many turns. Transfers by hand have no limit.
 INSERT OR REPLACE INTO Defines(Name, Value) VALUES
 ('LABOR_POWER_WORK_RATE_PERCENT', 70),
 ('LABOR_POWER_LAND_MOVES', 2),
 ('LABOR_POWER_SEA_MOVES', 3),
-('LABOR_POWER_SEA_TRANSFER_TURNS', 1);
+('LABOR_POWER_SEA_TRANSFER_TURNS', 1),
+('LABOR_POWER_AID_TURNS', 4);
 
 -- What technologies, policies, tenets, buildings, wonders and traits do for Labor Power. All rows of a kind add up. Kinds:
 --   SPEED, NEW_CITY_SPEED: percent. SPEED can have a BuildType, then it is only for this build

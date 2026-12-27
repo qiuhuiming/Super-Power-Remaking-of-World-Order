@@ -477,7 +477,7 @@ local function UpdateCity(city, c)
 	local journeys = g_journeys[c.City]
 	Controls.CityHeadState:SetText(LaborPower.GetNumbersText(c) .. (journeys and "[NEWLINE]" .. journeys or ""))
 	Controls.CityHeadLink:SetText(LaborPower.Text(c.InPool and "CITY_CONNECTED" or "CITY_ALONE"))
-	Controls.CityHeadLink:SetToolTipString(LaborPower.Text(c.InPool and "CITY_CONNECTED_TT" or "CITY_ALONE_TT"))
+	Controls.CityHeadLink:SetToolTipString(LaborPower.Text(c.InPool and "CITY_CONNECTED_TT" or "CITY_ALONE_TT", GameDefines.LABOR_POWER_AID_TURNS))
 	SetToggle("LockButton", c.Locked, c.Locked and "LOCK_ON" or "LOCK_SET", c.Locked and "LOCK_ON_TT" or "LOCK_SET_TT")
 	SetToggle("FirstButton", c.Priority, c.Priority and "PRIORITY_ON" or "PRIORITY_SET", c.Priority and "PRIORITY_ON_TT" or "PRIORITY_SET_TT")
 	Controls.CityButtons:CalculateSize()
@@ -760,7 +760,7 @@ function ShowMenu(plot, bStay, tile)
 	Controls.TileCity:SetText(not plot:IsCity() and LaborPower.GetPlace(plot, tile.City or false) or "")
 	local info = not plot:IsCity() and AddBuilds(plot, tile) or nil
 	if info == nil and #tile.Available == 0 and not plot:IsCity() then
-		info = LaborPower.Text("ORDER_WAITS")
+		info = LaborPower.Text("ORDER_WAITS", GameDefines.LABOR_POWER_AID_TURNS)
 	end
 	if tile.LeftAlone then
 		info = LaborPower.Text("LEFT_ALONE") .. (info and "[NEWLINE]" .. info or "")

@@ -15321,7 +15321,7 @@
 			<Text>SP-勞動力</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_SP_LABOR_POWER_HELP">
-			<Text>以勞動力取代工人單位。城市會自行改良和修復土地，優先執行你的命令，並修建你規劃的道路。[NEWLINE][NEWLINE][ICON_BULLET]每座城市最初有1點勞動力，城市規模每提升一級增加1點，也可以在城市中訓練。[NEWLINE][ICON_BULLET]與[ICON_CAPITAL]首都相連的城市共享勞動力。[NEWLINE][ICON_BULLET]無法訓練或獲得工人單位，原本贈送工人的效果改為增益勞動力。[NEWLINE][ICON_BULLET]電腦玩家遵循同樣的規則。[NEWLINE][NEWLINE]只能在新遊戲中選擇。詳見文明百科「SP：勞動力」條目。</Text>
+			<Text>以勞動力取代工人單位。城市會自行改良和修復土地，優先執行你的命令，並修建你規劃的道路。[NEWLINE][NEWLINE][ICON_BULLET]每座城市最初有1點勞動力，城市規模每提升一級增加1點，也可以在城市中訓練。[NEWLINE][ICON_BULLET]與[ICON_CAPITAL]首都相連且彼此較近的城市共享勞動力。[NEWLINE][ICON_BULLET]無法訓練或獲得工人單位，原本贈送工人的效果改為增益勞動力。[NEWLINE][ICON_BULLET]電腦玩家遵循同樣的規則。[NEWLINE][NEWLINE]只能在新遊戲中選擇。詳見文明百科「SP：勞動力」條目。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_REWARD">
 			<Text>完成一處地塊設施</Text>
@@ -15552,7 +15552,7 @@
 			<Text>已相連：共享勞動力</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_CONNECTED_TT">
-			<Text>與首都相連的城市可以共享勞動力。抵達時間見工程介面。</Text>
+			<Text>與首都相連的城市可以共享勞動力。自動支援只來自路程不超過{1}回合的城市。抵達時間見工程介面。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_ALONE">
 			<Text>未相連：不共享勞動力</Text>
@@ -15711,7 +15711,7 @@
 			<Text>此城的勞動力只在本城的地塊施工。點擊解除鎖定。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_ORDER_WAITS">
-			<Text>目前沒有勞動力可以前來，命令會等待執行。</Text>
+			<Text>目前沒有勞動力可以前來，命令會等待執行。自動支援只來自路程不超過{1}回合的城市。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROADS">
 			<Text>道路</Text>
@@ -15903,7 +15903,7 @@
 			<Text>如何獲得更多勞動力？</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_SUMMARY">
-			<Text>城市可以自行訓練勞動力，也可以從你的其他城市調入。兩種方式都不能超過城市規模決定的上限，正在前來的勞動力也計算在內。[NEWLINE][NEWLINE][COLOR_YELLOW]訓練[ENDCOLOR][NEWLINE]在生產列表中選擇「勞動力」，它位於原本工人的位置。[NEWLINE][ICON_BULLET]標準速度下，每點勞動力需要10[ICON_PRODUCTION]產能。價格始終不變，與數量和時代無關。[NEWLINE][ICON_BULLET]也可以用[ICON_GOLD]金錢直接購買。[NEWLINE][ICON_BULLET]完成後不會出現單位，該城市增加1點勞動力，並立即開始施工。[NEWLINE][ICON_BULLET]勞動力會排在生產隊列的最前，原本的生產項目會暫停等待。[NEWLINE][ICON_BULLET]選擇「勞動力（至上限）」後，城市會連續訓練，直到達到上限。[NEWLINE][ICON_BULLET]傀儡城市和正在被夷平的城市無法訓練勞動力。[NEWLINE][NEWLINE][COLOR_YELLOW]調配[ENDCOLOR][NEWLINE]在工程介面點擊「調配」，先點擊調出的城市，再點擊調入的城市。之後每次點擊會多調1點。[NEWLINE][ICON_BULLET]滑鼠移到調入城市可預覽路程。勞動力抵達後會留在新的城市。[NEWLINE][ICON_BULLET]空閒的勞動力會優先調出。每座城市至少保留1點。[NEWLINE][ICON_BULLET]兩座城市無需相連。[NEWLINE][ICON_BULLET]本回合結束前，可以撤銷調配。[NEWLINE][ICON_BULLET]如果你失去了調入的城市，勞動力會返回調出的城市。</Text>
+			<Text>城市可以自行訓練勞動力，也可以從你的其他城市調入。兩種方式都不能超過城市規模決定的上限，正在前來的勞動力也計算在內。[NEWLINE][NEWLINE][COLOR_YELLOW]訓練[ENDCOLOR][NEWLINE]在生產列表中選擇「勞動力」，它位於原本工人的位置。[NEWLINE][ICON_BULLET]標準速度下，每點勞動力需要10[ICON_PRODUCTION]產能。價格始終不變，與數量和時代無關。[NEWLINE][ICON_BULLET]也可以用[ICON_GOLD]金錢直接購買。[NEWLINE][ICON_BULLET]完成後不會出現單位，該城市增加1點勞動力，並立即開始施工。[NEWLINE][ICON_BULLET]勞動力會排在生產隊列的最前，原本的生產項目會暫停等待。[NEWLINE][ICON_BULLET]選擇「勞動力（至上限）」後，城市會連續訓練，直到達到上限。[NEWLINE][ICON_BULLET]傀儡城市和正在被夷平的城市無法訓練勞動力。[NEWLINE][NEWLINE][COLOR_YELLOW]調配[ENDCOLOR][NEWLINE]在工程介面點擊「調配」，先點擊調出的城市，再點擊調入的城市。之後每次點擊會多調1點。[NEWLINE][ICON_BULLET]滑鼠移到調入城市可預覽路程。勞動力抵達後會留在新的城市。[NEWLINE][ICON_BULLET]空閒的勞動力會優先調出。每座城市至少保留1點。[NEWLINE][ICON_BULLET]兩座城市無需相連，距離也不限。[NEWLINE][ICON_BULLET]本回合結束前，可以撤銷調配。[NEWLINE][ICON_BULLET]如果你失去了調入的城市，勞動力會返回調出的城市。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_CHICHEN_ITZA_HELP_LABOR_POWER">
 			<Text>需要開啟自主政策樹。地塊設施建造速度+50%。所有平民單位+1[ICON_MOVES]移動力。[NEWLINE][NEWLINE]研究考古學後+2[ICON_TOURISM]旅遊業績產出。</Text>
@@ -16011,7 +16011,7 @@
 			<Text>SP：共享勞動力</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_SHARING_SUMMARY">
-			<Text>與[ICON_CAPITAL]首都相連的城市共享勞動力。城市的勞動力會先執行本城的命令，多餘的勞動力再前往其他相連城市，完成最重要的待辦工程。那裡沒有工程可做時，就會返回。[NEWLINE][NEWLINE][ICON_BULLET]在同一城市內施工，立即開工。[NEWLINE][ICON_BULLET]在工程介面選擇城市，可查看支援情況。[NEWLINE][ICON_BULLET]啟用海事政策後，沿海城市即使未與首都相連，也能共享勞動力。[NEWLINE][NEWLINE][COLOR_YELLOW]優先城市[ENDCOLOR][NEWLINE]在工程介面點擊一座城市，再選擇「優先此城」，共享的勞動力就會先於其他自動施工來到此城，並放下別處較次要的工程。你的命令仍排在最前。[NEWLINE][NEWLINE][COLOR_YELLOW]鎖定勞動力[ENDCOLOR][NEWLINE]「鎖定勞動力」會讓城市的勞動力留在本城，即使其他城市有命令等待執行，也只在本城的地塊施工。正在協助其他城市的勞動力，會在完成手頭的地塊後返回。其他城市的勞動力仍可前來協助，你也仍可手動調配。[NEWLINE][NEWLINE][COLOR_YELLOW]未相連的城市[ENDCOLOR][NEWLINE]這類城市只能使用自己的勞動力，其他城市的勞動力不會前來協助，它的勞動力也不會離開。[NEWLINE][ICON_BULLET]工程介面的「建議道路」會顯示一條通往首都的道路。[NEWLINE][ICON_BULLET]「調配」可將勞動力永久調往該城市，詳見「SP：訓練與調配」。</Text>
+			<Text>與[ICON_CAPITAL]首都相連的城市共享勞動力。城市的勞動力會先執行本城的命令，多餘的勞動力再前往其他相連城市，完成最重要的待辦工程。那裡沒有工程可做時，就會返回。[NEWLINE][NEWLINE][ICON_BULLET]自動支援只來自路程不超過{1}回合的城市，按全程計算。手動調配不限距離。[NEWLINE][ICON_BULLET]在同一城市內施工，立即開工。[NEWLINE][ICON_BULLET]在工程介面選擇城市，可查看支援情況。[NEWLINE][ICON_BULLET]啟用海事政策後，沿海城市即使未與首都相連，也能共享勞動力。[NEWLINE][NEWLINE][COLOR_YELLOW]優先城市[ENDCOLOR][NEWLINE]在工程介面點擊一座城市，再選擇「優先此城」，共享的勞動力就會先於其他自動施工來到此城，並放下別處較次要的工程。你的命令仍排在最前。[NEWLINE][NEWLINE][COLOR_YELLOW]鎖定勞動力[ENDCOLOR][NEWLINE]「鎖定勞動力」會讓城市的勞動力留在本城，即使其他城市有命令等待執行，也只在本城的地塊施工。正在協助其他城市的勞動力，會在完成手頭的地塊後返回。其他城市的勞動力仍可前來協助，你也仍可手動調配。[NEWLINE][NEWLINE][COLOR_YELLOW]未相連的城市[ENDCOLOR][NEWLINE]這類城市只能使用自己的勞動力，其他城市的勞動力不會前來協助，它的勞動力也不會離開。[NEWLINE][ICON_BULLET]工程介面的「建議道路」會顯示一條通往首都的道路。[NEWLINE][ICON_BULLET]「調配」可將勞動力永久調往該城市，詳見「SP：訓練與調配」。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_SHARING_ADVISOR_QUESTION">
 			<Text>城市之間如何共享勞動力？</Text>
