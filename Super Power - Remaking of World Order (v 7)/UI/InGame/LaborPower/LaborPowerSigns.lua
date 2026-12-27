@@ -9,16 +9,13 @@ local REFRESH_DELAY = 0.3       -- seconds, many changes come at once
 local MAX_SINGLE_NEWS = 3       -- more of one kind in a turn become one message
 local MAX_NAMES = 5
 local STOPPED_AGAIN_TURNS = 5   -- no second message about the same work before that
-local SEARCH_AGAIN_TURNS = 10   -- a search that finds no road is slow, for example to an island
 
 local g_signs = {}              -- plot index -> sign
 local g_signPlayer = nil
 local g_pool = {}
 local g_bView = false           -- is the Build View open?
 local g_news = {}               -- player -> list of messages
-local g_told = {}               -- player -> what was told, city IDs and stopped work
-local g_seen = {}               -- players whose cities were looked at
-local g_noRoad = {}             -- player -> city ID -> turn in which no road to it was found
+local g_told = {}               -- player -> stopped work that was told
 
 -------------------------------------------------
 -- Signs
@@ -139,7 +136,7 @@ local function DrawSigns()
 end
 
 -------------------------------------------------
--- Messages: a road is finished, work has stopped, Labor Power is lost, a city is not connected. Never about idle Labor Power
+-- Messages: a road is finished, work has stopped, Labor Power is lost. Never about idle Labor Power
 -------------------------------------------------
 local g_refresh
 
@@ -162,27 +159,6 @@ end
 
 local function SetTold(iPlayer, key)
 	g_told[iPlayer][key] = Game.GetGameTurn()
-end
-
--- Once for each city, and only if a road can be built. What was there when the game was loaded is old news
-local function CheckConnections(bSilent)
-	local player = LaborPower.GetPlayer()
-	local iPlayer, iTurn = player:GetID(), Game.GetGameTurn()
-	g_noRoad[iPlayer] = g_noRoad[iPlayer] or {}
-	for city in player:Cities() do
-		local iCity = city:GetID()
-		if not IsTold(iPlayer, iCity, 0) and iTurn >= (g_noRoad[iPlayer][iCity] or -SEARCH_AGAIN_TURNS) + SEARCH_AGAIN_TURNS
-			and not city:IsCapital() and not player:IsCapitalConnectedToCity(city) and not city:IsRazing() and not city:IsResistance() then
-			if player:GetLaborPowerRoadSuggestion(iCity) == nil then
-				g_noRoad[iPlayer][iCity] = iTurn
-			else
-				SetTold(iPlayer, iCity)
-				if not bSilent then
-					AddNews(iPlayer, { kind = "NOT_CONNECTED", x = city:GetX(), y = city:GetY(), name = city:GetName() })
-				end
-			end
-		end
-	end
 end
 
 -- Names and reasons are read now, not when it happened: the player may already have changed the order
@@ -252,13 +228,7 @@ end
 -------------------------------------------------
 -- When something changes
 -------------------------------------------------
-local g_bTurnStart = false
-
 local function Refresh()
-	if g_bTurnStart and LaborPower.IsOn() then
-		g_bTurnStart = false
-		CheckConnections(false)
-	end
 	DrawSigns()
 	TellNews()
 end
@@ -268,11 +238,6 @@ local function OnChanged()
 end
 
 local function OnActivePlayer()
-	local iPlayer = Game.GetActivePlayer()
-	if not g_seen[iPlayer] and LaborPower.IsOn() then
-		g_seen[iPlayer] = true
-		CheckConnections(true)
-	end
 	g_refresh(0)
 end
 
@@ -309,12 +274,8 @@ if IsLaborPower() then
 		g_bView = bOpen
 		g_refresh(0)
 	end)
-	LaborPower.Listen(Events.ActivePlayerTurnStart, function()
-		g_bTurnStart = true
-		OnChanged()
-	end)
 	LaborPower.Listen(Events.GameplaySetActivePlayer, OnActivePlayer)
-	for _, name in ipairs({ "SerialEventImprovementCreated", "SerialEventCityCreated", "SerialEventCityCaptured", "SerialEventCityDestroyed", "WarStateChanged" }) do
+	for _, name in ipairs({ "ActivePlayerTurnStart", "SerialEventImprovementCreated", "SerialEventCityCreated", "SerialEventCityCaptured", "SerialEventCityDestroyed", "WarStateChanged" }) do
 		LaborPower.Listen(Events[name], OnChanged)
 	end
 

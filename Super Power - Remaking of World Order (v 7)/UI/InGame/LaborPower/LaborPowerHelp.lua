@@ -7,12 +7,7 @@
 -- although the option can be chosen: then it is off. The Civilopedia of the main menu has no game
 function IsLaborPower()
 	return Game ~= nil and Game.IsOption ~= nil and Game.IsOption("GAMEOPTION_SP_CITY_CREWS")
-		and Players ~= nil and Players[0] ~= nil and Players[0].GetLaborPowerUnit ~= nil
-end
-
--- Older cores either have no Labor Power or only fixed travel times.
-function HasLaborPowerTravel()
-	return IsLaborPower() and Players[0].GetLaborPowerTravel ~= nil
+		and Players ~= nil and Players[0] ~= nil and Players[0].GetLaborPowerTransferCities ~= nil
 end
 
 -- A help text that speaks of workers has a second version for games without them: the same key with _LABOR_POWER at the end
@@ -44,7 +39,7 @@ end
 -- LaborPower_Bonuses: every row gets its line in the help of its technology, policy, building or trait
 -------------------------------------------------
 -- These help texts say it in their own words
-local g_written = { BUILDING_PYRAMID = "SPEED", POLICY_CITIZENSHIP = "NEW_CITY_SPEED", POLICY_EXPLORATION = "COAST_SHARES" }
+local g_written = { BUILDING_PYRAMID = "SPEED", POLICY_CITIZENSHIP = "NEW_CITY_SPEED" }
 
 local function GetBonusLine(row)
 	local key, what = "TXT_KEY_LABOR_POWER_BONUS_" .. row.Kind, nil
@@ -66,26 +61,11 @@ function GetLaborPowerBonusLines(type)
 	end
 	if g_lines == nil then
 		g_lines = {}
-		local travel = HasLaborPowerTravel()
-		local function Add(source, line)
-			if line then
-				g_lines[source] = g_lines[source] or {}
-				table.insert(g_lines[source], line)
-			end
-		end
 		for row in GameInfo.LaborPower_Bonuses() do
-			local movement = row.Kind == "LAND_MOVES" or row.Kind == "SEA_MOVES"
-			if (travel or not movement) and g_written[row.SourceType] ~= row.Kind then
-				Add(row.SourceType, GetBonusLine(row))
-			end
-		end
-		-- Native team embarkation abilities are not repeated in the bonus table.
-		if travel then
-			Add("TECH_OPTICS", Locale.ConvertTextKey("TXT_KEY_LABOR_POWER_COAST_TRAVEL"))
-			Add("TECH_NAVIGATION", Locale.ConvertTextKey("TXT_KEY_LABOR_POWER_OCEAN_TRAVEL"))
-			local astronomy = GameInfo.Technologies.TECH_ASTRONOMY
-			if astronomy and (astronomy.EmbarkedMoveChange or 0) > 0 then
-				Add("TECH_ASTRONOMY", Locale.ConvertTextKey("TXT_KEY_LABOR_POWER_BONUS_SEA_MOVES", "+" .. astronomy.EmbarkedMoveChange))
+			local line = g_written[row.SourceType] ~= row.Kind and GetBonusLine(row)
+			if line then
+				g_lines[row.SourceType] = g_lines[row.SourceType] or {}
+				table.insert(g_lines[row.SourceType], line)
 			end
 		end
 	end

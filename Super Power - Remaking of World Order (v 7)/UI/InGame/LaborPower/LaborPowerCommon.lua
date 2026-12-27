@@ -115,7 +115,7 @@ function LaborPower.SetPips(row, iWorking, iComing, color)
 end
 
 -- The city that works a tile, or the owner of foreign land. iCity: the city if the core has told it already, false if it has none.
--- Asking for the tile is slow, it also looks for all who could come to it
+-- Asking for the tile is slow, it also looks at everything that could be built there
 function LaborPower.GetPlace(plot, iCity)
 	local player = LaborPower.GetPlayer()
 	local owner = Players[plot:GetOwner()]
@@ -164,26 +164,8 @@ function LaborPower.GetTurnsText(iTurns)
 	return iTurns and iTurns >= 0 and LaborPower.Text("TURNS", iTurns) or LaborPower.Text("WAITING")
 end
 
--- The DLL returns the exact usable and completion turns. A tile order and
--- a permanent transfer made on the same turn have different departure rules.
-function LaborPower.CityName(id)
-	local city = id and id >= 0 and LaborPower.GetPlayer():GetCityByID(id)
-	return city and city:GetName() or LaborPower.Text("UNKNOWN_CITY")
-end
-
-function LaborPower.Departure(move)
-	return move.DepartCity and move.DepartCity >= 0 and move.DepartCity or move.From
-end
-
-function LaborPower.ArrivalText(move)
-	if move.TravelWhy then
-		return LaborPower.Red(Locale.ConvertTextKey(move.TravelWhy))
-	elseif not move.Turns or move.Turns < 0 then
-		return LaborPower.Text("WAITING")
-	elseif move.Arrival and move.Arrival >= 0 then
-		return LaborPower.Text("ARRIVAL", LaborPower.GetTurnsText(move.Turns), move.Arrival)
-	end
-	return LaborPower.GetTurnsText(move.Turns)
+function LaborPower.CityName(iCity)
+	return LaborPower.GetPlayer():GetCityByID(iCity):GetName()
 end
 
 function LaborPower.FinishText(work)
@@ -194,51 +176,13 @@ function LaborPower.FinishText(work)
 	return turns
 end
 
--- Group only identical journeys. These are descriptions, not extra people
--- to add to city totals. Keep the order of the core's lists.
-function LaborPower.GetJourneyText()
-	local player = LaborPower.GetPlayer()
-	local cities = {}
-	if not HasLaborPowerTravel() then return cities end
-	local groups, list = {}, {}
-	local function Add(move, kind)
-		local from, home = LaborPower.Departure(move), move.Home or move.From
-		local text = move.Arrived and LaborPower.Text("ARRIVED") or LaborPower.ArrivalText(move)
-		local key = table.concat({kind, home or -1, from or -1, move.To or -1, text}, "|")
-		if not groups[key] then
-			groups[key] = { from = from, to = move.To, home = home, kind = kind, text = text, n = 0 }
-			list[#list + 1] = groups[key]
-		end
-		groups[key].n = groups[key].n + 1
-	end
-	for _, move in ipairs(player:GetLaborPowerTransfers() or {}) do
-		Add(move, move.Returning and "RETURN" or "MOVE")
-	end
-	if player.GetLaborPowerTrips then
-		for _, trip in ipairs(player:GetLaborPowerTrips() or {}) do
-			Add(trip, trip.Returning and "RETURN" or "SUPPORT")
-		end
-	end
-	for _, g in ipairs(list) do
-		local line = LaborPower.Text("JOURNEY", LaborPower.Text(g.kind), g.n, LaborPower.CityName(g.from), LaborPower.CityName(g.to), g.text)
-		local function Show(id)
-			if id and id >= 0 then cities[id] = cities[id] and cities[id] .. "[NEWLINE]" .. line or line end
-		end
-		Show(g.home)
-		if g.to ~= g.home then Show(g.to) end
-		if g.from ~= g.home and g.from ~= g.to then Show(g.from) end
-	end
-	return cities
-end
-
 function LaborPower.WorkDetails(work)
 	local lines = {}
 	if (work.LaborPower or 0) > 0 then
 		lines[#lines + 1] = LaborPower.Text("SIGN_WORKING", work.LaborPower)
 	end
 	if (work.Coming or 0) > 0 and work.Arrival and work.Arrival >= 0 then
-		local origin = work.From and work.From >= 0 and LaborPower.CityName(work.From)
-		lines[#lines + 1] = LaborPower.Text(origin and "LAST_FROM" or "LAST_ARRIVAL", work.Coming, work.Arrival, origin or "")
+		lines[#lines + 1] = LaborPower.Text("LAST_ARRIVAL", work.Coming, work.Arrival)
 	end
 	lines[#lines + 1] = LaborPower.FinishText(work)
 	return table.concat(lines, "[NEWLINE]")
@@ -287,29 +231,11 @@ function LaborPower.GetStateText(c)
 	return text
 end
 
--- With those that are at other cities, and those that came from there
-function LaborPower.GetNumbersText(c)
-	local text = LaborPower.GetStateText(c)
-	if c.Away > 0 then
-		text = text .. "[NEWLINE]" .. LaborPower.Text("CITY_AWAY", c.Away)
-	end
-	if c.Helpers > 0 then
-		text = text .. "[NEWLINE]" .. LaborPower.Text("CITY_HELPERS", c.Helpers)
-	end
-	return text
-end
-
 -- What the banner and the lists have no room for
 function LaborPower.GetCityTooltip(c)
-	local lines = { LaborPower.Text("CITY_POWER", c.LaborPower, c.Cap), LaborPower.GetNumbersText(c) }
+	local lines = { LaborPower.Text("CITY_POWER", c.LaborPower, c.Cap), LaborPower.GetStateText(c) }
 	if c.Orders > 0 then
 		lines[#lines + 1] = LaborPower.Text("CITY_ORDERS", c.Orders)
-	end
-	if c.Locked then
-		lines[#lines + 1] = "[ICON_LOCKED] " .. LaborPower.Text("LOCK_ON")
-	end
-	if c.Priority then
-		lines[#lines + 1] = LaborPower.Text("PRIORITY_ON")
 	end
 	return table.concat(lines, "[NEWLINE]")
 end

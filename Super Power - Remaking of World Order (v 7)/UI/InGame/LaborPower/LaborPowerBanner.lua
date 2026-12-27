@@ -35,7 +35,7 @@ function UpdateLaborPowerBanner(cityBanner)
 		controls.LaborPowerKey = nil
 		return true
 	end
-	local key = table.concat({ c.City, c.LaborPower, c.Cap, c.Working, c.Idle, c.Travelling, c.Missing, c.Helpers, c.Away, c.Incoming, c.Orders, tostring(c.Locked), tostring(c.Priority) }, ",")
+	local key = table.concat({ c.City, c.LaborPower, c.Cap, c.Working, c.Idle, c.Travelling, c.Missing, c.Incoming, c.Orders }, ",")
 	if controls.LaborPowerKey == key then
 		return false
 	end

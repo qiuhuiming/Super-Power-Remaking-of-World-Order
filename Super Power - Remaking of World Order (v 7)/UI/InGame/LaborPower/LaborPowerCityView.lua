@@ -16,8 +16,7 @@ function UpdateLaborPower(city)
 	Controls.LaborPowerHeaderLabel:SetText((g_bHeadingOpen and "[ICON_MINUS] " or "[ICON_PLUS] ") .. LaborPower.Text("CITY_POWER", c.LaborPower, c.Cap))
 	Controls.LaborPowerHeader:SetToolTipString(LaborPower.Text("CITY_HEADER_TT"))
 	if g_bHeadingOpen then
-		Controls.LaborPowerNumbers:SetText(LaborPower.GetNumbersText(c))
-		Controls.LaborPowerLink:SetText(LaborPower.Text(c.InPool and "CITY_CONNECTED" or "CITY_ALONE"))
+		Controls.LaborPowerNumbers:SetText(LaborPower.GetStateText(c))
 		Controls.LaborPowerBox:CalculateSize()
 		Controls.LaborPowerBox:ReprocessAnchoring()
 	end

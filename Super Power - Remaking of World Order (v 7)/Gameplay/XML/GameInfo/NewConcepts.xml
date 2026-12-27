@@ -433,15 +433,6 @@
 			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
 		</Row>
 		<Row>
-			<Type>CONCEPT_LABOR_POWER_SHARING</Type>
-			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_SHARING_TOPIC</Topic>
-			<Description>TXT_KEY_CONCEPT_LABOR_POWER_SHARING_TOPIC</Description>
-			<Summary>TXT_KEY_CONCEPT_LABOR_POWER_SHARING_SUMMARY</Summary>
-			<AdvisorQuestion>TXT_KEY_CONCEPT_LABOR_POWER_SHARING_ADVISOR_QUESTION</AdvisorQuestion>
-			<Advisor>ECONOMIC</Advisor>
-			<CivilopediaHeaderType>HEADER_IMPROVEMENTS</CivilopediaHeaderType>
-		</Row>
-		<Row>
 			<Type>CONCEPT_LABOR_POWER_AUTOMATIC</Type>
 			<Topic>TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_TOPIC</Topic>
 			<Description>TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_TOPIC</Description>

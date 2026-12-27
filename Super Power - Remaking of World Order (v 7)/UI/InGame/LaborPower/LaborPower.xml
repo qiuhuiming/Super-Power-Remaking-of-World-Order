@@ -37,7 +37,6 @@
 			<ShowOnMouseOver>
 				<Box Size="308,45" Color="60.120.114.120"/>
 			</ShowOnMouseOver>
-			<Image ID="CityStar" Anchor="L,C" Offset="8,-9" Size="16,16" Texture="SP_WorksIcons.dds" TextureOffset="228,200"/>
 			<Label ID="CityName" Anchor="L,C" Offset="10,-9" Font="TwCenMT18"/>
 			<Label ID="CityPower" Anchor="R,C" Offset="10,-9" Font="TwCenMT18"/>
 			<Label ID="CitySub" Anchor="L,C" Offset="10,11" Font="TwCenMT14" TruncateWidth="215" Color0="168.166.146.255" Color1="0.0.0.200"/>
@@ -116,18 +115,29 @@
 		</WorldAnchor>
 	</Instance>
 
-	<!-- Labor Power that moves from one city to another -->
-	<Instance Name="MoveInstance">
+	<!-- Labor Power on the way from one city to another -->
+	<Instance Name="TransferSignInstance">
 		<WorldAnchor ID="Anchor">
-			<Box ID="MoveBox" Anchor="C,C" Size="92,22" Color="13.21.23.238">
-				<Box ID="MoveLine" Anchor="C,B" Size="92,1" Color="143.208.232.255"/>
-				<Label ID="MoveText" Anchor="C,C" Font="TwCenMT16"/>
+			<Box ID="SignBox" Anchor="C,C" Size="92,22" Color="13.21.23.238">
+				<Box ID="SignLine" Anchor="C,B" Size="92,1" Color="143.208.232.255"/>
+				<Label ID="SignText" Anchor="C,C" Font="TwCenMT16"/>
 			</Box>
 		</WorldAnchor>
 	</Instance>
 
+	<!-- One city to choose for a transfer -->
+	<Instance Name="TransferRowInstance">
+		<Button ID="RowButton" Size="224,30">
+			<ShowOnMouseOver>
+				<Box Size="224,30" Color="60.120.114.120"/>
+			</ShowOnMouseOver>
+			<Label ID="RowName" Anchor="L,C" Offset="10,0" Font="TwCenMT16"/>
+			<Label ID="RowNumber" Anchor="R,C" Offset="10,0" Font="TwCenMT14" Color0="168.166.146.255" Color1="0.0.0.200"/>
+		</Button>
+	</Instance>
+
 	<Container ID="RoadDots"/>
-	<Container ID="MoveSigns"/>
+	<Container ID="TransferSigns"/>
 
 	<Container ID="Works" Size="Full,Full" Hidden="1">
 		<Stack ID="TopBar" Anchor="L,T" Offset="330,38" StackGrowth="Right" Padding="4">
@@ -148,14 +158,14 @@
 				</ShowOnMouseOver>
 				<Label ID="RoadButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="76" String="TXT_KEY_LABOR_POWER_UI_ROAD"/>
 			</Button>
-			<Button ID="MoveButton" Size="84,36" ToolTip="TXT_KEY_LABOR_POWER_UI_MOVE_TT">
+			<Button ID="TransferButton" Size="84,36" ToolTip="TXT_KEY_LABOR_POWER_UI_TRANSFER_TT">
 				<Box Size="84,36" Color="120.102.64.255"/>
 				<Box Anchor="C,C" Size="82,34" Color="20.48.48.255"/>
-				<Box ID="MoveButtonOn" Anchor="C,C" Size="82,34" Color="120.92.36.255" Hidden="1"/>
+				<Box ID="TransferButtonOn" Anchor="C,C" Size="82,34" Color="120.92.36.255" Hidden="1"/>
 				<ShowOnMouseOver>
 					<Box Anchor="C,C" Size="82,34" Color="70.130.122.90"/>
 				</ShowOnMouseOver>
-				<Label ID="MoveButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="76" String="TXT_KEY_LABOR_POWER_UI_MOVE"/>
+				<Label ID="TransferButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="76" String="TXT_KEY_LABOR_POWER_UI_TRANSFER"/>
 			</Button>
 			<Button ID="AutomationButton" Size="104,36" ToolTip="TXT_KEY_LABOR_POWER_UI_AUTOMATION_TT" Hidden="1">
 				<Box Size="104,36" Color="120.102.64.255"/>
@@ -202,27 +212,6 @@
 							<Label ID="CityHeadSize" Anchor="R,C" Offset="10,2" Font="TwCenMT16" Color0="168.166.146.255" Color1="0.0.0.200"/>
 						</Box>
 						<Label ID="CityHeadState" Offset="10,0" Font="TwCenMT16" WrapWidth="288"/>
-						<Label ID="CityHeadLink" Offset="10,0" Font="TwCenMT16" WrapWidth="288" Color0="168.166.146.255" Color1="0.0.0.200"/>
-						<Stack ID="CityButtons" Offset="10,4" StackGrowth="Right" Padding="6">
-							<Button ID="LockButton" Size="141,30">
-								<Box Size="141,30" Color="120.102.64.255"/>
-								<Box Anchor="C,C" Size="139,28" Color="20.48.48.255"/>
-								<Box ID="LockButtonOn" Anchor="C,C" Size="139,28" Color="120.92.36.255" Hidden="1"/>
-								<ShowOnMouseOver>
-									<Box Anchor="C,C" Size="139,28" Color="70.130.122.90"/>
-								</ShowOnMouseOver>
-								<Label ID="LockButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="133"/>
-							</Button>
-							<Button ID="FirstButton" Size="141,30">
-								<Box Size="141,30" Color="120.102.64.255"/>
-								<Box Anchor="C,C" Size="139,28" Color="20.48.48.255"/>
-								<Box ID="FirstButtonOn" Anchor="C,C" Size="139,28" Color="120.92.36.255" Hidden="1"/>
-								<ShowOnMouseOver>
-									<Box Anchor="C,C" Size="139,28" Color="70.130.122.90"/>
-								</ShowOnMouseOver>
-								<Label ID="FirstButtonText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="133"/>
-							</Button>
-						</Stack>
 						<Button ID="SuggestButton" Offset="10,2" Size="288,30" ToolTip="TXT_KEY_LABOR_POWER_UI_SUGGEST_ROAD_TT">
 							<Box Size="288,30" Color="120.102.64.255"/>
 							<Box Anchor="C,C" Size="286,28" Color="20.48.48.255"/>
@@ -281,7 +270,7 @@
 			</Stack>
 		</Box>
 
-		<!-- What the next click does, for a road and for a transfer. Right under the buttons -->
+		<!-- What the next click does for a road. Right under the buttons -->
 		<Box ID="Strip" Anchor="L,T" Offset="232,80" Size="560,130" Color="13.21.23.238" ConsumeMouse="1" Hidden="1">
 			<Box ID="StripTop" Size="560,1" Color="150.124.70.255"/>
 			<Box ID="StripBottom" Anchor="L,B" Size="560,1" Color="150.124.70.255"/>
@@ -326,24 +315,132 @@
 					<Label ID="RoadCancelText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="122" String="TXT_KEY_CANCEL_BUTTON"/>
 				</Button>
 			</Stack>
-			<Stack ID="MoveButtons" Anchor="C,B" Offset="0,12" StackGrowth="Right" Padding="6">
-				<Button ID="MoveUndo" Size="160,32" ToolTip="TXT_KEY_LABOR_POWER_UI_MOVE_UNDO_TT">
-					<Box Size="160,32" Color="120.102.64.255"/>
-					<Box Anchor="C,C" Size="158,30" Color="20.48.48.255"/>
-					<ShowOnMouseOver>
-						<Box Anchor="C,C" Size="158,30" Color="70.130.122.90"/>
-					</ShowOnMouseOver>
-					<Label ID="MoveUndoText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="152" String="TXT_KEY_LABOR_POWER_UI_MOVE_UNDO"/>
-				</Button>
-				<Button ID="MoveDone" Size="160,32" ToolTip="TXT_KEY_LABOR_POWER_UI_MOVE_DONE_TT">
-					<Box Size="160,32" Color="120.102.64.255"/>
-					<Box Anchor="C,C" Size="158,30" Color="20.48.48.255"/>
-					<ShowOnMouseOver>
-						<Box Anchor="C,C" Size="158,30" Color="70.130.122.90"/>
-					</ShowOnMouseOver>
-					<Label ID="MoveDoneText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="152" String="TXT_KEY_LABOR_POWER_UI_MOVE_DONE"/>
-				</Button>
+		</Box>
+
+		<!-- A transfer: the city that gives, the one that gets, and how many -->
+		<Box ID="TransferBox" Offset="232,80" Size="560,300" Color="13.21.23.238" ConsumeMouse="1" Hidden="1">
+			<Box ID="TransferBoxTop" Size="560,1" Color="150.124.70.255"/>
+			<Box ID="TransferBoxBottom" Anchor="L,B" Size="560,1" Color="150.124.70.255"/>
+			<Box ID="TransferBoxLeft" Size="1,300" Color="150.124.70.255"/>
+			<Box ID="TransferBoxRight" Anchor="R,T" Size="1,300" Color="150.124.70.255"/>
+			<Stack ID="TransferStack" Offset="12,12" StackGrowth="Bottom" Padding="8">
+				<Box ID="TransferSides" Size="536,176" Color="0,0,0,0">
+					<Box ID="FromSide" Offset="0,0" Size="240,176" Color="0,0,0,0">
+						<Box ID="FromFrame" Size="240,176" Color="120.102.64.255" Hidden="1">
+							<Box ID="FromFill" Anchor="C,C" Size="238,174" Color="26.58.56.255"/>
+						</Box>
+						<Button ID="FromHead" Size="240,28" ToolTip="TXT_KEY_LABOR_POWER_UI_TRANSFER_SIDE_TT">
+							<ShowOnMouseOver>
+								<Box Size="240,28" Color="60.120.114.120"/>
+							</ShowOnMouseOver>
+							<Label Anchor="L,C" Offset="12,2" Font="TwCenMT18" String="TXT_KEY_LABOR_POWER_UI_TRANSFER_FROM" Color0="236.190.84.255" Color1="0.0.0.200"/>
+						</Button>
+						<Button ID="FromCity" Offset="8,30" Size="224,30">
+							<Box Size="224,30" Color="120.102.64.255"/>
+							<Box Anchor="C,C" Size="222,28" Color="20.48.48.255"/>
+							<ShowOnMouseOver>
+								<Box Anchor="C,C" Size="222,28" Color="70.130.122.90"/>
+							</ShowOnMouseOver>
+							<Label ID="FromCityText" Anchor="L,C" Offset="10,0" Font="TwCenMT18" TruncateWidth="184"/>
+							<Image Anchor="R,C" Offset="8,0" Size="14,14" Texture="SP_WorksIcons.dds" TextureOffset="196,200"/>
+						</Button>
+						<Label ID="FromNumbers" Offset="12,68" Font="TwCenMT16"/>
+					</Box>
+					<Button ID="TransferSwap" Offset="244,30" Size="48,30" ToolTip="TXT_KEY_LABOR_POWER_UI_TRANSFER_SWAP_TT">
+						<Box Size="48,30" Color="120.102.64.255"/>
+						<Box Anchor="C,C" Size="46,28" Color="20.48.48.255"/>
+						<ShowOnMouseOver>
+							<Box Anchor="C,C" Size="46,28" Color="70.130.122.90"/>
+						</ShowOnMouseOver>
+						<Label Anchor="C,C" Font="TwCenMT16" String="[ICON_ARROW_LEFT][ICON_ARROW_RIGHT]"/>
+					</Button>
+					<Box ID="ToSide" Offset="296,0" Size="240,176" Color="0,0,0,0">
+						<Box ID="ToFrame" Size="240,176" Color="120.102.64.255" Hidden="1">
+							<Box ID="ToFill" Anchor="C,C" Size="238,174" Color="26.58.56.255"/>
+						</Box>
+						<Button ID="ToHead" Size="240,28" ToolTip="TXT_KEY_LABOR_POWER_UI_TRANSFER_SIDE_TT">
+							<ShowOnMouseOver>
+								<Box Size="240,28" Color="60.120.114.120"/>
+							</ShowOnMouseOver>
+							<Label Anchor="L,C" Offset="12,2" Font="TwCenMT18" String="TXT_KEY_LABOR_POWER_UI_TRANSFER_TO" Color0="236.190.84.255" Color1="0.0.0.200"/>
+						</Button>
+						<Button ID="ToCity" Offset="8,30" Size="224,30">
+							<Box Size="224,30" Color="120.102.64.255"/>
+							<Box Anchor="C,C" Size="222,28" Color="20.48.48.255"/>
+							<ShowOnMouseOver>
+								<Box Anchor="C,C" Size="222,28" Color="70.130.122.90"/>
+							</ShowOnMouseOver>
+							<Label ID="ToCityText" Anchor="L,C" Offset="10,0" Font="TwCenMT18" TruncateWidth="184"/>
+							<Image Anchor="R,C" Offset="8,0" Size="14,14" Texture="SP_WorksIcons.dds" TextureOffset="196,200"/>
+						</Button>
+						<Label ID="ToNumbers" Offset="12,68" Font="TwCenMT16"/>
+					</Box>
+				</Box>
+				<Box Size="536,32" Color="0,0,0,0">
+					<Label Anchor="L,C" Offset="12,0" Font="TwCenMT16" String="TXT_KEY_LABOR_POWER_UI_TRANSFER_NUMBER"/>
+					<Button ID="TransferLess" Anchor="L,C" Offset="72,0" Size="28,30">
+						<Box Size="28,30" Color="120.102.64.255"/>
+						<Box Anchor="C,C" Size="26,28" Color="20.48.48.255"/>
+						<ShowOnMouseOver>
+							<Box Anchor="C,C" Size="26,28" Color="70.130.122.90"/>
+						</ShowOnMouseOver>
+						<Label Anchor="C,C" Font="TwCenMT20" String="-"/>
+					</Button>
+					<Box Anchor="L,C" Offset="104,0" Size="40,26" Color="120.102.64.255">
+						<Box Anchor="C,C" Size="38,24" Color="0.0.0.255">
+							<EditBox ID="TransferCount" EditMode="1" CallOnChar="1" NumberInput="1" MaxLength="3" Anchor="C,C" Size="30,20" Font="TwCenMT16"/>
+						</Box>
+					</Box>
+					<Button ID="TransferMore" Anchor="L,C" Offset="148,0" Size="28,30">
+						<Box Size="28,30" Color="120.102.64.255"/>
+						<Box Anchor="C,C" Size="26,28" Color="20.48.48.255"/>
+						<ShowOnMouseOver>
+							<Box Anchor="C,C" Size="26,28" Color="70.130.122.90"/>
+						</ShowOnMouseOver>
+						<Label Anchor="C,C" Font="TwCenMT20" String="+"/>
+					</Button>
+					<Button ID="TransferMax" Anchor="L,C" Offset="182,0" Size="84,30">
+						<Box Size="84,30" Color="120.102.64.255"/>
+						<Box Anchor="C,C" Size="82,28" Color="20.48.48.255"/>
+						<ShowOnMouseOver>
+							<Box Anchor="C,C" Size="82,28" Color="70.130.122.90"/>
+						</ShowOnMouseOver>
+						<Label ID="TransferMaxText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="78"/>
+					</Button>
+					<Button ID="TransferSend" Anchor="R,C" Offset="92,0" Size="140,32" ToolTip="TXT_KEY_LABOR_POWER_UI_TRANSFER_SEND_TT">
+						<Box Size="140,32" Color="120.102.64.255"/>
+						<Box Anchor="C,C" Size="138,30" Color="20.48.48.255"/>
+						<ShowOnMouseOver>
+							<Box Anchor="C,C" Size="138,30" Color="70.130.122.90"/>
+						</ShowOnMouseOver>
+						<Label ID="TransferSendText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="132" String="TXT_KEY_LABOR_POWER_UI_TRANSFER"/>
+					</Button>
+					<Button ID="TransferDone" Anchor="R,C" Offset="0,0" Size="86,32">
+						<Box Size="86,32" Color="120.102.64.255"/>
+						<Box Anchor="C,C" Size="84,30" Color="20.48.48.255"/>
+						<ShowOnMouseOver>
+							<Box Anchor="C,C" Size="84,30" Color="70.130.122.90"/>
+						</ShowOnMouseOver>
+						<Label ID="TransferDoneText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="80" String="TXT_KEY_LABOR_POWER_UI_TRANSFER_DONE"/>
+					</Button>
+				</Box>
+				<Label ID="TransferInfo" Offset="12,0" Font="TwCenMT16" WrapWidth="512"/>
+				<Label ID="TransferWarning" Offset="12,0" Font="TwCenMT16" WrapWidth="512"/>
 			</Stack>
+		</Box>
+
+		<!-- The cities to choose from, under the button of its side -->
+		<Box ID="TransferList" Size="224,300" Color="13.21.23.255" ConsumeMouse="1" Hidden="1">
+			<ScrollPanel ID="TransferListScroll" Size="224,300" Vertical="1" AutoScrollBar="1">
+				<Stack ID="TransferListStack" StackGrowth="Bottom" Padding="0"/>
+				<ScrollBar ID="TransferListScrollBar" Style="VertSlider" Length="64" Anchor="R,T" AnchorSide="O,I" Offset="0,18"/>
+				<UpButton ID="TransferListScrollUp" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O,I" Offset="0,0"/>
+				<DownButton ID="TransferListScrollDown" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O,I" Offset="0,0"/>
+			</ScrollPanel>
+			<Box ID="TransferListTop" Size="224,1" Color="150.124.70.255"/>
+			<Box ID="TransferListBottom" Anchor="L,B" Size="224,1" Color="150.124.70.255"/>
+			<Box ID="TransferListLeft" Size="1,300" Color="150.124.70.255"/>
+			<Box ID="TransferListRight" Anchor="R,T" Size="1,300" Color="150.124.70.255"/>
 		</Box>
 	</Container>
 </Context>

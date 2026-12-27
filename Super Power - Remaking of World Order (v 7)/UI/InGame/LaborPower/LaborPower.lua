@@ -1,6 +1,6 @@
 -------------------------------------------------
 -- Labor Power: the Build View. The left list shows all cities and roads, or one city with its orders and what it does on its own.
--- A click on a tile orders work. Two modes: Road plans a road through any number of tiles, Transfer sends Labor Power from city to city.
+-- A click on a tile orders work. Two modes: Road plans a road through any number of tiles, Transfer opens the box that sends Labor Power from city to city.
 -- Opened with the button at the minimap or the key J. The signs on the map are in LaborPowerSigns.lua.
 -------------------------------------------------
 include("InstanceManager")
@@ -24,10 +24,12 @@ local PANEL_TOP, PANEL_WIDTH, PANEL_HEAD, PANEL_FOOT, SCROLL_BAR_WIDTH = 38, 316
 local ROW_HEIGHT, LATER_HEIGHT = 50, 30
 local ROW_WIDTH = 308
 local MENU_WIDTH, MENU_HEAD, STRIP_WIDTH, STRIP_TOP = 292, 44, 560, 80
+local BOX_WIDTH, BOX_EDGE, BOX_SIDE, LIST_TOP, LIST_WIDTH = 560, 12, 176, 60, 224
 local GAP = 6
 -- The core moves an order by these
 local MOVE_TOP, MOVE_UP, MOVE_DOWN, MOVE_BOTTOM = -2, -1, 1, 2
-local MODE_ROAD, MODE_MOVE = "ROAD", "MOVE"
+local MODE_ROAD, MODE_TRANSFER = "ROAD", "TRANSFER"
+local OTHER = { From = "To", To = "From" }      -- the sides of the transfer box
 
 local g_choices = InstanceManager:new("ChoiceInstance", "ChoiceButton", Controls.ChoiceStack)
 local g_actions = InstanceManager:new("ActionInstance", "ActionButton", Controls.ActionStack)
@@ -36,7 +38,8 @@ local g_orders = InstanceManager:new("OrderInstance", "OrderRow", Controls.Order
 local g_autos = InstanceManager:new("AutoInstance", "AutoButton", Controls.AutoStack)
 local g_roads = InstanceManager:new("OrderInstance", "OrderRow", Controls.RoadsStack)
 local g_dots = InstanceManager:new("RoadDotInstance", "Anchor", Controls.RoadDots)
-local g_moves = InstanceManager:new("MoveInstance", "Anchor", Controls.MoveSigns)
+local g_transferSigns = InstanceManager:new("TransferSignInstance", "Anchor", Controls.TransferSigns)
+local g_transferRows = InstanceManager:new("TransferRowInstance", "RowButton", Controls.TransferListStack)
 
 local g_iScreenWidth, g_iScreenHeight = UIManager:GetScreenSizeVal()
 local g_bOpen = false
@@ -44,10 +47,9 @@ local g_iCity = nil             -- the list shows only this city
 local g_plot = nil              -- the tile of the menu
 local g_mode = nil
 local g_points, g_preview = {}, nil     -- the road that is planned: tiles that were clicked, and the road through them
-local g_iFrom, g_iTo = nil, nil         -- transfer: the city that gives, and the last one that got something
-local g_hoverCity = nil
-local g_journeys = {}         -- trip descriptions by city, once per refresh
-local g_why = nil               -- transfer: why the last click did nothing
+local g_pair, g_side = {}, "From"       -- transfer: the cities From and To, and the side that the next click fills
+local g_iCount = 1                      -- transfer: how many
+local g_list = nil                      -- transfer: the side whose list of cities is open
 local g_bConfirm = false        -- the next click on Cancel all cancels
 
 -------------------------------------------------
@@ -168,51 +170,48 @@ local function DrawPath(path, GetColor)
 end
 
 -- What goes from one city to another and arrives together
-local function GetMoves()
+local function GetTransfers()
 	local groups, list = {}, {}
 	local player = LaborPower.GetPlayer()
-	for _, move in ipairs(player:GetLaborPowerTransfers()) do
-		-- Without From it goes back, or its old city is lost
-		local origin = LaborPower.Departure(move)
-		local from, to = origin and origin >= 0 and player:GetCityByID(origin), move.To and move.To >= 0 and player:GetCityByID(move.To)
-		if from and to and from ~= to and move.Turns and move.Turns >= 0 and not move.TravelWhy then
-			local key = table.concat({ origin, move.To, move.Turns }, ",")
+	for _, t in ipairs(player:GetLaborPowerTransfers()) do
+		-- Without From its old city is lost, and what comes back has no way to show
+		if t.From and t.From ~= t.To then
+			local key = table.concat({ t.From, t.To, t.Turns }, ",")
 			if groups[key] == nil then
-				groups[key] = { FromCity = from, ToCity = to, Turns = move.Turns, LaborPower = 0 }
+				groups[key] = { From = player:GetCityByID(t.From), To = player:GetCityByID(t.To), Turns = t.Turns, Count = 0 }
 				list[#list + 1] = groups[key]
 			end
-			groups[key].LaborPower = groups[key].LaborPower + 1
+			groups[key].Count = groups[key].Count + t.Count
 		end
 	end
 	return list
 end
 
 -- Labor Power on the way from city to city: a line of dots, how much and how long
-local function DrawMoves()
-	g_moves:ResetInstances()
+local function DrawTransfers()
+	g_transferSigns:ResetInstances()
 	if not g_bOpen or g_mode == MODE_ROAD then
 		return
 	end
-	for _, move in ipairs(GetMoves()) do
-		local from, to = move.FromCity, move.ToCity
-		local x1, y1, z1 = GridToWorld(from:GetX(), from:GetY())
-		local x2, y2, z2 = GridToWorld(to:GetX(), to:GetY())
-		local iDots = 2 * Map.PlotDistance(from:GetX(), from:GetY(), to:GetX(), to:GetY())
+	for _, t in ipairs(GetTransfers()) do
+		local x1, y1, z1 = GridToWorld(t.From:GetX(), t.From:GetY())
+		local x2, y2, z2 = GridToWorld(t.To:GetX(), t.To:GetY())
+		local iDots = 2 * Map.PlotDistance(t.From:GetX(), t.From:GetY(), t.To:GetX(), t.To:GetY())
 		-- Not the long way across a map that begins again
-		if math.abs(from:GetX() - to:GetX()) * 2 < Map.GetGridSize() then
+		if math.abs(t.From:GetX() - t.To:GetX()) * 2 < Map.GetGridSize() then
 			for i = 1, iDots - 1 do
 				local f = i / iDots
 				AddDot(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, z1 + (z2 - z1) * f, "IDLE", false, 1)
 			end
 		end
-		local sign = g_moves:GetInstance()
+		local sign = g_transferSigns:GetInstance()
 		-- Nearer to the city that gets it: the middle belongs to both directions
 		sign.Anchor:SetWorldPositionVal(x1 + (x2 - x1) * 0.6, y1 + (y2 - y1) * 0.6, z1 + (z2 - z1) * 0.6)
-		sign.MoveText:SetText(LaborPower.Text("MOVE_SIGN", move.LaborPower, move.Turns))
-		local iWidth = sign.MoveText:GetSizeX() + 16
-		sign.MoveBox:SetSizeX(iWidth)
-		sign.MoveLine:SetSizeX(iWidth)
-		sign.MoveBox:ReprocessAnchoring()
+		sign.SignText:SetText(LaborPower.Text("TRANSFER_SIGN", t.Count, t.Turns))
+		local iWidth = sign.SignText:GetSizeX() + 16
+		sign.SignBox:SetSizeX(iWidth)
+		sign.SignLine:SetSizeX(iWidth)
+		sign.SignBox:ReprocessAnchoring()
 	end
 end
 
@@ -265,7 +264,7 @@ end
 
 local function UpdateHeader()
 	Controls.RoadButtonOn:SetHide(g_mode ~= MODE_ROAD)
-	Controls.MoveButtonOn:SetHide(g_mode ~= MODE_MOVE)
+	Controls.TransferButtonOn:SetHide(g_mode ~= MODE_TRANSFER)
 	Controls.AutomationButton:SetHide(g_mode ~= nil or not Teams[Game.GetActiveTeam()]:IsHasTech(GameInfoTypes.TECH_AUTOMATION_T))
 	local n = LaborPower.GetPlayer():GetLaborPowerTotals()
 	local iComing = n.Travelling + n.OnTheWay
@@ -310,6 +309,25 @@ local function NewTileItem(order)
 	}
 end
 
+-- "Built by: Rome 5 tiles, Antioch 3 tiles". path: tiles that need the road have a City. Nil if there are none
+local function GetBuilders(path)
+	local counts, order, text = {}, {}, nil
+	for _, tile in ipairs(path) do
+		if tile.City then
+			if counts[tile.City] == nil then
+				counts[tile.City] = 0
+				order[#order + 1] = tile.City
+			end
+			counts[tile.City] = counts[tile.City] + 1
+		end
+	end
+	for _, iCity in ipairs(order) do
+		local part = LaborPower.Text("ROAD_CITY", LaborPower.CityName(iCity), counts[iCity])
+		text = text and LaborPower.Text("NEXT_JOIN", text, part) or part
+	end
+	return text and LaborPower.Text("ROAD_CITIES", text)
+end
+
 local function NewRoadItem(road)
 	local last = road.Path[#road.Path]
 	return {
@@ -333,6 +351,7 @@ local function GetRoads()
 	local queue = {}
 	for i, road in ipairs(LaborPower.GetPlayer():GetLaborPowerRoads()) do
 		queue[i] = road.ID and NewRoadItem(road) or NewTileItem(road)
+		queue[i].builders = GetBuilders(road.ID and road.Path or { road })
 	end
 	return queue
 end
@@ -362,6 +381,7 @@ local function AddOrder(manager, queue, i)
 	if not item.details and bPips and item.working > 0 then
 		lines[#lines + 1] = LaborPower.Text("SIGN_WORKING", item.working)
 	end
+	lines[#lines + 1] = item.builders
 	row.OrderButton:SetToolTipString(table.concat(lines, "[NEWLINE]"))
 	row.OrderButton:RegisterCallback(Mouse.eLClick, function() LookAt(item.x, item.y) end)
 	OnClick(row.OrderUp, function() MoveInQueue(item, MOVE_UP, MOVE_TOP) end)
@@ -388,7 +408,7 @@ end
 -------------------------------------------------
 -- The left list: all cities
 -------------------------------------------------
-local ShowMenu, SetMode, ClickCity, UpdateMove
+local ShowMenu, SetMode, ChooseCity
 
 local function SelectCity(iCity)
 	g_iCity = iCity
@@ -399,14 +419,10 @@ end
 local function AddCity(c)
 	local city = LaborPower.GetPlayer():GetCityByID(c.City)
 	local row = g_cities:GetInstance()
-	row.CityFrame:SetHide(g_mode ~= MODE_MOVE or c.City ~= g_iFrom)
-	row.CityStar:SetHide(not c.Priority)
-	row.CityStar:SetColor(LaborPower.COLORS.ORDER)
+	row.CityFrame:SetHide(g_mode ~= MODE_TRANSFER or c.City ~= g_pair.From and c.City ~= g_pair.To)
 	row.CityPower:SetText(LaborPower.Text("CITY_OF", c.LaborPower, c.Cap))
 	-- As much of the name as the numbers leave room for
-	local iLeft = c.Priority and 28 or 10
-	row.CityName:SetOffsetX(iLeft)
-	TruncateString(row.CityName, ROW_WIDTH - iLeft - row.CityPower:GetSizeX() - 20, city:GetName(), c.Locked and " [ICON_LOCKED]" or "")
+	TruncateString(row.CityName, ROW_WIDTH - row.CityPower:GetSizeX() - 30, city:GetName())
 	local sub = LaborPower.GetSizeName(city)
 	if c.Orders > 0 then
 		sub = LaborPower.Text("NEXT_JOIN", sub, LaborPower.Text("CITY_ORDERS", c.Orders))
@@ -424,23 +440,10 @@ local function AddCity(c)
 		state = LaborPower.Text("CITY_LOST", c.Missing)
 	end
 	row.CityState:SetText(state)
-	local tip = city:GetName() .. "[NEWLINE]" .. LaborPower.GetCityTooltip(c)
-	if g_journeys[c.City] then tip = tip .. "[NEWLINE]" .. g_journeys[c.City] end
-	row.CityButton:SetToolTipString(tip)
-	-- Only ask for the hovered pair, never a path search for every city.
-	row.CityButton:RegisterCallback(Mouse.eMouseEnter, function()
-		if g_mode == MODE_MOVE and g_iFrom and g_iOrders == 0 then
-			UpdateMove(c.City)
-		end
-	end)
-	row.CityButton:RegisterCallback(Mouse.eMouseExit, function()
-		if g_mode == MODE_MOVE and g_iFrom and g_iOrders == 0 then
-			UpdateMove()
-		end
-	end)
+	row.CityButton:SetToolTipString(city:GetName() .. "[NEWLINE]" .. LaborPower.GetCityTooltip(c))
 	OnClick(row.CityButton, function()
-		if g_mode == MODE_MOVE then
-			ClickCity(c.City)
+		if g_mode == MODE_TRANSFER then
+			ChooseCity(c.City)
 		else
 			ShowMenu(nil)
 			SelectCity(c.City)
@@ -465,22 +468,10 @@ local function GetNextText(waiting)
 	return text and LaborPower.Text("NEXT", text) or LaborPower.Text("NEXT_NOTHING")
 end
 
-local function SetToggle(name, bOn, key, tip)
-	Controls[name .. "On"]:SetHide(not bOn)
-	Controls[name .. "Text"]:SetText(LaborPower.Text(key))
-	Controls[name]:SetToolTipString(LaborPower.Text(tip))
-end
-
 local function UpdateCity(city, c)
 	Controls.CityHeadPower:SetText(LaborPower.Text("CITY_POWER", c.LaborPower, c.Cap))
 	Controls.CityHeadSize:SetText(LaborPower.GetSizeName(city))
-	local journeys = g_journeys[c.City]
-	Controls.CityHeadState:SetText(LaborPower.GetNumbersText(c) .. (journeys and "[NEWLINE]" .. journeys or ""))
-	Controls.CityHeadLink:SetText(LaborPower.Text(c.InPool and "CITY_CONNECTED" or "CITY_ALONE"))
-	Controls.CityHeadLink:SetToolTipString(LaborPower.Text(c.InPool and "CITY_CONNECTED_TT" or "CITY_ALONE_TT", GameDefines.LABOR_POWER_AID_TURNS))
-	SetToggle("LockButton", c.Locked, c.Locked and "LOCK_ON" or "LOCK_SET", c.Locked and "LOCK_ON_TT" or "LOCK_SET_TT")
-	SetToggle("FirstButton", c.Priority, c.Priority and "PRIORITY_ON" or "PRIORITY_SET", c.Priority and "PRIORITY_ON_TT" or "PRIORITY_SET_TT")
-	Controls.CityButtons:CalculateSize()
+	Controls.CityHeadState:SetText(LaborPower.GetStateText(c))
 	Controls.SuggestButton:SetHide(c.Connected or LaborPower.GetPlayer():GetLaborPowerRoadSuggestion(c.City) == nil)
 	Controls.CityBox:CalculateSize()
 
@@ -520,8 +511,19 @@ local function DrawLand(city)
 	end
 end
 
+-- A list with a scroll bar if it is higher than its room. Returns the width of the bar
+local function SizeScroll(name, iHeight, iRoom)
+	local bScroll = iHeight > iRoom
+	Controls[name]:SetSizeY(math.min(iHeight, iRoom))
+	for _, part in ipairs({ "Bar", "Up", "Down" }) do
+		Controls[name .. part]:SetHide(not bScroll)
+	end
+	Controls[name .. "Bar"]:SetSizeY(iRoom - 36)
+	Controls[name]:CalculateInternalSize()
+	return bScroll and SCROLL_BAR_WIDTH or 0
+end
+
 local function UpdateSide()
-	g_journeys = g_mode ~= MODE_ROAD and LaborPower.GetJourneyText() or {}
 	Controls.SidePanel:SetHide(g_mode == MODE_ROAD)
 	local player = LaborPower.GetPlayer()
 	-- The modes are about all cities
@@ -560,18 +562,10 @@ local function UpdateSide()
 	-- As high as the screen
 	local iHeight = g_iScreenHeight - PANEL_TOP - GAP
 	local iRoom = iHeight - PANEL_HEAD - (bCancel and PANEL_FOOT or GAP)
-	local iList = Controls.SideStack:GetSizeY()
-	local bScroll = iList > iRoom
-	SizePanel("SidePanel", PANEL_WIDTH + (bScroll and SCROLL_BAR_WIDTH or 0), iHeight, true)
+	SizePanel("SidePanel", PANEL_WIDTH + SizeScroll("SideScroll", Controls.SideStack:GetSizeY(), iRoom), iHeight, true)
 	Controls.SideCount:ReprocessAnchoring()
 	Controls.BackButton:ReprocessAnchoring()
 	Controls.CancelAllButton:ReprocessAnchoring()
-	Controls.SideScroll:SetSizeY(math.min(iList, iRoom))
-	for _, control in ipairs({ Controls.SideScrollBar, Controls.SideScrollUp, Controls.SideScrollDown }) do
-		control:SetHide(not bScroll)
-	end
-	Controls.SideScrollBar:SetSizeY(iRoom - 36)
-	Controls.SideScroll:CalculateInternalSize()
 end
 
 -- In the city: its orders. In the list of cities: the roads, that is what stands above the button
@@ -626,7 +620,8 @@ local function Order(name, ...)
 	Send(name, x, y, ...)
 end
 
--- What can be built, what the city would choose first and in a frame. What cannot be built now is gray and says why
+-- What can be built, what the city would choose first and in a frame. What cannot be built now is gray and says why.
+-- Returns what holds for all of it: why nothing can be built, or that an order has to wait
 local function AddBuilds(plot, tile)
 	local possible, blocked, why = {}, {}, nil
 	for _, b in ipairs(tile.Builds) do
@@ -653,7 +648,10 @@ local function AddBuilds(plot, tile)
 	end
 
 	local iNow = plot:GetImprovementType()
+	local bOutside = plot:GetOwner() ~= Game.GetActivePlayer()
+	local waits = LaborPower.Text("ORDER_WAITS", LaborPower.CityName(possible[1].City))
 	for _, b in ipairs(possible) do
+		local last = b.Available[#b.Available]
 		local lines = {}
 		if b.Build == tile.Ordered then
 			lines[#lines + 1] = LaborPower.Text("SIGN_ORDER")
@@ -669,11 +667,13 @@ local function AddBuilds(plot, tile)
 		if b.Finish ~= nil then
 			lines[#lines + 1] = LaborPower.FinishText(b)
 			if b.Rate and b.Rate > 0 then lines[#lines + 1] = LaborPower.Text("RATE", b.Rate) end
-			-- These are candidates, not a guarantee of assignment.
-			for _, candidate in ipairs(tile.Available or {}) do
-				if candidate.Arrival and candidate.Arrival >= 0 then
-					lines[#lines + 1] = LaborPower.Text("AVAILABLE", LaborPower.CityName(candidate.City), candidate.Arrival)
-				end
+		end
+		if last == nil then
+			lines[#lines + 1] = LaborPower.Text("ORDER_WAITS", LaborPower.CityName(b.City))
+		else
+			waits = nil
+			if bOutside then
+				lines[#lines + 1] = LaborPower.Text("SUPPLIED_BY", LaborPower.CityName(b.City), last.Arrival)
 			end
 		end
 		local row = AddChoice(plot, b.Build, table.concat(lines, "[NEWLINE]"), LaborPower.GetTurnsText(b.Turns), function() Order("LaborPowerBuild", b.Build) end)
@@ -682,7 +682,7 @@ local function AddBuilds(plot, tile)
 	for _, b in ipairs(blocked) do
 		AddChoice(plot, b.Build, LaborPower.Red(Locale.ConvertTextKey(b.Why)), "", nil).WantedFrame:SetHide(true)
 	end
-	return nil
+	return waits
 end
 
 -- The road plan of the player that still has work on a tile
@@ -759,9 +759,6 @@ function ShowMenu(plot, bStay, tile)
 	Controls.TileTitle:SetText(LaborPower.GetPlotName(plot))
 	Controls.TileCity:SetText(not plot:IsCity() and LaborPower.GetPlace(plot, tile.City or false) or "")
 	local info = not plot:IsCity() and AddBuilds(plot, tile) or nil
-	if info == nil and #tile.Available == 0 and not plot:IsCity() then
-		info = LaborPower.Text("ORDER_WAITS", GameDefines.LABOR_POWER_AID_TURNS)
-	end
 	if tile.LeftAlone then
 		info = LaborPower.Text("LEFT_ALONE") .. (info and "[NEWLINE]" .. info or "")
 	end
@@ -784,12 +781,10 @@ function ShowMenu(plot, bStay, tile)
 end
 
 -------------------------------------------------
--- Modes. Their strip says what the next click does. One text is there for a reason, so that it never covers another
+-- Roads: click the start and any number of tiles, the route follows the mouse. The strip says what the next click does
 -------------------------------------------------
 local function ShowStrip(text, info, warning)
 	Controls.Strip:SetHide(false)
-	Controls.RoadButtons:SetHide(g_mode ~= MODE_ROAD)
-	Controls.MoveButtons:SetHide(g_mode ~= MODE_MOVE)
 	Controls.StripText:SetText(text)
 	Controls.StripInfo:SetText(info)
 	Controls.StripInfo:SetHide(info == "")
@@ -799,13 +794,9 @@ local function ShowStrip(text, info, warning)
 	SizePanel("Strip", STRIP_WIDTH, Controls.StripTexts:GetSizeY() + 68)
 	Controls.StripTexts:ReprocessAnchoring()
 	Controls.RoadButtons:ReprocessAnchoring()
-	Controls.MoveButtons:ReprocessAnchoring()
 	Center(Controls.Strip, STRIP_WIDTH, STRIP_TOP)
 end
 
--------------------------------------------------
--- Roads: click the start and any number of tiles, the route follows the mouse
--------------------------------------------------
 local function GetRoadTexts(p)
 	if p == nil then
 		return LaborPower.Text(#g_points == 0 and "ROAD_START" or "ROAD_END"), "", ""
@@ -819,6 +810,14 @@ local function GetRoadTexts(p)
 	local info, warning = {}, ""
 	if bEnough and p.Finish and p.Finish >= 0 then
 		info[#info + 1] = LaborPower.Text("ROAD_FINISH", p.Finish)
+	end
+	info[#info + 1] = GetBuilders(p.Path)
+	local iNobody = 0
+	for _, tile in ipairs(p.Path) do
+		iNobody = iNobody + (tile.Open and not tile.City and 1 or 0)
+	end
+	if iNobody > 0 then
+		info[#info + 1] = LaborPower.Red(LaborPower.Text("ROAD_NO_CITY", iNobody))
 	end
 	if p.Neutral > 0 then
 		info[#info + 1] = LaborPower.Text("ROAD_NEUTRAL", p.Neutral, p.NeutralNeed)
@@ -908,80 +907,187 @@ local function BuildRoad(bUrgent)
 end
 
 -------------------------------------------------
--- Transfer: click the city that gives, then the one that gets. Every further click sends one more
+-- Transfer: a box with the city that gives and the one that gets. A click on a city or on its land fills the highlighted side
 -------------------------------------------------
--- The last transfer can be taken back until the turn ends
-local function GetUndo()
-	local list = LaborPower.GetPlayer():GetLaborPowerTransfers()
-	local move = list[#list]
-	return move ~= nil and move.CanUndo, move and move.UndoWhy and LaborPower.Red(Locale.ConvertTextKey(move.UndoWhy)) or LaborPower.Text("MOVE_UNDO_TT")
+-- A list in the order of the player's cities, and the same tables by city
+local function GetTransferCities()
+	local list, byID = LaborPower.GetPlayer():GetLaborPowerTransferCities(), {}
+	for i, c in ipairs(list) do
+		c.Place = i
+		byID[c.City] = c
+	end
+	return list, byID
 end
 
-function UpdateMove(iHover)
-	g_hoverCity = iHover
-	local player = LaborPower.GetPlayer()
-	local target = iHover or g_iTo
-	local from = g_iFrom and player:GetCityByID(g_iFrom)
-	local to = target and target ~= g_iFrom and player:GetCityByID(target)
-	local warning = g_why
-	local text, info = LaborPower.Text("MOVE_FROM"), ""
-	if from then
-		local check = player:GetLaborPowerTransferCheck(g_iFrom, to and target or -1)
-		text = to and not check.Why and LaborPower.Text("MOVE_MORE", from:GetName(), to:GetName()) or LaborPower.Text("MOVE_TO", from:GetName())
-		info = LaborPower.Text("MOVE_CAN_GIVE", from:GetName(), check.CanGive or 0)
-		if to then
-			info = info .. "   " .. LaborPower.Text("MOVE_ROOM", to:GetName(), check.Room or 0)
-			if iHover then
-				text = LaborPower.Text("PREVIEW", from:GetName(), to:GetName())
-				warning = check.Why and Locale.ConvertTextKey(check.Why)
-			end
-			if not check.Why and check.Turns and check.Turns >= 0 then
-				local origin = LaborPower.CityName(LaborPower.Departure(check) or g_iFrom)
-				info = info .. "[NEWLINE]" .. LaborPower.Text("DEPART", origin, LaborPower.ArrivalText(check))
-			end
-		elseif HasLaborPowerTravel() then
-			info = info .. "[NEWLINE]" .. LaborPower.Text("HOVER_CITY")
+-- Why a city cannot be on a side
+local function GetWhyNot(side, c)
+	if c.City == g_pair[OTHER[side]] then
+		return "TXT_KEY_LABOR_POWER_WHY_SAME_CITY"
+	elseif side == "From" then
+		return c.GiveWhy
+	end
+	return c.GetWhy
+end
+
+local function CheckTransfer()
+	if g_pair.From or g_pair.To then
+		return LaborPower.GetPlayer():GetLaborPowerTransferCheck(g_pair.From or -1, g_pair.To or -1, g_iCount)
+	end
+	return { Max = 0 }
+end
+
+-- iAfter: its Labor Power when everything has arrived, only for the box
+local function GetTransferText(c, iAfter)
+	local idle = LaborPower.Text("CITY_IDLE", c.Idle)
+	local lines = {
+		LaborPower.Text("CITY_POWER", c.LaborPower, c.Cap),
+		LaborPower.Text("NEXT_JOIN", LaborPower.Text("CITY_WORKING", c.Working), c.Idle > 0 and LaborPower.Idle(idle) or idle),
+	}
+	if c.Travelling > 0 then
+		lines[#lines + 1] = LaborPower.Text("CITY_TRAVELLING", c.Travelling)
+	end
+	if c.Missing > 0 then
+		lines[#lines + 1] = LaborPower.Red(LaborPower.Text("CITY_LOST", c.Missing))
+	end
+	lines[#lines + 1] = LaborPower.Text("CITY_INCOMING", c.Incoming)
+	lines[#lines + 1] = LaborPower.Text("TRANSFER_WAITING", c.Waiting)
+	if iAfter then
+		lines[#lines + 1] = LaborPower.Text("TRANSFER_AFTER", iAfter)
+	end
+	return table.concat(lines, "[NEWLINE]")
+end
+
+-- A click that waited for the core does nothing when the box is closed by then
+local function OnClickInBox(button, f)
+	OnClick(button, function()
+		if g_mode == MODE_TRANSFER then
+			f()
+		end
+	end)
+end
+
+-- The cities for one side: first those that can give or get, with the most idle Labor Power or the most waiting tiles at the top
+local function ShowTransferList(list)
+	g_transferRows:ResetInstances()
+	Controls.TransferList:SetHide(g_list == nil)
+	if g_list == nil then
+		return
+	end
+	local side, number, key = g_list, "Idle", "CITY_IDLE"
+	if side == "To" then
+		number, key = "Waiting", "TRANSFER_WAITING"
+	end
+	table.sort(list, function(a, b)
+		local bA, bB = GetWhyNot(side, a) == nil, GetWhyNot(side, b) == nil
+		if bA ~= bB then return bA end
+		if a[number] ~= b[number] then return a[number] > b[number] end
+		return a.Place < b.Place
+	end)
+	for _, c in ipairs(list) do
+		local row = g_transferRows:GetInstance()
+		local why = GetWhyNot(side, c)
+		row.RowNumber:SetText(LaborPower.Text(key, c[number]))
+		TruncateString(row.RowName, LIST_WIDTH - row.RowNumber:GetSizeX() - 30, LaborPower.CityName(c.City))
+		row.RowButton:SetToolTipString(why and LaborPower.Red(Locale.ConvertTextKey(why)) or GetTransferText(c))
+		Enable(row.RowButton, why == nil)
+		OnClickInBox(row.RowButton, function() ChooseCity(c.City) end)
+	end
+	Controls.TransferListStack:CalculateSize()
+	-- Under the button of its side, not longer than the screen
+	local x, y = Controls.TransferBox:GetOffsetVal()
+	x, y = x + BOX_EDGE + Controls[side .. "Side"]:GetOffsetX() + Controls[side .. "City"]:GetOffsetX(), y + BOX_EDGE + LIST_TOP
+	local iRoom = g_iScreenHeight - y - GAP
+	local iList = Controls.TransferListStack:GetSizeY()
+	SizePanel("TransferList", LIST_WIDTH + SizeScroll("TransferListScroll", iList, iRoom), math.min(iList, iRoom))
+	Controls.TransferList:SetOffsetVal(x, y)
+end
+
+-- bTyping: the player is typing the number and may have emptied the field for it
+local function UpdateTransfer(bTyping)
+	local list, byID = GetTransferCities()
+	-- A city can be lost while the box is open
+	for _, side in ipairs({ "To", "From" }) do
+		if g_pair[side] and byID[g_pair[side]] == nil then
+			g_pair[side], g_side, g_list = nil, side, nil
 		end
 	end
-	ShowStrip(text, info, warning and LaborPower.Red(warning) or "")
-	local bUndo, tip = GetUndo()
-	Enable(Controls.MoveUndo, bUndo)
-	Controls.MoveUndo:SetToolTipString(tip)
+	local check = CheckTransfer()
+	g_iCount = math.max(1, math.min(g_iCount, check.Max))
+	check = CheckTransfer()
+	local iCount = math.min(g_iCount, check.Max)
+
 	Events.ClearHexHighlightStyle(STYLE_SELECTED)
-	if from then
-		Highlight(from:Plot(), LaborPower.COLORS.ORDER, STYLE_SELECTED)
+	local warning = nil
+	local function ShowSide(side, iChange, color)
+		local c = byID[g_pair[side]]
+		Controls[side .. "Frame"]:SetHide(g_side ~= side)
+		Controls[side .. "CityText"]:SetText(c and LaborPower.CityName(c.City) or LaborPower.Text("TRANSFER_CHOOSE"))
+		Controls[side .. "Numbers"]:SetText(c and GetTransferText(c, c.LaborPower + c.Incoming + iChange) or "")
+		if c then
+			local why = GetWhyNot(side, c)
+			warning = warning or why and LaborPower.Text("NAME_WHY", LaborPower.CityName(c.City), Locale.ConvertTextKey(why))
+			Highlight(LaborPower.GetPlayer():GetCityByID(c.City):Plot(), LaborPower.COLORS[color], STYLE_SELECTED)
+		end
 	end
+	ShowSide("From", -iCount, "ORDER")
+	ShowSide("To", iCount, "IDLE")
+
+	local bPair = g_pair.From ~= nil and g_pair.To ~= nil
+	if warning == nil and (check.FromWorking or 0) > 0 then
+		warning = LaborPower.Text("TRANSFER_WORKING", check.FromWorking)
+	end
+	Controls.TransferInfo:SetText(not bPair and LaborPower.Text("TRANSFER_HINT") or LaborPower.Text(check.Turns > 0 and "TRANSFER_ARRIVAL" or "TRANSFER_ARRIVAL_NOW", check.Turns, check.Arrival))
+	Controls.TransferWarning:SetText(LaborPower.Red(warning or ""))
+	Controls.TransferWarning:SetHide(warning == nil)
+
+	local text = Controls.TransferCount:GetText()
+	if text ~= tostring(iCount) and not (bTyping and text == "") then
+		Controls.TransferCount:SetText(tostring(iCount))
+	end
+	Controls.TransferMaxText:SetText(LaborPower.Text("TRANSFER_MAX", check.Max))
+	Enable(Controls.TransferLess, iCount > 1)
+	Enable(Controls.TransferMore, iCount < check.Max)
+	Enable(Controls.TransferMax, iCount < check.Max)
+	Enable(Controls.TransferSend, bPair and check.Why == nil)
+
+	-- The box keeps its height while cities are chosen, so that no button moves away from the mouse
+	local iSide = math.max(BOX_SIDE, Controls.FromNumbers:GetOffsetY() + math.max(Controls.FromNumbers:GetSizeY(), Controls.ToNumbers:GetSizeY()) + 8)
+	for _, name in ipairs({ "From", "To" }) do
+		Controls[name .. "Side"]:SetSizeY(iSide)
+		Controls[name .. "Frame"]:SetSizeY(iSide)
+		Controls[name .. "Fill"]:SetSizeY(iSide - 2)
+	end
+	Controls.TransferSides:SetSizeY(iSide)
+	Controls.TransferStack:CalculateSize()
+	SizePanel("TransferBox", BOX_WIDTH, Controls.TransferStack:GetSizeY() + 2 * BOX_EDGE)
+	Center(Controls.TransferBox, BOX_WIDTH, STRIP_TOP)
+	Controls.TransferBox:SetHide(false)
+	ShowTransferList(list)
 end
 
--- "Berlin: This city keeps at least 1 Labor Power."
-local function GetWhyNotMove(iFrom, iTo)
-	local player = LaborPower.GetPlayer()
-	local why = player:GetLaborPowerTransferCheck(iFrom, iTo).Why
-	local id = iFrom
-	if iTo ~= -1 and why and not player:GetLaborPowerTransferCheck(iFrom, -1).Why then
-		id = iTo
-	end
-	return why and LaborPower.Text("NAME_WHY", LaborPower.CityName(id), Locale.ConvertTextKey(why))
-end
-
-function ClickCity(iCity)
-	g_why = nil
-	if g_iFrom == nil then
-		g_why = GetWhyNotMove(iCity, -1)
-		if g_why == nil then
-			g_iFrom = iCity
-		end
-	elseif g_iFrom == iCity then
-		g_iFrom, g_iTo = nil, nil
-	else
-		g_why = GetWhyNotMove(g_iFrom, iCity)
-		if g_why == nil then
-			g_iTo = iCity
-			Send("LaborPowerTransfer", g_iFrom, iCity)
-			return
-		end
+-- The highlight stays on a city that cannot give or get, for another choice
+function ChooseCity(iCity)
+	local _, byID = GetTransferCities()
+	g_pair[g_side] = iCity
+	g_list = nil
+	if byID[iCity] and GetWhyNot(g_side, byID[iCity]) == nil then
+		g_side = OTHER[g_side]
 	end
 	Refresh()
+end
+
+local function SwapCities()
+	g_pair.From, g_pair.To = g_pair.To, g_pair.From
+	g_side, g_list = OTHER[g_side], nil
+	UpdateTransfer()
+end
+
+-- The box stays open for the next city that gets some
+local function SendTransfer()
+	if g_pair.From and g_pair.To and CheckTransfer().Why == nil then
+		Send("LaborPowerTransfer", g_pair.From, g_pair.To, g_iCount)
+		g_pair.To, g_side, g_list = nil, "To", nil
+	end
 end
 
 -------------------------------------------------
@@ -991,8 +1097,10 @@ function SetMode(mode)
 	ShowMenu(nil)
 	g_mode = mode
 	g_points, g_preview = {}, nil
-	g_iFrom, g_iTo, g_why = nil, nil, nil
+	g_pair, g_side, g_iCount, g_list = { From = g_iCity }, g_iCity and "To" or "From", 1, nil
 	Controls.Strip:SetHide(true)
+	Controls.TransferBox:SetHide(true)
+	Controls.TransferList:SetHide(true)
 	Refresh()
 end
 
@@ -1014,36 +1122,31 @@ local function OnClickPlot(plot)
 	if not g_bOpen or plot == nil then
 		return
 	end
-	local city = plot:GetPlotCity()
-	local bOwnCity = city ~= nil and city:GetOwner() == Game.GetActivePlayer()
 	if g_mode == MODE_ROAD then
 		ClickRoad(plot)
-	elseif g_mode == MODE_MOVE then
-		if bOwnCity then
-			ClickCity(city:GetID())
-		else
-			g_why = LaborPower.Text("MOVE_NO_CITY")
-			UpdateMove()
-		end
-	else
-		-- The list follows the click: the city of the tile, or all cities
-		local tile = LaborPower.GetPlayer():GetLaborPowerTile(plot:GetX(), plot:GetY())
-		local iCity = bOwnCity and city:GetID() or plot:GetOwner() == Game.GetActivePlayer() and tile and tile.City or nil
-		if iCity ~= g_iCity then
-			SelectCity(iCity)
-			UpdateSide()
-		end
-		ShowMenu(not bOwnCity and plot or nil, false, tile)
+		return
 	end
+	local city = plot:GetPlotCity()
+	local bOwnCity = city ~= nil and city:GetOwner() == Game.GetActivePlayer()
+	local tile = LaborPower.GetPlayer():GetLaborPowerTile(plot:GetX(), plot:GetY())
+	-- The city of the tile, none outside of the player's land
+	local iCity = bOwnCity and city:GetID() or plot:GetOwner() == Game.GetActivePlayer() and tile and tile.City or nil
+	if g_mode == MODE_TRANSFER then
+		if iCity then
+			ChooseCity(iCity)
+		end
+		return
+	end
+	-- The list follows the click: this city, or all cities
+	if iCity ~= g_iCity then
+		SelectCity(iCity)
+		UpdateSide()
+	end
+	ShowMenu(not bOwnCity and plot or nil, false, tile)
 end
 
 local function OnMouseOverHex()
-	if g_bOpen and g_mode == MODE_MOVE and g_iFrom and g_iOrders == 0 then
-		local plot = GetPlotUnderMouse()
-		local city = plot and plot:GetPlotCity()
-		local id = city and city:GetOwner() == Game.GetActivePlayer() and city:GetID() or nil
-		if id ~= g_hoverCity then UpdateMove(id) end
-	elseif g_bOpen and g_mode == MODE_ROAD and #g_points > 0 and g_iOrders == 0 then
+	if g_bOpen and g_mode == MODE_ROAD and #g_points > 0 and g_iOrders == 0 then
 		local plot = GetPlotUnderMouse()
 		PreviewRoad(plot and not plot:IsWater() and plot or nil)
 		UpdateRoad()
@@ -1057,12 +1160,12 @@ function Refresh()
 	UpdateSide()
 	UpdateHeader()
 	DrawRoads()
-	DrawMoves()
+	DrawTransfers()
 	if g_mode == MODE_ROAD then
 		PreviewRoad()
 		UpdateRoad()
-	elseif g_mode == MODE_MOVE then
-		UpdateMove()
+	elseif g_mode == MODE_TRANSFER then
+		UpdateTransfer()
 	elseif g_plot then
 		ShowMenu(g_plot, true)
 	end
@@ -1090,7 +1193,7 @@ local function Close()
 	ShowMenu(nil)
 	DrawLand(nil)
 	DrawRoads()
-	DrawMoves()
+	DrawTransfers()
 	Controls.Works:SetHide(true)
 	LuaEvents.LaborPowerView(false)
 	if UI.GetInterfaceMode() == INTERFACEMODE_LABOR_POWER then
@@ -1102,9 +1205,9 @@ end
 local function Back()
 	if g_mode == MODE_ROAD and #g_points > 0 then
 		UndoPoint()
-	elseif g_mode == MODE_MOVE and g_iFrom then
-		g_iFrom, g_iTo, g_why = nil, nil, nil
-		Refresh()
+	elseif g_list then
+		g_list = nil
+		UpdateTransfer()
 	elseif g_mode then
 		SetMode(nil)
 	elseif g_plot then
@@ -1149,15 +1252,9 @@ OnClick(Controls.CancelAllButton, function()
 end)
 OnClick(Controls.CloseButton, Close)
 OnClick(Controls.BackButton, function() ShowMenu(nil) SelectCity(nil) Refresh() end)
-OnClick(Controls.LockButton, function()
-	Send("LaborPowerLock", g_iCity, not LaborPower.GetPlayer():GetLaborPowerCity(g_iCity).Locked)
-end)
-OnClick(Controls.FirstButton, function()
-	Send("LaborPowerPriority", g_iCity, not LaborPower.GetPlayer():GetLaborPowerCity(g_iCity).Priority)
-end)
 OnClick(Controls.SuggestButton, Suggest)
 OnClick(Controls.RoadButton, function() SetMode(g_mode ~= MODE_ROAD and MODE_ROAD or nil) end)
-OnClick(Controls.MoveButton, function() SetMode(g_mode ~= MODE_MOVE and MODE_MOVE or nil) end)
+OnClick(Controls.TransferButton, function() SetMode(g_mode ~= MODE_TRANSFER and MODE_TRANSFER or nil) end)
 OnClick(Controls.AutomationButton, function()
 	ShowMenu(nil)
 	LuaEvents.LaborPowerAutomation()
@@ -1182,11 +1279,38 @@ for _, button in ipairs({ Controls.RoadBuild, Controls.RoadLater }) do
 end
 OnClick(Controls.RoadUndo, UndoPoint)
 OnClick(Controls.RoadCancel, function() SetMode(nil) end)
-OnClick(Controls.MoveUndo, function()
-	g_why = nil
-	Send("LaborPowerUndoTransfer", -1)
+for _, side in ipairs({ "From", "To" }) do
+	OnClickInBox(Controls[side .. "Head"], function()
+		g_side, g_list = side, nil
+		UpdateTransfer()
+	end)
+	OnClickInBox(Controls[side .. "City"], function()
+		g_side, g_list = side, g_list ~= side and side or nil
+		UpdateTransfer()
+	end)
+end
+-- UpdateTransfer keeps the number between 1 and the most that can go
+for name, GetCount in pairs({
+	TransferLess = function() return g_iCount - 1 end,
+	TransferMore = function() return g_iCount + 1 end,
+	TransferMax = function() return CheckTransfer().Max end,
+}) do
+	OnClickInBox(Controls[name], function()
+		g_iCount = GetCount()
+		UpdateTransfer()
+	end)
+end
+Controls.TransferCount:RegisterCallback(function()
+	ClickInView(function()
+		if g_mode == MODE_TRANSFER then
+			g_iCount = tonumber(Controls.TransferCount:GetText():match("^%d+$")) or 1
+			UpdateTransfer(true)
+		end
+	end)
 end)
-OnClick(Controls.MoveDone, function() SetMode(nil) end)
+OnClickInBox(Controls.TransferSwap, SwapCities)
+OnClickInBox(Controls.TransferSend, SendTransfer)
+OnClickInBox(Controls.TransferDone, function() SetMode(nil) end)
 
 ContextPtr:SetInputHandler(function(uiMsg, wParam)
 	if uiMsg == KeyEvents.KeyDown then

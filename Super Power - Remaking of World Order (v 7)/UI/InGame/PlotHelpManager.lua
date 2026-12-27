@@ -141,9 +141,9 @@ function Level1Tip()
 			end
 		end
 
-		-- The unit estimate cannot see city laborers or their travel time.
+		-- The unit estimate cannot see Labor Power.
 		local labor = {};
-		if HasLaborPowerTravel() then
+		if IsLaborPower() then
 			LuaEvents.LaborPowerPlotTip(plot:GetPlotIndex(), labor);
 			if labor.tip then
 				TextString = TextString .. (bFirstEntry and "" or "[NEWLINE]") .. labor.tip;
