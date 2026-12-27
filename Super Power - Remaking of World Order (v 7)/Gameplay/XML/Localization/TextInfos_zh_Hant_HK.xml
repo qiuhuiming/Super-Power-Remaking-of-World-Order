@@ -5309,6 +5309,10 @@
 			<Text>一批移民[ICON_TEAM_4]遷居我國！</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_DEPORTEE"><Text>徙民</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>亞述特色單位，取代移民。在非自建城市訓練時，生產成本減半，額外消耗1人口，建城或安置時額外提供1人口。採用「移民安置」政策後，在非自建城市訓練共消耗4人口。</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_PEDIA"><Text>新亞述帝國將被征服地區的居民強制遷往各地。亞述納西爾帕二世擴建卡爾胡時，曾將來自多個地區的居民遷入新都。</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_MARKER"><Text>來自非自建城市。已額外攜帶1人口。</Text></Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_SETTLER">
 			<Text>建立新城市或者加入你的其他城市。[NEWLINE][NEWLINE]移民無法用金幣購買，組建此單位會消耗本城[ICON_CITIZEN]人口，在此期間，城市[ICON_FOOD]人口增長不會暫停。[NEWLINE][NEWLINE]移民如果在友方地域之外停留會逐漸[COLOR_NEGATIVE_TEXT]流失[ENDCOLOR]。[NEWLINE][NEWLINE]如果移民被敵方單位攻擊，將會直接被殺死！</Text>
 		</Replace>

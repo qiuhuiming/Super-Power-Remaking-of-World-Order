@@ -1865,6 +1865,10 @@
 		
 
 
+		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_DEPORTEE"><Text>Deportees</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>Assyrian Settler replacement. Training in a city founded by another player costs half the Production and consumes one additional citizen (four total with Resettlement). This citizen joins the city founded or settled by the unit.</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_PEDIA"><Text>The Neo-Assyrian Empire forcibly resettled people from conquered territories. Ashurnasirpal II settled people from several regions in his capital at Kalhu.</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_MARKER"><Text>Carries one additional citizen from a city founded by another player.</Text></Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_SETTLER">
 			<Text>Founds new Cities or join your existing Cities.[NEWLINE][NEWLINE]Settlers cannot be purchased and training it will consume one [ICON_CITIZEN] Citizen in the current city, but [ICON_FOOD] Growth of the City will NOT stop. [NEWLINE][NEWLINE]Settler takes [COLOR_NEGATIVE_TEXT]damage[ENDCOLOR] if ends turn in outside friendly territory. [NEWLINE][NEWLINE]If a Settler is captured by enemy combat units, it will be KILLED.</Text>
 		</Replace>
