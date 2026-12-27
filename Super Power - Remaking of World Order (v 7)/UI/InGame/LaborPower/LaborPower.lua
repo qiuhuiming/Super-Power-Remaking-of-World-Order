@@ -755,8 +755,9 @@ local function PlaceMenu(iHeight)
 	Controls.TileMenu:SetOffsetVal(x, y)
 end
 
-function ShowMenu(plot, bStay)
-	local tile = plot and LaborPower.GetPlayer():GetLaborPowerTile(plot:GetX(), plot:GetY())
+-- tile: what the core says of the plot, if it was just asked
+function ShowMenu(plot, bStay, tile)
+	tile = tile or plot and LaborPower.GetPlayer():GetLaborPowerTile(plot:GetX(), plot:GetY())
 	g_plot = plot
 	Controls.TileMenu:SetHide(plot == nil)
 	Events.ClearHexHighlightStyle(STYLE_SELECTED)
@@ -768,7 +769,7 @@ function ShowMenu(plot, bStay)
 	g_choices:ResetInstances()
 	g_actions:ResetInstances()
 	Controls.TileTitle:SetText(LaborPower.GetPlotName(plot))
-	Controls.TileCity:SetText(not plot:IsCity() and LaborPower.GetPlace(plot) or "")
+	Controls.TileCity:SetText(not plot:IsCity() and LaborPower.GetPlace(plot, tile.City or false) or "")
 	local info = not plot:IsCity() and AddBuilds(plot, tile) or nil
 	if info == nil and #tile.Available == 0 and not plot:IsCity() then
 		info = LaborPower.Text("ORDER_WAITS")
@@ -1044,7 +1045,7 @@ local function OnClickPlot(plot)
 			SelectCity(iCity)
 			UpdateSide()
 		end
-		ShowMenu(not bOwnCity and plot or nil)
+		ShowMenu(not bOwnCity and plot or nil, false, tile)
 	end
 end
 

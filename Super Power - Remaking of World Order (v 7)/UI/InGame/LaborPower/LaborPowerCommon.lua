@@ -114,21 +114,25 @@ function LaborPower.SetPips(row, iWorking, iComing, color)
 	row.Pips:ReprocessAnchoring()
 end
 
--- The city that works a tile, or the owner of foreign land
-function LaborPower.GetPlace(plot)
+-- The city that works a tile, or the owner of foreign land. iCity: the city if the core has told it already, false if it has none.
+-- Asking for the tile is slow, it also looks for all who could come to it
+function LaborPower.GetPlace(plot, iCity)
 	local player = LaborPower.GetPlayer()
 	local owner = Players[plot:GetOwner()]
 	if owner ~= nil and owner ~= player then
 		return owner:GetCivilizationShortDescription()
 	end
-	local tile = owner and player:GetLaborPowerTile(plot:GetX(), plot:GetY())
-	local city = tile and tile.City and player:GetCityByID(tile.City)
+	if owner and iCity == nil then
+		local tile = player:GetLaborPowerTile(plot:GetX(), plot:GetY())
+		iCity = tile and tile.City
+	end
+	local city = owner and iCity and player:GetCityByID(iCity)
 	return city and city:GetName()
 end
 
 -- "Farm, Newtown"
-function LaborPower.AddPlace(name, plot)
-	local place = LaborPower.GetPlace(plot)
+function LaborPower.AddPlace(name, plot, iCity)
+	local place = LaborPower.GetPlace(plot, iCity)
 	return place and LaborPower.Text("NAME_AT", name, place) or name
 end
 

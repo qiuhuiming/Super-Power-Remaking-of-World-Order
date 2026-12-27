@@ -41,7 +41,7 @@ local function CollectSigns()
 	end
 	local function AddOrder(order)
 		local plot = Map.GetPlot(order.X, order.Y)
-		local name = LaborPower.AddPlace(LaborPower.GetWorkName(order.Build, plot), plot)
+		local name = LaborPower.AddPlace(LaborPower.GetWorkName(order.Build, plot), plot, order.City or false)
 		if order.Stopped then
 			AddStopped(order.X, order.Y, order.Build, name, order.Stopped)
 		elseif order.Finish and order.Finish >= 0 then
@@ -203,7 +203,7 @@ local function CompleteNews(news)
 			return false
 		end
 		SetTold(player:GetID(), key)
-		news.name = news.road >= 0 and LaborPower.GetRoadName(found) or LaborPower.AddPlace(LaborPower.GetWorkName(found.Build, plot), plot)
+		news.name = news.road >= 0 and LaborPower.GetRoadName(found) or LaborPower.AddPlace(LaborPower.GetWorkName(found.Build, plot), plot, found.City or false)
 		news.more = Locale.ConvertTextKey(found.Stopped)
 	elseif news.kind == "ROAD_FINISHED" then
 		local city = LaborPower.GetCityNear(news.x, news.y)
