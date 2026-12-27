@@ -15909,7 +15909,7 @@
 			<Text>需要開啟自主政策樹。地塊設施建造速度+50%。所有平民單位+1[ICON_MOVES]移動力。[NEWLINE][NEWLINE]研究考古學後+2[ICON_TOURISM]旅遊業績產出。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_CITIZENSHIP_HELP_LABOR_POWER">
-			<Text>[COLOR_POSITIVE_TEXT]公民製度[ENDCOLOR]
+			<Text>[COLOR_POSITIVE_TEXT]公民制度[ENDCOLOR]
 				[NEWLINE][ICON_BULLET]新城市的勞動力在前15回合內工作速度翻倍。
 				[NEWLINE][ICON_BULLET]每座城市+2[ICON_RES_MANPOWER]人力。
 				[NEWLINE][ICON_BULLET]已有城市和新建城市獲得一次性的25點[ICON_PRODUCTION]產能（標準速度下）。
@@ -16065,7 +16065,7 @@
 			<Text>SP：沒有工人的遊戲</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_SUMMARY">
-			<Text>啟用「SP-勞動力」後，任何一方都沒有工人單位。工人無法訓練、購買或獲得，開局時也不會出現。[NEWLINE][NEWLINE][ICON_BULLET]非正規軍、羅馬軍團、考古學家和偉人仍可建造原本能建造的項目。[NEWLINE][ICON_BULLET]非正規軍不能再轉為工人。[NEWLINE][ICON_BULLET]原本會贈送工人的遠古遺跡和城邦，改為立即完成離得最近的你方城市的一處待辦工程。沒有待辦工程時，不會提供這項獎勵。[NEWLINE][ICON_BULLET]大金字塔和公民制度不再贈送工人，改為加快施工，詳見「SP：勞動力加成」。[NEWLINE][ICON_BULLET]印加可在工程介面的地塊菜單中鏟除丘陵上的[ICON_RES_SHEEP]羊。[NEWLINE][NEWLINE][COLOR_YELLOW]電腦玩家和城邦[ENDCOLOR][NEWLINE]它們使用勞動力的規則與你相同。[NEWLINE][ICON_BULLET]有工程等待時，電腦玩家會訓練勞動力。城邦不會訓練，其首都最初只有1點。[NEWLINE][ICON_BULLET]有工程等待時，電腦玩家會訓練勞動力。城邦不會訓練，其首都最初只有1點。[NEWLINE][ICON_BULLET]電腦玩家保留難度所給予的工人速度加成的五分之一：「彈丸之地」+40%，「地區勢力」+60%，「超級大國」+100%。[NEWLINE][ICON_BULLET]它們會自行規劃道路。[NEWLINE][ICON_BULLET]你進入新時代時，它們不再免費獲得資源設施。[NEWLINE][ICON_BULLET]沒有其他工程的城邦還會將叢林改為農場。[NEWLINE][ICON_BULLET]蠻族沒有勞動力。</Text>
+			<Text>啟用「SP-勞動力」後，任何一方都沒有工人單位。工人無法訓練、購買或獲得，開局時也不會出現。[NEWLINE][NEWLINE][ICON_BULLET]非正規軍、羅馬軍團、考古學家和偉人仍可建造原本能建造的項目。[NEWLINE][ICON_BULLET]非正規軍不能再轉為工人。[NEWLINE][ICON_BULLET]原本會贈送工人的遠古遺跡和城邦，改為立即完成離得最近的你方城市的一處待辦工程。沒有待辦工程時，不會提供這項獎勵。[NEWLINE][ICON_BULLET]大金字塔和公民制度不再贈送工人，改為加快施工，詳見「SP：勞動力加成」。[NEWLINE][ICON_BULLET]印加可在工程介面的地塊菜單中鏟除丘陵上的[ICON_RES_SHEEP]羊。[NEWLINE][NEWLINE][COLOR_YELLOW]電腦玩家和城邦[ENDCOLOR][NEWLINE]它們使用勞動力的規則與你相同。[NEWLINE][ICON_BULLET]有工程等待時，電腦玩家會訓練勞動力。城邦不會訓練，其首都最初只有1點。[NEWLINE][ICON_BULLET]電腦玩家保留難度所給予的工人速度加成的五分之一：「彈丸之地」+40%，「地區勢力」+60%，「超級大國」+100%。[NEWLINE][ICON_BULLET]它們會自行規劃道路。[NEWLINE][ICON_BULLET]你進入新時代時，它們不再免費獲得資源設施。[NEWLINE][ICON_BULLET]沒有其他工程的城邦還會將叢林改為農場。[NEWLINE][ICON_BULLET]蠻族沒有勞動力。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_ADVISOR_QUESTION">
 			<Text>啟用「SP-勞動力」後，工人由什麼取代？</Text>

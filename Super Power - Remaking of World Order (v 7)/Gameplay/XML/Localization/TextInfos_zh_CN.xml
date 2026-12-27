@@ -16250,7 +16250,7 @@
 			<Text>SP：没有工人的游戏</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_SUMMARY">
-			<Text>启用“SP-劳动力”后，任何一方都没有工人单位。工人无法训练、购买或获得，开局时也不会出现。[NEWLINE][NEWLINE][ICON_BULLET]非正规军、罗马军团、考古学家和伟人仍可建造原本能建造的项目。[NEWLINE][ICON_BULLET]非正规军不能再转为工人。[NEWLINE][ICON_BULLET]原本会赠送工人的远古遗迹和城邦，改为立即完成离得最近的你方城市的一处待办工程。没有待办工程时，不会提供这项奖励。[NEWLINE][ICON_BULLET]大金字塔和公民制度不再赠送工人，改为加快施工，详见“SP：劳动力加成”。[NEWLINE][ICON_BULLET]印加可在工程界面的地块菜单中铲除丘陵上的[ICON_RES_SHEEP]羊。[NEWLINE][NEWLINE][COLOR_YELLOW]电脑玩家和城邦[ENDCOLOR][NEWLINE]它们使用劳动力的规则与你相同。[NEWLINE][ICON_BULLET]有工程等待时，电脑玩家会训练劳动力。城邦不会训练，其首都最初只有1点。[NEWLINE][ICON_BULLET]有工程等待时，电脑玩家会训练劳动力。城邦不会训练，其首都最初只有1点。[NEWLINE][ICON_BULLET]电脑玩家保留难度所给予的工人速度加成的五分之一：“弹丸之地”+40%，“地区势力”+60%，“超级大国”+100%。[NEWLINE][ICON_BULLET]它们会自行规划道路。[NEWLINE][ICON_BULLET]你进入新时代时，它们不再免费获得资源设施。[NEWLINE][ICON_BULLET]没有其他工程的城邦还会将丛林改为农场。[NEWLINE][ICON_BULLET]蛮族没有劳动力。</Text>
+			<Text>启用“SP-劳动力”后，任何一方都没有工人单位。工人无法训练、购买或获得，开局时也不会出现。[NEWLINE][NEWLINE][ICON_BULLET]非正规军、罗马军团、考古学家和伟人仍可建造原本能建造的项目。[NEWLINE][ICON_BULLET]非正规军不能再转为工人。[NEWLINE][ICON_BULLET]原本会赠送工人的远古遗迹和城邦，改为立即完成离得最近的你方城市的一处待办工程。没有待办工程时，不会提供这项奖励。[NEWLINE][ICON_BULLET]大金字塔和公民制度不再赠送工人，改为加快施工，详见“SP：劳动力加成”。[NEWLINE][ICON_BULLET]印加可在工程界面的地块菜单中铲除丘陵上的[ICON_RES_SHEEP]羊。[NEWLINE][NEWLINE][COLOR_YELLOW]电脑玩家和城邦[ENDCOLOR][NEWLINE]它们使用劳动力的规则与你相同。[NEWLINE][ICON_BULLET]有工程等待时，电脑玩家会训练劳动力。城邦不会训练，其首都最初只有1点。[NEWLINE][ICON_BULLET]电脑玩家保留难度所给予的工人速度加成的五分之一：“弹丸之地”+40%，“地区势力”+60%，“超级大国”+100%。[NEWLINE][ICON_BULLET]它们会自行规划道路。[NEWLINE][ICON_BULLET]你进入新时代时，它们不再免费获得资源设施。[NEWLINE][ICON_BULLET]没有其他工程的城邦还会将丛林改为农场。[NEWLINE][ICON_BULLET]蛮族没有劳动力。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_NO_WORKERS_ADVISOR_QUESTION">
 			<Text>启用“SP-劳动力”后，工人由什么取代？</Text>
