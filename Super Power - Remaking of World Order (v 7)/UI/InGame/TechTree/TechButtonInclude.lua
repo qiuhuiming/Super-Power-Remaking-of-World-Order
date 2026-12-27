@@ -524,7 +524,9 @@ function AddSmallButtonsToTechButton( thisTechButtonInstance, tech, maxSmallButt
 		local promotion = GameInfo.UnitPromotions[row.PromotionType];
 		local buttonName = "B"..tostring(buttonNum);
 		local thisButton = thisTechButtonInstance[buttonName];
-		if thisButton and promotion ~= nil then
+		if IsUnusedWorkerPromotion(row.PromotionType) then
+			-- no icon
+		elseif thisButton and promotion ~= nil then
 			IconHookup( promotion.PortraitIndex, textureSize, promotion.IconAtlas, thisButton );
 			thisButton:SetHide( false );
 			thisButton:SetToolTipString( Locale.ConvertTextKey("TXT_KEY_FREE_PROMOTION_FROM_TECH", promotion.Description, promotion.Help) );

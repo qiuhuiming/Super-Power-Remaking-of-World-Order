@@ -369,7 +369,7 @@ function GetBaseHelpTextForTech( iTechID )
 	
 	for row in GameInfo.Technology_FreePromotions(condition) do
 		local promotion = GameInfo.UnitPromotions[row.PromotionType];
-		if promotion then
+		if promotion and not IsUnusedWorkerPromotion(row.PromotionType) then
 			if numAbilities > 0 then
 				abilitiesString = abilitiesString .. "[NEWLINE] [ICON_BULLET] ";
 			end

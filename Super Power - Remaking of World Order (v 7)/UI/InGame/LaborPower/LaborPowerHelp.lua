@@ -21,6 +21,25 @@ function GetLaborPowerHelpKey(key)
 	return other and Locale.HasTextKey(other) and other or key
 end
 
+-- With Labor Power nobody has the units of these promotions, so technologies do not show them
+function IsUnusedWorkerPromotion(type)
+	if not IsLaborPower() then
+		return false
+	end
+	for _ in GameInfo.UnitPromotions_UnitCombats{ PromotionType = type } do
+		return false
+	end
+	local bWorker = false
+	for row in GameInfo.UnitPromotions_CivilianUnitType{ PromotionType = type } do
+		local unit = GameInfo.Units[row.UnitType]
+		if unit and unit.Class ~= "UNITCLASS_WORKER" then
+			return false
+		end
+		bWorker = true
+	end
+	return bWorker
+end
+
 -------------------------------------------------
 -- LaborPower_Bonuses: every row gets its line in the help of its technology, policy, building or trait
 -------------------------------------------------
