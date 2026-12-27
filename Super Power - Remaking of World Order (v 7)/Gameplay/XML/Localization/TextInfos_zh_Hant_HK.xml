@@ -15344,6 +15344,9 @@
 		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_SEA">
 			<Text>研究漁業後，勞動力才能在海上施工。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NEXT_DOOR">
+			<Text>相鄰地塊上的同類工程還沒完工，要先等它完成。</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NOT_OWN_LAND">
 			<Text>此項只能在你的領土內建造。</Text>
 		</Row>
@@ -15540,7 +15543,7 @@
 			<Text>排在命令、優先城市和市民工作的地塊之後修建。你隨時可以在道路列表中將其上移。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_AUTOMATION_TT">
-			<Text>立即開發你所有未改良的資源，並修復所有被劫掠的設施。可隨時再次使用。</Text>
+			<Text>立即開發你所有未改良的資源，並修復所有被劫掠的設施。空海域等其餘地塊由勞動力施工。可隨時再次使用。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_HEADER">
 			<Text>勞動力：{1}</Text>
@@ -15927,7 +15930,7 @@
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_TECH_AUTOMATION_T_HELP_LABOR_POWER">
-			<Text>研究自動化科技後，工程介面（J）中會出現「自動化」按鈕，可隨時立即開發你所有未改良的資源，並修復所有被劫掠的設施。[NEWLINE][NEWLINE]它不會清除核輻射，也不會修建道路。</Text>
+			<Text>研究自動化科技後，工程介面（J）中會出現「自動化」按鈕，可隨時立即開發你所有未改良的資源，並修復所有被劫掠的設施。[NEWLINE][NEWLINE]其餘地塊，包括沒有資源的海域，都留給勞動力。它不會清除核輻射，也不會修建道路。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SP_TECH_AUTOMATION_T_HELP_SHORT_LABOR_POWER">
 			<Text>工程介面（J）中的按鈕可立即開發所有未改良的資源，並修復所有被劫掠的設施（不清除核輻射）</Text>
@@ -16020,7 +16023,7 @@
 			<Text>SP：自動施工</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_SUMMARY">
-			<Text>勞動力按以下順序施工：[NEWLINE][ICON_BULLET]你的命令和規劃的道路[NEWLINE][ICON_BULLET]優先城市[NEWLINE][ICON_BULLET]傀儡城市和被佔領城市中的修復工程、奢侈資源和戰略資源[NEWLINE][ICON_BULLET]你在城市介面中鎖定的地塊[NEWLINE][ICON_BULLET]其他由[ICON_CITIZEN]市民工作的地塊[NEWLINE][ICON_BULLET]選擇「稍後修建」的道路[NEWLINE][ICON_BULLET]其他奢侈資源和戰略資源[NEWLINE][ICON_BULLET]城市可以利用的其餘地塊[NEWLINE][NEWLINE]每一類工程中，先修復，再繼續已經開工的項目。[NEWLINE][NEWLINE][COLOR_YELLOW]建造內容[ENDCOLOR][NEWLINE][ICON_BULLET]資源地塊：建造開發該資源所需的設施。尚未掌握所需科技時，該地塊會等待。[NEWLINE][ICON_BULLET]森林：鋸木場。叢林：貿易站。丘陵：礦井。[NEWLINE][ICON_BULLET]平地：農場。無法建造農場時，改建貿易站。[NEWLINE][ICON_BULLET]海上：研究漁業後，只開發資源。[NEWLINE][ICON_BULLET]此外還會清除核輻射。[NEWLINE][NEWLINE][COLOR_YELLOW]特色設施[ENDCOLOR][NEWLINE]勞動力先開發資源，再選本文明可建的常規特色設施，最後按地形施工。解鎖前照常施工，解鎖後可將勞動力自動建成的農場、礦井、鋸木場和貿易站改為特色設施。這些設施下方出現戰略資源時，會改建為能開發該資源的設施。你下令建成的設施、來源不明的設施和換主後留下的設施都會保留。[NEWLINE]只有開發資源時才會清除森林或叢林。創造資源和在山脈上施工仍需你下令。電腦玩家只在部分地塊選擇某些特色設施，也可自動進行咖啡種植和野獸馴養。每局遊戲中，同一地塊的每種特色工程只判定一次，推進回合或讀檔都不會改變判定結果。[NEWLINE][NEWLINE]如果想保護某個地塊，可在工程介面點擊它，並選擇「此地塊保持原樣」。此後沒有你的命令，勞動力不會在那裡建造或修復任何設施。</Text>
+			<Text>勞動力按以下順序施工：[NEWLINE][ICON_BULLET]你的命令和規劃的道路[NEWLINE][ICON_BULLET]優先城市[NEWLINE][ICON_BULLET]傀儡城市和被佔領城市中的修復工程、奢侈資源和戰略資源[NEWLINE][ICON_BULLET]你在城市介面中鎖定的地塊[NEWLINE][ICON_BULLET]其他由[ICON_CITIZEN]市民工作的地塊[NEWLINE][ICON_BULLET]選擇「稍後修建」的道路[NEWLINE][ICON_BULLET]其他奢侈資源和戰略資源[NEWLINE][ICON_BULLET]城市可以利用的其餘陸地地塊和加成資源[NEWLINE][ICON_BULLET]沒有資源的海域[NEWLINE][NEWLINE]每一類工程中，先修復，再繼續已經開工的項目。[NEWLINE][NEWLINE][COLOR_YELLOW]建造內容[ENDCOLOR][NEWLINE][ICON_BULLET]資源地塊：建造開發該資源所需的設施。尚未掌握所需科技時，該地塊會等待。[NEWLINE][ICON_BULLET]森林：鋸木場。叢林：貿易站。丘陵：礦井。[NEWLINE][ICON_BULLET]平地：農場。無法建造農場時，改建貿易站。[NEWLINE][ICON_BULLET]海上：研究漁業後開發資源。沒有資源的海域，研究光學後在海濱養魚，研究電報後在大洋鑽探天然氣。[NEWLINE][ICON_BULLET]此外還會清除核輻射。[NEWLINE][NEWLINE][COLOR_YELLOW]沒有資源的海域[ENDCOLOR][NEWLINE]只有本城空閒的勞動力才會去施工。其他城市不會為此派人，前來支援的勞動力也不會為此留下。本城有了其他工程，或者別的城市需要支援時，勞動力會先去那裡。已有進度會保留，以後接著施工。你在海上下達的命令不會讓位。[NEWLINE]相鄰地塊上的養魚工程還沒完工時，不能開始養魚，你下令也一樣。鑽探天然氣也是如此。已經建成的設施不受影響，有資源的地塊也不受影響。[NEWLINE][NEWLINE][COLOR_YELLOW]特色設施[ENDCOLOR][NEWLINE]勞動力先開發資源，再選本文明可建的常規特色設施，最後按地形施工。解鎖前照常施工，解鎖後可將勞動力自動建成的農場、礦井、鋸木場和貿易站改為特色設施。這些設施或勞動力自動建成的海上設施下方出現戰略資源時，會改建為能開發該資源的設施。你下令建成的設施、來源不明的設施和換主後留下的設施都會保留。[NEWLINE]只有開發資源時才會清除森林或叢林。創造資源和在山脈上施工仍需你下令。電腦玩家只在部分地塊選擇某些特色設施，也可自動進行咖啡種植和野獸馴養。每局遊戲中，同一地塊的每種特色工程只判定一次，推進回合或讀檔都不會改變判定結果。[NEWLINE][NEWLINE]如果想保護某個地塊，可在工程介面點擊它，並選擇「此地塊保持原樣」。此後沒有你的命令，勞動力不會在那裡建造或修復任何設施。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_AUTOMATIC_ADVISOR_QUESTION">
 			<Text>勞動力會自行建造什麼？</Text>
@@ -16056,7 +16059,7 @@
 			<Text>SP：勞動力加成</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_BONUSES_SUMMARY">
-			<Text>所有提高地塊設施建造速度的效果，都會加快勞動力施工：[NEWLINE][ICON_BULLET]各+25%：鐵器、文官制度、蒸汽機、高級工程學、自主政策[NEWLINE][ICON_BULLET]+50%：大金字塔，其中一半取代原本贈送的工人[NEWLINE][ICON_BULLET]+25%：奧斯曼[NEWLINE][NEWLINE]以上加成相加。以下加成再與其結果相乘：[NEWLINE][ICON_BULLET]巴西：+25%，取代巴西勞工單位[NEWLINE][ICON_BULLET]五年計畫：礦井、採石場、鋸木場、油井、海上平台和捕撈船+100%[NEWLINE][ICON_BULLET]海事基礎設施：海上工程+50%，與五年計畫相加[NEWLINE][ICON_BULLET]公民制度：建立或佔領城市後的15回合內，該城周邊的工程+100%，取代原本贈送的工人[NEWLINE][NEWLINE][COLOR_YELLOW]其他效果[ENDCOLOR][NEWLINE][ICON_BULLET]漁業：勞動力可以在海上施工。[NEWLINE][ICON_BULLET]海事政策：沿海城市即使未與[ICON_CAPITAL]首都相連，也能共享勞動力。[NEWLINE][ICON_BULLET]自動化：工程介面中會出現按鈕，可立即開發你所有未改良的資源，並修復所有被劫掠的設施，但不會清除核輻射或修建道路。</Text>
+			<Text>所有提高地塊設施建造速度的效果，都會加快勞動力施工：[NEWLINE][ICON_BULLET]各+25%：鐵器、文官制度、蒸汽機、高級工程學、自主政策[NEWLINE][ICON_BULLET]+50%：大金字塔，其中一半取代原本贈送的工人[NEWLINE][ICON_BULLET]+25%：奧斯曼[NEWLINE][NEWLINE]以上加成相加。以下加成再與其結果相乘：[NEWLINE][ICON_BULLET]巴西：+25%，取代巴西勞工單位[NEWLINE][ICON_BULLET]五年計畫：礦井、採石場、鋸木場、油井、海上平台和捕撈船+100%[NEWLINE][ICON_BULLET]海事基礎設施：海上工程+50%，與五年計畫相加[NEWLINE][ICON_BULLET]公民制度：建立或佔領城市後的15回合內，該城周邊的工程+100%，取代原本贈送的工人[NEWLINE][NEWLINE][COLOR_YELLOW]其他效果[ENDCOLOR][NEWLINE][ICON_BULLET]漁業：勞動力可以在海上施工。[NEWLINE][ICON_BULLET]海事政策：沿海城市即使未與[ICON_CAPITAL]首都相連，也能共享勞動力。[NEWLINE][ICON_BULLET]自動化：工程介面中會出現按鈕，可立即開發你所有未改良的資源，並修復所有被劫掠的設施。沒有資源的海域留給勞動力，也不會清除核輻射或修建道路。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_BONUSES_ADVISOR_QUESTION">
 			<Text>如何提高勞動力的施工速度？</Text>
