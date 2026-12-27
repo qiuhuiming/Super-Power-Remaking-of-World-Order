@@ -702,18 +702,6 @@ local function CanRemoveSheep(plot, player)
 		and player:HasTrait(GameInfoTypes.TRAIT_GREAT_ANDEAN_ROAD)
 end
 
--- No order of Labor Power, so nobody tells when it is done
-local g_sheepPlot, g_iSheepTries = nil, 0
-local g_sheep
-g_sheep = LaborPower.NewTimer(function()
-	g_iSheepTries = g_iSheepTries - 1
-	if g_iSheepTries > 0 and g_sheepPlot:GetResourceType(-1) == GameInfoTypes.RESOURCE_SHEEP then
-		g_sheep(0.1)
-	else
-		LuaEvents.LaborPowerChanged()
-	end
-end)
-
 local function AddActions(plot, tile)
 	local player = LaborPower.GetPlayer()
 	if tile.Ordered then
@@ -733,8 +721,8 @@ local function AddActions(plot, tile)
 		AddAction(LaborPower.Text("REMOVE_SHEEP"), Locale.ConvertTextKey("TXT_KEY_SP_BTNNOTE_REMOVE_SHEEP_ON_THE_HILLS"), "SHEEP", function()
 			ShowMenu(nil)
 			plot:SendAndExecuteLuaFunctionPostpone("CvLuaPlot::lSetResourceType", -1)
-			g_sheepPlot, g_iSheepTries = plot, 30
-			g_sheep(0)
+			-- No order of Labor Power. This runs after it on all machines and assigns everyone anew
+			Send("LaborPowerRefresh")
 		end)
 	end
 	if plot:GetOwner() == player:GetID() and not plot:IsCity() then
@@ -1173,7 +1161,15 @@ OnClick(Controls.MoveButton, function() SetMode(g_mode ~= MODE_MOVE and MODE_MOV
 OnClick(Controls.AutomationButton, function()
 	ShowMenu(nil)
 	LuaEvents.LaborPowerAutomation()
-	LuaEvents.LaborPowerChanged()
+	-- It changes the land of all human players
+	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local player = Players[i]
+		if i == Game.GetActivePlayer() then
+			Send("LaborPowerRefresh")
+		elseif player:IsAlive() and player:IsHuman() then
+			player:SendAndExecuteLuaFunctionPostpone("CvLuaPlayer::lLaborPowerRefresh")
+		end
+	end
 end)
 OnClick(Controls.RoadBuild, function() BuildRoad(true) end)
 OnClick(Controls.RoadLater, function() BuildRoad(false) end)
