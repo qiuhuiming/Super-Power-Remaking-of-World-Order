@@ -783,6 +783,7 @@ end
 -- Improve Tiles for Both Human & AI
 -- The Automation button writes improvements directly. Reserve explicit orders
 -- (including stalled ones), protected tiles and unique builds in progress.
+-- With a list it also leaves Jungle without a resource to Labor Power.
 local function LaborPowerReservations()
 	if not IsLaborPower or not IsLaborPower() then return nil end
 	local reserved = {}
@@ -853,7 +854,7 @@ local function ImproveTiles_Base(bIsHuman, reserved)
 				print("Improve Resource Automatically!")
 			end
 			if not plot:IsWater() or plot:GetResourceType(-1) ~= -1 or plot:GetImprovementType() ~= -1 or (plot:IsUnit() and player:IsHuman()) then
-				if plot:GetFeatureType() == FeatureTypes.FEATURE_JUNGLE and plot:GetImprovementType() == -1
+				if not reserved and plot:GetFeatureType() == FeatureTypes.FEATURE_JUNGLE and plot:GetImprovementType() == -1
 					and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_TRADING_POST, player:GetTeam())
 					and (GameInfoTypes[GameInfo.Builds["BUILD_TRADING_POST"].PrereqTech] == nil
 						or Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_TRADING_POST"].PrereqTech]))
@@ -923,7 +924,7 @@ local function ImproveTiles_MP(bIsHuman, reserved)
 				print("Improve Resource Automatically!")
 			end
 			if not plot:IsWater() or plot:GetResourceType(-1) ~= -1 or plot:GetImprovementType() ~= -1 or (plot:IsUnit() and player:IsHuman()) then
-				if plot:GetFeatureType() == FeatureTypes.FEATURE_JUNGLE and plot:GetImprovementType() == -1
+				if not reserved and plot:GetFeatureType() == FeatureTypes.FEATURE_JUNGLE and plot:GetImprovementType() == -1
 					and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_TRADING_POST, player:GetTeam())
 					and (GameInfoTypes[GameInfo.Builds["BUILD_TRADING_POST"].PrereqTech] == nil
 						or Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_TRADING_POST"].PrereqTech]))
