@@ -15532,6 +15532,12 @@
 		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NEXT_DOOR">
 			<Text>相邻地块上的同类工程还没完工，要先等它完成。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_OWNER_ORDER">
+			<Text>领土所有者已下令在此地块施工，要等对方完工或取消后才能施工。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_TAKEN">
+			<Text>其他玩家的劳动力正在此地块施工，要等对方完工或取消后才能施工。</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NOT_OWN_LAND">
 			<Text>此项只能在你的领土内建造。</Text>
 		</Row>
@@ -16235,7 +16241,7 @@
 			<Text>SP：境外施工</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_SUMMARY">
-			<Text>在境外，劳动力只执行你的命令和道路规划。施工地点必须与你的某座城市位于同一块陆地或其附近水域，且距离不超过30格。[NEWLINE][NEWLINE][ICON_BULLET]无主土地：可以修建道路、进行修复，以及建造允许建在境外的设施。每格需要2点劳动力。[NEWLINE][ICON_BULLET]他国领土：开放边境，或城邦委托你修路时，可以修建道路和进行修复。每格需要2点劳动力。[NEWLINE][ICON_BULLET]部分设施可以建在他国领土。城邦始终允许劳动力为此进入，其他文明需要开放边境。下令修复这些设施时也是如此。每格需要2点劳动力。[NEWLINE][ICON_BULLET]敌方领土：修建道路或允许建在当地的设施，每格需要4点劳动力，修复需要2点。[NEWLINE][NEWLINE]以上是开工所需的劳动力，不会加快施工。完工后，劳动力会在原地等待下一项命令，最多2回合，然后返回。[NEWLINE][NEWLINE][COLOR_YELLOW]在敌方领土施工[ENDCOLOR][NEWLINE][ICON_BULLET]施工地块或相邻地块上必须有你的战斗单位。[NEWLINE][ICON_BULLET]你在该敌国领土内的每支陆军战斗单位，可支持2点劳动力在当地施工。[NEWLINE][ICON_BULLET]只有推行闪电战政策后，你的单位才能使用敌方领土内的道路。[NEWLINE][NEWLINE][COLOR_YELLOW]劳动力损失[ENDCOLOR][NEWLINE]敌方战斗单位进入施工地块时，那里的劳动力会损失，5回合后在所属城市恢复。城市失守时，从其他城市前来的劳动力会损失，10回合后恢复。如果你看到地块上有敌方战斗单位，就无法在那里开工。蛮族也视为敌人。</Text>
+			<Text>在境外，劳动力只执行你的命令和道路规划。施工地点必须与你的某座城市位于同一块陆地或其附近水域，且距离不超过30格。[NEWLINE][NEWLINE][ICON_BULLET]无主土地：可以修建道路、进行修复，以及建造允许建在境外的设施。每格需要2点劳动力。[NEWLINE][ICON_BULLET]他国领土：开放边境，或城邦委托你修路时，可以修建道路和进行修复。每格需要2点劳动力。[NEWLINE][ICON_BULLET]部分设施可以建在他国领土。城邦始终允许劳动力为此进入，其他文明需要开放边境。下令修复这些设施时也是如此。每格需要2点劳动力。[NEWLINE][ICON_BULLET]敌方领土：修建道路或允许建在当地的设施，每格需要4点劳动力，修复需要2点。[NEWLINE][NEWLINE]以上是开工所需的劳动力，不会加快施工。完工后，劳动力会在原地等待下一项命令，最多2回合，然后返回。[NEWLINE][NEWLINE][COLOR_YELLOW]同一地块只由一方施工[ENDCOLOR][NEWLINE]同一地块同一时间只由一方的劳动力施工。领土所有者的命令最优先，其次是其他玩家的命令，最后是领土所有者的自动施工。你的工程被迫停下时，列表会显示原因，等地块空出来再继续。[NEWLINE]在他国领土上施工时，原有的设施会保留到新设施完工。[NEWLINE][NEWLINE][COLOR_YELLOW]在敌方领土施工[ENDCOLOR][NEWLINE][ICON_BULLET]施工地块或相邻地块上必须有你的战斗单位。[NEWLINE][ICON_BULLET]你在该敌国领土内的每支陆军战斗单位，可支持2点劳动力在当地施工。[NEWLINE][ICON_BULLET]只有推行闪电战政策后，你的单位才能使用敌方领土内的道路。[NEWLINE][NEWLINE][COLOR_YELLOW]劳动力损失[ENDCOLOR][NEWLINE]敌方战斗单位进入施工地块时，那里的劳动力会损失，5回合后在所属城市恢复。城市失守时，从其他城市前来的劳动力会损失，10回合后恢复。如果你看到地块上有敌方战斗单位，就无法在那里开工。蛮族也视为敌人。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_ADVISOR_QUESTION">
 			<Text>劳动力可以在境外施工吗？</Text>

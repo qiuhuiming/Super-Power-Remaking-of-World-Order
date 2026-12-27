@@ -15347,6 +15347,12 @@
 		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NEXT_DOOR">
 			<Text>相鄰地塊上的同類工程還沒完工，要先等它完成。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_OWNER_ORDER">
+			<Text>領土所有者已下令在此地塊施工，要等對方完工或取消後才能施工。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_TAKEN">
+			<Text>其他玩家的勞動力正在此地塊施工，要等對方完工或取消後才能施工。</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NOT_OWN_LAND">
 			<Text>此項只能在你的領土內建造。</Text>
 		</Row>
@@ -16050,7 +16056,7 @@
 			<Text>SP：境外施工</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_SUMMARY">
-			<Text>在境外，勞動力只執行你的命令和道路規劃。施工地點必須與你的某座城市位於同一塊陸地或其附近水域，且距離不超過30格。[NEWLINE][NEWLINE][ICON_BULLET]無主土地：可以修建道路、進行修復，以及建造允許建在境外的設施。每格需要2點勞動力。[NEWLINE][ICON_BULLET]他國領土：開放邊境，或城邦委託你修路時，可以修建道路和進行修復。每格需要2點勞動力。[NEWLINE][ICON_BULLET]部分設施可以建在他國領土。城邦始終允許勞動力為此進入，其他文明需要開放邊境。下令修復這些設施時也是如此。每格需要2點勞動力。[NEWLINE][ICON_BULLET]敵方領土：修建道路或允許建在當地的設施，每格需要4點勞動力，修復需要2點。[NEWLINE][NEWLINE]以上是開工所需的勞動力，不會加快施工。完工後，勞動力會在原地等待下一項命令，最多2回合，然後返回。[NEWLINE][NEWLINE][COLOR_YELLOW]在敵方領土施工[ENDCOLOR][NEWLINE][ICON_BULLET]施工地塊或相鄰地塊上必須有你的戰鬥單位。[NEWLINE][ICON_BULLET]你在該敵國領土內的每支陸軍戰鬥單位，可支持2點勞動力在當地施工。[NEWLINE][ICON_BULLET]只有推行閃電戰政策後，你的單位才能使用敵方領土內的道路。[NEWLINE][NEWLINE][COLOR_YELLOW]勞動力損失[ENDCOLOR][NEWLINE]敵方戰鬥單位進入施工地塊時，那裡的勞動力會損失，5回合後在所屬城市恢復。城市失守時，從其他城市前來的勞動力會損失，10回合後恢復。如果你看到地塊上有敵方戰鬥單位，就無法在那裡開工。蠻族也視為敵人。</Text>
+			<Text>在境外，勞動力只執行你的命令和道路規劃。施工地點必須與你的某座城市位於同一塊陸地或其附近水域，且距離不超過30格。[NEWLINE][NEWLINE][ICON_BULLET]無主土地：可以修建道路、進行修復，以及建造允許建在境外的設施。每格需要2點勞動力。[NEWLINE][ICON_BULLET]他國領土：開放邊境，或城邦委託你修路時，可以修建道路和進行修復。每格需要2點勞動力。[NEWLINE][ICON_BULLET]部分設施可以建在他國領土。城邦始終允許勞動力為此進入，其他文明需要開放邊境。下令修復這些設施時也是如此。每格需要2點勞動力。[NEWLINE][ICON_BULLET]敵方領土：修建道路或允許建在當地的設施，每格需要4點勞動力，修復需要2點。[NEWLINE][NEWLINE]以上是開工所需的勞動力，不會加快施工。完工後，勞動力會在原地等待下一項命令，最多2回合，然後返回。[NEWLINE][NEWLINE][COLOR_YELLOW]同一地塊只由一方施工[ENDCOLOR][NEWLINE]同一地塊同一時間只由一方的勞動力施工。領土所有者的命令最優先，其次是其他玩家的命令，最後是領土所有者的自動施工。你的工程被迫停下時，列表會顯示原因，等地塊空出來再繼續。[NEWLINE]在他國領土上施工時，原有的設施會保留到新設施完工。[NEWLINE][NEWLINE][COLOR_YELLOW]在敵方領土施工[ENDCOLOR][NEWLINE][ICON_BULLET]施工地塊或相鄰地塊上必須有你的戰鬥單位。[NEWLINE][ICON_BULLET]你在該敵國領土內的每支陸軍戰鬥單位，可支持2點勞動力在當地施工。[NEWLINE][ICON_BULLET]只有推行閃電戰政策後，你的單位才能使用敵方領土內的道路。[NEWLINE][NEWLINE][COLOR_YELLOW]勞動力損失[ENDCOLOR][NEWLINE]敵方戰鬥單位進入施工地塊時，那裡的勞動力會損失，5回合後在所屬城市恢復。城市失守時，從其他城市前來的勞動力會損失，10回合後恢復。如果你看到地塊上有敵方戰鬥單位，就無法在那裡開工。蠻族也視為敵人。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_ADVISOR_QUESTION">
 			<Text>勞動力可以在境外施工嗎？</Text>
