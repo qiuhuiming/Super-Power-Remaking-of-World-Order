@@ -1,4 +1,5 @@
 --Build Improvements Effects
+include("LaborPowerHelp")
 local iCitadelPromotion = GameInfoTypes["PROMOTION_CITADEL_DEFENSE"]
 local iImprovementFarm = GameInfoTypes["IMPROVEMENT_FARM"]
 local iImprovementTradingPost = GameInfoTypes["IMPROVEMENT_TRADING_POST"]
@@ -38,7 +39,9 @@ function ImprovementBuilt(iPlayer, x, y, eImprovement)
 			end
 		--AI build Coastal Fort
 		elseif eImprovement == iImprovementFishFarm then
+			-- Labor Power farms fish on empty water by itself. That brings no free fort. Only a resource that the team can see counts
 			if pPlot:IsAdjacentToLand()
+			and not (IsLaborPower() and pPlot:GetResourceType(player:GetTeam()) == -1)
 			and player:CanBuild(pPlot, iBuiltCoastalCitadel)
 			and not PlotIsVisibleToHuman(pPlot) 
 			and player:GetUnitCountFromHasPromotion(iCitadelPromotion) < (player:GetNumCities() * 2 + player:GetTotalPopulation() / 20)
