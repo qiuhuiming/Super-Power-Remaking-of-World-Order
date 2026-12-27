@@ -783,7 +783,7 @@ end
 -- Improve Tiles for Both Human & AI
 -- The Automation button writes improvements directly. Reserve explicit orders
 -- (including stalled ones), protected tiles and unique builds in progress.
--- With a list it also leaves Jungle without a resource to Labor Power.
+-- With a list it also leaves Jungle and water without a resource to Labor Power.
 local function LaborPowerReservations()
 	if not IsLaborPower or not IsLaborPower() then return nil end
 	local reserved = {}
@@ -861,9 +861,9 @@ local function ImproveTiles_Base(bIsHuman, reserved)
 				then
 											plot:SetImprovementType(GameInfoTypes.IMPROVEMENT_TRADING_POST)
 				end
-			elseif plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FISHERY_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_FISHERY_MOD"].PrereqTech]) then
+			elseif not reserved and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FISHERY_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_FISHERY_MOD"].PrereqTech]) then
 									plot:SetImprovementType(GameInfoTypes.IMPROVEMENT_FISHFARM_MOD)
-			elseif plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_GAS_RIG_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_GAS_RIG_MOD"].PrereqTech]) then
+			elseif not reserved and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_GAS_RIG_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_GAS_RIG_MOD"].PrereqTech]) then
 									plot:SetImprovementType(GameInfoTypes.IMPROVEMENT_OFFSHORE_PLATFORM)
 			end
 			if plot:IsImprovementPillaged() then
@@ -931,9 +931,9 @@ local function ImproveTiles_MP(bIsHuman, reserved)
 				then
 											plot:SendAndExecuteLuaFunction(plot.SetImprovementType, GameInfoTypes.IMPROVEMENT_TRADING_POST)
 				end
-			elseif plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FISHERY_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_FISHERY_MOD"].PrereqTech]) then
+			elseif not reserved and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FISHERY_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_FISHERY_MOD"].PrereqTech]) then
 									plot:SendAndExecuteLuaFunction(plot.SetImprovementType, GameInfoTypes.IMPROVEMENT_FISHFARM_MOD)
-			elseif plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_GAS_RIG_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_GAS_RIG_MOD"].PrereqTech]) then
+			elseif not reserved and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_GAS_RIG_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_GAS_RIG_MOD"].PrereqTech]) then
 									plot:SendAndExecuteLuaFunction(plot.SetImprovementType, GameInfoTypes.IMPROVEMENT_OFFSHORE_PLATFORM)
 			end
 			if plot:IsImprovementPillaged() then
