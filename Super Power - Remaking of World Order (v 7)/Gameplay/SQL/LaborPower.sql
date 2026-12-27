@@ -46,32 +46,19 @@ UPDATE LaborPower_UniqueBuilds SET AIChance = 80 WHERE BuildType = 'BUILD_SHOSHO
 UPDATE LaborPower_UniqueBuilds SET AIChance = 25 WHERE BuildType = 'BUILD_SHOSHONE_WILDDOME';
 
 -- LP only. Work rate is a final multiplier, after all worker and difficulty bonuses.
--- Sea transfer covers loading and unloading together, once per voyage.
--- Aid: a city sends help by itself only if the whole trip takes at most this many turns. Transfers by hand have no limit.
 INSERT OR REPLACE INTO Defines(Name, Value) VALUES
-('LABOR_POWER_WORK_RATE_PERCENT', 70),
-('LABOR_POWER_LAND_MOVES', 2),
-('LABOR_POWER_SEA_MOVES', 3),
-('LABOR_POWER_SEA_TRANSFER_TURNS', 1),
-('LABOR_POWER_AID_TURNS', 4);
+('LABOR_POWER_WORK_RATE_PERCENT', 70);
 
 -- What technologies, policies, tenets, buildings, wonders and traits do for Labor Power. All rows of a kind add up. Kinds:
 --   SPEED, NEW_CITY_SPEED: percent. SPEED can have a BuildType, then it is only for this build
---   LAND_MOVES, SEA_MOVES: additional movement points between cities. Optics,
---   Astronomy and Navigation already affect travel through team embarkation rules.
---   AT_SEA: work on water tiles. COAST_SHARES: coastal cities share without a road
+--   AT_SEA: work on water tiles
 --   CAP: Labor Power more in each city. TRAINING_COST: percent of the price, -20 is cheaper. TRANSFER_TURNS: turns more, -1 is one less
 --   NEED_UNOWNED, NEED_ENEMY: Labor Power more for a tile outside of own land, in enemy land. ENEMY_LAND_PER_UNIT: Labor Power more for each own unit there
 -- The help of the source shows a line for each row, see LaborPowerHelp.lua.
 INSERT INTO LaborPower_Bonuses(SourceType, Kind, Value) VALUES
 ('BUILDING_PYRAMID', 'SPEED', 25),				-- in place of the free workers
 ('POLICY_CITIZENSHIP', 'NEW_CITY_SPEED', 100),	-- in place of a free worker in each new city
-('POLICY_EXPLORATION', 'COAST_SHARES', 1),
-('TECH_FISHERY', 'AT_SEA', 1),
-('BUILDING_PYRAMID', 'LAND_MOVES', 1),
-('POLICY_EXPLORATION', 'SEA_MOVES', 1),
-('TECH_STEAM_POWER', 'SEA_MOVES', 2),
-('TECH_REFRIGERATION', 'SEA_MOVES', 2);
+('TECH_FISHERY', 'AT_SEA', 1);
 
 -- The most Labor Power that a city of each size can have. Transfers on the way to it count. The price of training is LABOR_POWER_TRAINING_COST in Defines.
 INSERT INTO CityScale_LaborPowerCap(CityScaleType, Cap) VALUES
