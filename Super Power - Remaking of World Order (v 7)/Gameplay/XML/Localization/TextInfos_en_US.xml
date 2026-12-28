@@ -1865,6 +1865,10 @@
 		
 
 
+		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_DEPORTEE"><Text>Deportees</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>Assyrian Settler replacement. Deportees can found a city. Trained Deportees can also join one of your cities. They cannot be purchased with Gold. Training consumes [ICON_CITIZEN] Population without halting city growth.[NEWLINE][NEWLINE]In a city founded by another player, training costs half the Production and the unit adds 1 extra citizen when founding or joining a city. Training requires at least 3 citizens and consumes 2. With Resettlement, it requires at least 5 and consumes 4.[NEWLINE][NEWLINE]Deportees take [COLOR_NEGATIVE_TEXT]damage[ENDCOLOR] each turn they end outside friendly territory and die immediately if attacked.</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_PEDIA"><Text>The Neo-Assyrian Empire forcibly resettled people from conquered territories. Ashurnasirpal II settled people from several regions in his capital at Kalhu.</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_MARKER"><Text>Carries one additional citizen from a city founded by another player.</Text></Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_SETTLER">
 			<Text>Founds new Cities or join your existing Cities.[NEWLINE][NEWLINE]Settlers cannot be purchased and training it will consume one [ICON_CITIZEN] Citizen in the current city, but [ICON_FOOD] Growth of the City will NOT stop. [NEWLINE][NEWLINE]Settler takes [COLOR_NEGATIVE_TEXT]damage[ENDCOLOR] if ends turn in outside friendly territory. [NEWLINE][NEWLINE]If a Settler is captured by enemy combat units, it will be KILLED.</Text>
 		</Replace>
@@ -12447,19 +12451,6 @@
 			<Text>The Boer commando was the basic unit of organisation of the militia of the Boer people of South Africa. The term came into English usage during the Second Boer War.</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP">
-			<Text>Amphibious IFV</Text>
-			<Plurality>2</Plurality>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_HEADING">
-			<Text>Amphibious IFV</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_HELP">
-			<Text>WIP</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_PEDIA">
-			<Text>The BMP-1 is a Soviet amphibious tracked infantry fighting vehicle, which is widely equipped by The Iraqi Republican Guard.</Text>
-		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_SPANISH_CANARIAS">
 			<Text>Canarias-class Cruiser</Text>

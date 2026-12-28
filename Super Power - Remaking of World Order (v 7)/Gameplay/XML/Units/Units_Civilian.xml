@@ -1249,6 +1249,32 @@
 
 
 
+		<Row>
+			<Class>UNITCLASS_SETTLER</Class>
+			<Type>UNIT_ASSYRIAN_DEPORTEE</Type>
+			<Moves>2</Moves>
+			<BaseSightRange>1</BaseSightRange>
+			<!--<Capture>UNITCLASS_WORKER</Capture>-->
+			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH_EARLY_GAME_ONLY</CivilianAttackPriority>
+			<HurryCostModifier>-1</HurryCostModifier>
+			<Domain>DOMAIN_LAND</Domain>
+			<DefaultUnitAI>UNITAI_SETTLE</DefaultUnitAI>
+			<Description>TXT_KEY_UNIT_ASSYRIAN_DEPORTEE</Description>
+			<Civilopedia>TXT_KEY_DEPORTEE_PEDIA</Civilopedia>
+			<Strategy>TXT_KEY_DEPORTEE_HELP</Strategy>
+			<Help>TXT_KEY_DEPORTEE_HELP</Help>
+			<Requirements>TXT_KEY_NO_ACTION_SETTLER_SIZE_LIMIT_HARDCODED</Requirements>
+			<Food>false</Food>
+			<Unhappiness>200</Unhappiness>
+			<Found>true</Found>
+			<CombatLimit>0</CombatLimit>
+			<UnitArtInfo>ART_DEF_UNIT__SETTLER</UnitArtInfo>
+			<UnitArtInfoCulturalVariation>true</UnitArtInfoCulturalVariation>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<TrainPopulationConsume>1</TrainPopulationConsume>
+			<ExpansionUnit>1</ExpansionUnit>
+		</Row>
 	</Units>
 
 
@@ -1495,6 +1521,10 @@
 			<UnitAIType>UNITAI_SETTLE</UnitAIType>
 		</Row>
 		<Row>
+			<UnitType>UNIT_ASSYRIAN_DEPORTEE</UnitType>
+			<UnitAIType>UNITAI_SETTLE</UnitAIType>
+		</Row>
+		<Row>
 			<UnitType>UNIT_WORKER</UnitType>
 			<UnitAIType>UNITAI_WORKER</UnitAIType>
 		</Row>
@@ -1626,6 +1656,10 @@
 	<Unit_ResourceQuantityRequirements>
 		<Row>
 			<UnitType>UNIT_SETTLER</UnitType>
+			<ResourceType>RESOURCE_CONSUMER</ResourceType>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ASSYRIAN_DEPORTEE</UnitType>
 			<ResourceType>RESOURCE_CONSUMER</ResourceType>
 		</Row>
 		<Row>
@@ -1765,6 +1799,11 @@
 	<Unit_Flavors>
 		<Row>
 			<UnitType>UNIT_SETTLER</UnitType>
+			<FlavorType>FLAVOR_EXPANSION</FlavorType>
+			<Flavor>40</Flavor>
+		</Row>
+		<Row>
+			<UnitType>UNIT_ASSYRIAN_DEPORTEE</UnitType>
 			<FlavorType>FLAVOR_EXPANSION</FlavorType>
 			<Flavor>40</Flavor>
 		</Row>

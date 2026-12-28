@@ -5309,6 +5309,10 @@
 			<Text>一批移民[ICON_TEAM_4]遷居我國！</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_DEPORTEE"><Text>徙民</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>亞述特色單位，取代移民。可建立新城市，訓練出的徙民也可安置到己方城市。無法用金幣購買。訓練會消耗本城[ICON_CITIZEN]人口，但不會暫停城市成長。[NEWLINE][NEWLINE]在非自建城市訓練時，生產成本減半，建城或安置時額外提供1人口。訓練至少需要3人口，消耗2人口。採用「移民安置」後，至少需要5人口，消耗4人口。[NEWLINE][NEWLINE]在友方領土外結束回合會逐漸[COLOR_NEGATIVE_TEXT]損失生命值[ENDCOLOR]。遭敵方單位攻擊時會直接死亡。</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_PEDIA"><Text>新亞述帝國將被征服地區的居民強制遷往各地。亞述納西爾帕二世擴建卡爾胡時，曾將來自多個地區的居民遷入新都。</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_MARKER"><Text>來自非自建城市。已額外攜帶1人口。</Text></Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_SETTLER">
 			<Text>建立新城市或者加入你的其他城市。[NEWLINE][NEWLINE]移民無法用金幣購買，組建此單位會消耗本城[ICON_CITIZEN]人口，在此期間，城市[ICON_FOOD]人口增長不會暫停。[NEWLINE][NEWLINE]移民如果在友方地域之外停留會逐漸[COLOR_NEGATIVE_TEXT]流失[ENDCOLOR]。[NEWLINE][NEWLINE]如果移民被敵方單位攻擊，將會直接被殺死！</Text>
 		</Replace>
@@ -10720,19 +10724,6 @@
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_MOTORISED_INFANTRY_PEDIA">
 			<Text>摩托化步兵是指搭乘車輛實施機動，徒步進行作戰的兵種。其特點是戰鬥開始前運動速度快，適應各種地形條件，機動靈活。但進行戰鬥時沒有必要的掩護，戰鬥發展速度慢。通常摩托化步兵師會編有坦克、摩托化步兵、炮兵、防空等。摩托化步兵是徒步步兵向機械化轉變的過渡。</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP">
-			<Text>BMP-1兩栖步兵戰車</Text>
-			<Plurality>2</Plurality>
-		</Row>
-
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_HEADING">
-			<Text>BMP-1兩栖步兵戰車</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_PEDIA">
-			<Text>BMP-1兩栖步兵戰車是60年代中期前蘇聯設計師們在世界上首次研製的完全新型車輛。該車的主要改進是車首加長20cm，將導流柵的葉片由6片減為4片，並將柵的側板做成向睛彎曲狀，取消了後擋泥板的下垂部分；開大了車輛兩側的射孔。車長門底座加高；重新設計了排氣口護罩，將凸起的載員艙蓋改低，該車定型大量生產，主要裝備陸軍坦克師和摩步師的摩步團，用以取代50年代的БТР-50ПК履帶式裝甲人員輸送車和部分60年代生產的БТР-60ПБ輪式裝甲人員輸送車。其被廣泛裝備於伊拉克共和國衛隊。</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_CULVERIN">

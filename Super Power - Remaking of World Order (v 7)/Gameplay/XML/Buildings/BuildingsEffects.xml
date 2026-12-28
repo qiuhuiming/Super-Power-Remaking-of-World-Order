@@ -4126,6 +4126,10 @@
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_PYRAMID_WORKER</PromotionType>
+			<UnitType>UNIT_ASSYRIAN_DEPORTEE</UnitType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_PYRAMID_WORKER</PromotionType>
 			<UnitType>UNIT_ARCHAEOLOGIST</UnitType>
 		</Row>
 		<Row>
@@ -4192,6 +4196,10 @@
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_GPS_MOVEMENT</PromotionType>
+			<UnitType>UNIT_ASSYRIAN_DEPORTEE</UnitType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_GPS_MOVEMENT</PromotionType>
 			<UnitType>UNIT_ARCHAEOLOGIST</UnitType>
 		</Row>
 		<Row>
@@ -4247,6 +4255,10 @@
 		<Row>
 			<PromotionType>PROMOTION_GPS_MOVEMENT_SMALL</PromotionType>
 			<UnitType>UNIT_SETTLER</UnitType>
+		</Row>
+		<Row>
+			<PromotionType>PROMOTION_GPS_MOVEMENT_SMALL</PromotionType>
+			<UnitType>UNIT_ASSYRIAN_DEPORTEE</UnitType>
 		</Row>
 		<Row>
 			<PromotionType>PROMOTION_GPS_MOVEMENT_SMALL</PromotionType>

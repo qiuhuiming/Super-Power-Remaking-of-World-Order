@@ -516,6 +516,9 @@ function GetHelpTextForUnit( unitID, _, laborPowerCity ) -- isIncludeRequirement
 		if city and city:GetOwner() ~= activePlayerID then
 			city = nil
 		end
+		if city and unit.Type == "UNIT_ASSYRIAN_DEPORTEE" then
+			productionCost = city:GetUnitProductionNeeded( unitID )
+		end
 		city = city or activePlayer:GetCapitalCity() or activePlayer:Cities()(activePlayer)
 	end
 
