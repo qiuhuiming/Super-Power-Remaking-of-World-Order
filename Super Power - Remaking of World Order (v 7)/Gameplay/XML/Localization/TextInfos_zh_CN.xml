@@ -5403,7 +5403,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_DEPORTEE"><Text>徙民</Text></Row>
-		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>亚述特色单位，替代移民。在非自建城市训练时，生产成本减半，额外消耗1人口，建城或安置时额外提供1人口。采用“移民安置”政策后，在非自建城市训练共消耗4人口。</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>亚述特色单位，替代移民。可建立新城市，训练出的徙民也可安置到己方城市。无法用金币购买。训练会消耗本城[ICON_CITIZEN]人口，但不会暂停城市增长。[NEWLINE][NEWLINE]在非自建城市训练时，生产成本减半，建城或安置时额外提供1人口。训练至少需要3人口，消耗2人口。采用“移民安置”后，至少需要5人口，消耗4人口。[NEWLINE][NEWLINE]在友方领土外结束回合会逐渐[COLOR_NEGATIVE_TEXT]损失生命值[ENDCOLOR]。遭敌方单位攻击时会直接死亡。</Text></Row>
 		<Row Tag="TXT_KEY_DEPORTEE_PEDIA"><Text>新亚述帝国将被征服地区的居民强制迁往各地。亚述纳西尔帕二世在扩建卡尔胡时，就曾将来自多个地区的居民迁入新都。</Text></Row>
 		<Row Tag="TXT_KEY_DEPORTEE_MARKER"><Text>来自非自建城市。已额外携带1人口。</Text></Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_SETTLER">

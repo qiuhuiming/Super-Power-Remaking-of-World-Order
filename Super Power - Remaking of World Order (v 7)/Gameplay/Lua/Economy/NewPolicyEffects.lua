@@ -102,13 +102,13 @@ function SPECityTrainCompleted(iPlayer, iCity, iUnit, bGold, bFaithOrCulture)
 	and bGold == false
 	and bFaithOrCulture == false
 	then 
-		--local bonus = GameInfo.GameSpeeds[Game.GetGameSpeedType()].ConstructPercent/100
-		local iCost = pPlayer:GetUnitProductionNeeded(pUnit:GetUnitType())
+		local pCity = pPlayer:GetCityByID(iCity)
+		if not pCity then return end
+		local iCost = pCity:GetUnitProductionNeeded(pUnit:GetUnitType())
 		local bonus = math.floor(iCost * 0.1)
 		pPlayer:ChangeJONSCulture(bonus)
 		pPlayer:ChangeOverflowResearch(bonus)
 		if pPlayer:IsHuman() then
-			local pCity = pPlayer:GetCityByID(iCity)
 			local hex = ToHexFromGrid(Vector2(pCity:GetX(),pCity:GetY()))
 			Events.AddPopupTextEvent(HexToWorld(hex), Locale.ConvertTextKey("+{1_Num}[ICON_RESEARCH],+{1_Num}[ICON_CULTURE]", bonus))
 			Events.GameplayFX(hex.x, hex.y, -1)

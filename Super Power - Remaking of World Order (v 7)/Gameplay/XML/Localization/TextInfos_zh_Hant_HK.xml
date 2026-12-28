@@ -5310,7 +5310,7 @@
 		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_DEPORTEE"><Text>徙民</Text></Row>
-		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>亞述特色單位，取代移民。在非自建城市訓練時，生產成本減半，額外消耗1人口，建城或安置時額外提供1人口。採用「移民安置」政策後，在非自建城市訓練共消耗4人口。</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>亞述特色單位，取代移民。可建立新城市，訓練出的徙民也可安置到己方城市。無法用金幣購買。訓練會消耗本城[ICON_CITIZEN]人口，但不會暫停城市成長。[NEWLINE][NEWLINE]在非自建城市訓練時，生產成本減半，建城或安置時額外提供1人口。訓練至少需要3人口，消耗2人口。採用「移民安置」後，至少需要5人口，消耗4人口。[NEWLINE][NEWLINE]在友方領土外結束回合會逐漸[COLOR_NEGATIVE_TEXT]損失生命值[ENDCOLOR]。遭敵方單位攻擊時會直接死亡。</Text></Row>
 		<Row Tag="TXT_KEY_DEPORTEE_PEDIA"><Text>新亞述帝國將被征服地區的居民強制遷往各地。亞述納西爾帕二世擴建卡爾胡時，曾將來自多個地區的居民遷入新都。</Text></Row>
 		<Row Tag="TXT_KEY_DEPORTEE_MARKER"><Text>來自非自建城市。已額外攜帶1人口。</Text></Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_SETTLER">

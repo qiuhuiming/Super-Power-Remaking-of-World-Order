@@ -1866,7 +1866,7 @@
 
 
 		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_DEPORTEE"><Text>Deportees</Text></Row>
-		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>Assyrian Settler replacement. Training in a city founded by another player costs half the Production and consumes one additional citizen (four total with Resettlement). This citizen joins the city founded or settled by the unit.</Text></Row>
+		<Row Tag="TXT_KEY_DEPORTEE_HELP"><Text>Assyrian Settler replacement. Deportees can found a city. Trained Deportees can also join one of your cities. They cannot be purchased with Gold. Training consumes [ICON_CITIZEN] Population without halting city growth.[NEWLINE][NEWLINE]In a city founded by another player, training costs half the Production and the unit adds 1 extra citizen when founding or joining a city. Training requires at least 3 citizens and consumes 2. With Resettlement, it requires at least 5 and consumes 4.[NEWLINE][NEWLINE]Deportees take [COLOR_NEGATIVE_TEXT]damage[ENDCOLOR] each turn they end outside friendly territory and die immediately if attacked.</Text></Row>
 		<Row Tag="TXT_KEY_DEPORTEE_PEDIA"><Text>The Neo-Assyrian Empire forcibly resettled people from conquered territories. Ashurnasirpal II settled people from several regions in his capital at Kalhu.</Text></Row>
 		<Row Tag="TXT_KEY_DEPORTEE_MARKER"><Text>Carries one additional citizen from a city founded by another player.</Text></Row>
 		<Replace Tag="TXT_KEY_UNIT_HELP_SETTLER">
