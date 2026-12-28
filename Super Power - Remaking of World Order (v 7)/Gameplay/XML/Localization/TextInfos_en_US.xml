@@ -12451,19 +12451,6 @@
 			<Text>The Boer commando was the basic unit of organisation of the militia of the Boer people of South Africa. The term came into English usage during the Second Boer War.</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP">
-			<Text>Amphibious IFV</Text>
-			<Plurality>2</Plurality>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_HEADING">
-			<Text>Amphibious IFV</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_HELP">
-			<Text>WIP</Text>
-		</Row>
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_PEDIA">
-			<Text>The BMP-1 is a Soviet amphibious tracked infantry fighting vehicle, which is widely equipped by The Iraqi Republican Guard.</Text>
-		</Row>
 
 		<Row Tag="TXT_KEY_UNIT_SPANISH_CANARIAS">
 			<Text>Canarias-class Cruiser</Text>

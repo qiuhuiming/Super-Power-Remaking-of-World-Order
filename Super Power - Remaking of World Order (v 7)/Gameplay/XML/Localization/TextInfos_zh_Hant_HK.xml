@@ -10726,19 +10726,6 @@
 			<Text>摩托化步兵是指搭乘車輛實施機動，徒步進行作戰的兵種。其特點是戰鬥開始前運動速度快，適應各種地形條件，機動靈活。但進行戰鬥時沒有必要的掩護，戰鬥發展速度慢。通常摩托化步兵師會編有坦克、摩托化步兵、炮兵、防空等。摩托化步兵是徒步步兵向機械化轉變的過渡。</Text>
 		</Row>
 
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP">
-			<Text>BMP-1兩栖步兵戰車</Text>
-			<Plurality>2</Plurality>
-		</Row>
-
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_HEADING">
-			<Text>BMP-1兩栖步兵戰車</Text>
-		</Row>
-
-		<Row Tag="TXT_KEY_UNIT_ASSYRIAN_BMP_PEDIA">
-			<Text>BMP-1兩栖步兵戰車是60年代中期前蘇聯設計師們在世界上首次研製的完全新型車輛。該車的主要改進是車首加長20cm，將導流柵的葉片由6片減為4片，並將柵的側板做成向睛彎曲狀，取消了後擋泥板的下垂部分；開大了車輛兩側的射孔。車長門底座加高；重新設計了排氣口護罩，將凸起的載員艙蓋改低，該車定型大量生產，主要裝備陸軍坦克師和摩步師的摩步團，用以取代50年代的БТР-50ПК履帶式裝甲人員輸送車和部分60年代生產的БТР-60ПБ輪式裝甲人員輸送車。其被廣泛裝備於伊拉克共和國衛隊。</Text>
-		</Row>
-
 		<Row Tag="TXT_KEY_UNIT_CULVERIN">
 			<Text>重炮</Text>
 			<Plurality>2</Plurality>

@@ -1185,39 +1185,6 @@
 			<MoveRate>WHEELED</MoveRate>
 			<ExtraMaintenanceCost>9</ExtraMaintenanceCost>
 		</Row>
-		<Row>
-			<Class>UNITCLASS_MOTORISED_INFANTRY</Class>
-			<Type>UNIT_ASSYRIAN_BMP</Type>
-			<PrereqTech>TECH_INTEGRATED_CIRCUIT</PrereqTech>
-			<BaseSightRange>3</BaseSightRange>
-			<Combat>130</Combat>
-			<Cost>380</Cost>
-			<Moves>5</Moves>
-			<HurryCostModifier>33</HurryCostModifier>
-			<CombatClass>UNITCOMBAT_MELEE</CombatClass>
-			<Domain>DOMAIN_LAND</Domain>
-			<DefaultUnitAI>UNITAI_ATTACK</DefaultUnitAI>
-			<Description>TXT_KEY_UNIT_ASSYRIAN_BMP</Description>
-			<Civilopedia>TXT_KEY_UNIT_ASSYRIAN_BMP_PEDIA</Civilopedia>
-			<Strategy>TXT_KEY_SP_UNITS_LAND_INFANTRY_STRATEGY</Strategy>
-			<Help>TXT_KEY_PROMOTION_GUNPOWDER_INFANTRY_COMBAT_HELP</Help>
-			<MilitarySupport>true</MilitarySupport>
-			<MilitaryProduction>true</MilitaryProduction>
-			<Pillage>true</Pillage>
-			<IgnoreBuildingDefense>true</IgnoreBuildingDefense>
-			<GoodyHutUpgradeUnitClass>UNITCLASS_MECHANIZED_INFANTRY</GoodyHutUpgradeUnitClass>
-			<AdvancedStartCost>25</AdvancedStartCost>
-			<XPValueAttack>3</XPValueAttack>
-			<XPValueDefense>3</XPValueDefense>
-			<Conscription>7</Conscription>
-			<UnitArtInfo>ART_DEF_UNIT_MOTORISED_INFANTRY</UnitArtInfo>
-			<UnitFlagIconOffset>112</UnitFlagIconOffset>
-			<UnitFlagAtlas>SPUnitFlags_FLAG</UnitFlagAtlas>
-			<IconAtlas>SPUNITS02_ATLAS</IconAtlas>
-			<PortraitIndex>39</PortraitIndex>
-			<MoveRate>WHEELED</MoveRate>
-			<ExtraMaintenanceCost>9</ExtraMaintenanceCost>
-		</Row>
 		
 	
 		
@@ -1743,10 +1710,6 @@
 			<UnitType>UNIT_MOTORISED_INFANTRY</UnitType>
 			<UnitClassType>UNITCLASS_MECHANIZED_INFANTRY</UnitClassType>
 		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<UnitClassType>UNITCLASS_MECHANIZED_INFANTRY</UnitClassType>
-		</Row>
 
 		<!--Anti-Mounted-Anti-Tank-->
 
@@ -2189,26 +2152,6 @@
 			<UnitType>UNIT_MOTORISED_INFANTRY</UnitType>
 			<PromotionType>PROMOTION_GUNPOWDER_INFANTRY_COMBAT</PromotionType>
 		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<PromotionType>PROMOTION_GUNPOWDER_INFANTRY_COMBAT</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<PromotionType>PROMOTION_HOVERING_UNIT</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<PromotionType>PROMOTION_SHOCK_1</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<PromotionType>PROMOTION_SHOCK_2</PromotionType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<PromotionType>PROMOTION_SHOCK_3</PromotionType>
-		</Row>
 
 		<Row>
 			<UnitType>UNIT_MECHANIZED_INFANTRY</UnitType>
@@ -2482,10 +2425,6 @@
 			<ResourceType>RESOURCE_IRON</ResourceType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<ResourceType>RESOURCE_IRON</ResourceType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_MECHANIZED_INFANTRY</UnitType>
 			<ResourceType>RESOURCE_IRON</ResourceType>
 		</Row>
@@ -2590,11 +2529,6 @@
 	
 		<Row>
 			<UnitType>UNIT_MOTORISED_INFANTRY</UnitType>
-			<ResourceType>RESOURCE_MANPOWER</ResourceType>
-			<Cost>2</Cost>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
 			<ResourceType>RESOURCE_MANPOWER</ResourceType>
 			<Cost>2</Cost>
 		</Row>
@@ -2973,14 +2907,6 @@
 		</Row>
 		<Row>
 			<UnitType>UNIT_MOTORISED_INFANTRY</UnitType>
-			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<UnitAIType>UNITAI_ATTACK</UnitAIType>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
 			<UnitAIType>UNITAI_DEFENSE</UnitAIType>
 		</Row>
 
@@ -3491,21 +3417,6 @@
 			<UnitType>UNIT_MOTORISED_INFANTRY</UnitType>
 			<FlavorType>FLAVOR_DEFENSE</FlavorType>
 			<Flavor>70</Flavor>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<FlavorType>FLAVOR_OFFENSE</FlavorType>
-			<Flavor>80</Flavor>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<FlavorType>FLAVOR_DEFENSE</FlavorType>
-			<Flavor>75</Flavor>
-		</Row>
-		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<FlavorType>FLAVOR_MOBILE</FlavorType>
-			<Flavor>30</Flavor>
 		</Row>
 
 
