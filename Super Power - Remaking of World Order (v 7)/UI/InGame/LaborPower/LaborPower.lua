@@ -231,7 +231,7 @@ local function DrawRoads()
 		return
 	end
 	for _, road in ipairs(LaborPower.GetPlayer():GetLaborPowerRoads()) do
-		DrawPath(road.Path, function() return road.Stopped and "STOPPED" or road.Urgent and "ORDER" or "LABOR_POWER" end)
+		DrawPath(road.Path or {}, function() return road.Stopped and "STOPPED" or road.Urgent and "ORDER" or "LABOR_POWER" end)
 	end
 end
 
@@ -688,7 +688,7 @@ end
 -- The road plan of the player that still has work on a tile
 local function GetRoadAt(plot)
 	for _, road in ipairs(LaborPower.GetPlayer():GetLaborPowerRoads()) do
-		for _, tile in ipairs(road.Path) do
+		for _, tile in ipairs(road.Path or {}) do
 			if tile.Open and tile.X == plot:GetX() and tile.Y == plot:GetY() then
 				return road
 			end
@@ -833,14 +833,13 @@ local function GetRoadTexts(p)
 	return text, table.concat(info, "[NEWLINE]"), warning
 end
 
--- x1, y1, x2, y2 ...
+-- A single network argument even for a road with many waypoints.
 local function GetCoordinates(points)
 	local t = {}
-	for _, plot in ipairs(points) do
-		t[#t + 1] = plot:GetX()
-		t[#t + 1] = plot:GetY()
+	for i, plot in ipairs(points) do
+		t[i] = plot:GetPlotIndex()
 	end
-	return unpack(t)
+	return table.concat(t, ",")
 end
 
 local function PreviewRoad(plotMouse)
@@ -1257,16 +1256,8 @@ OnClick(Controls.RoadButton, function() SetMode(g_mode ~= MODE_ROAD and MODE_ROA
 OnClick(Controls.TransferButton, function() SetMode(g_mode ~= MODE_TRANSFER and MODE_TRANSFER or nil) end)
 OnClick(Controls.AutomationButton, function()
 	ShowMenu(nil)
-	LuaEvents.LaborPowerAutomation()
-	-- It changes the land of all human players
-	for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
-		local player = Players[i]
-		if i == Game.GetActivePlayer() then
-			Send("LaborPowerRefresh")
-		elseif player:IsAlive() and player:IsHuman() then
-			player:SendAndExecuteLuaFunctionPostpone("CvLuaPlayer::lLaborPowerRefresh")
-		end
-	end
+	Send("LaborPowerAutomation")
+	Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_AUTOMATION_ACTIVE"))
 end)
 OnClick(Controls.RoadBuild, function() BuildRoad(true) end)
 OnClick(Controls.RoadLater, function() BuildRoad(false) end)

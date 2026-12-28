@@ -1641,14 +1641,20 @@ AutomationTButton = {
         return false;
     end, -- or nil or a boolean, default is false
     Build = function(build, unit, eClick)
-        ImproveTiles(true, true); -- bIsHuman
+        if IsLaborPower() then
+            Players[unit:GetOwner()]:SendAndExecuteLuaFunctionPostpone("CvLuaPlayer::lLaborPowerAutomation")
+        else
+            ImproveTiles(true, true)
+        end
         Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_AUTOMATION_ACTIVE"));
     end,
     Recommended = function(build, unit, eClick)
     end
 };
 LuaEvents.UnitPanelBuildAddin(AutomationTButton);
--- Labor Power: no worker has the button, it is in the Build View
-LuaEvents.LaborPowerAutomation.Add(AutomationTButton.Build);
+-- Already synchronized by the DLL. Recompute reservations here without broadcasting tile changes.
+GameEvents.LaborPowerAutomation.Add(function()
+    ImproveTiles(true, false)
+end)
 
 print("UnitSpecialButtons Check Success!")
