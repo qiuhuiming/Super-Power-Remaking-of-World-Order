@@ -2,6 +2,10 @@
 -- With the new war AI of the DLL (Defines.SP_SMART_WAR_AI = 1) computer players train and buy their own army: no free
 -- units, and no ships turned into land units when a war starts. An older DLL does not have the define, that counts as off.
 local bSmartWarAI = (GameDefines["SP_SMART_WAR_AI"] or 0) > 0
+-- With it on, the units they train get no free promotions either (SP_ARMY_NO_FREE_PROMOTIONS)
+local bNoFreePromotions = bSmartWarAI and (GameDefines["SP_ARMY_NO_FREE_PROMOTIONS"] or 0) > 0
+-- and a civilization that loses a city to another computer player keeps its unseen units (SP_ARMY_NO_UNIT_CULL)
+local bNoUnitCull = bSmartWarAI and (GameDefines["SP_ARMY_NO_UNIT_CULL"] or 0) > 0
 
 include("LaborPowerHelp")
 local RangedUnitID = GameInfo.UnitPromotions["PROMOTION_ARCHERY_COMBAT"].ID
@@ -500,7 +504,7 @@ function AICityCaptured(oldPlayerID, iCapital, iX, iY, newPlayerID, bConquest, i
             if OldPlayerCapital ~= nil then
                 DistanceToCapital = Map.PlotDistance(iX, iY, OldPlayerCapital:GetX(), OldPlayerCapital:GetY());
             end
-            if not PlayerAtWarWithHuman(OldPlayer) and pCity:GetPopulation() >= math.max(OldPlayerCurrentEra, 3) and DistanceToCapital <= 16 then
+            if not (bNoUnitCull and OldPlayer:IsMajorCiv()) and not PlayerAtWarWithHuman(OldPlayer) and pCity:GetPopulation() >= math.max(OldPlayerCurrentEra, 3) and DistanceToCapital <= 16 then
                 -- Headless comparisons can opt out of the city-loss purge.
                 local disableCityLossPurge = rawget(_G, "SP_DISABLE_AI_CITY_LOSS_PURGE") == true
                 for unit in OldPlayer:Units() do
@@ -575,7 +579,7 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
         end
     end
 
-    if handicap >= 3 and player:GetCurrentEra() > 1 and player:CalculateGoldRate() > 20 and not PlotIsVisibleToHuman(plot) then
+    if not bNoFreePromotions and handicap >= 3 and player:GetCurrentEra() > 1 and player:CalculateGoldRate() > 20 and not PlotIsVisibleToHuman(plot) then
         if unit:IsHasPromotion(BomberID) then
             unit:SetHasPromotion(NapalmBomb1ID, true)
             unit:SetHasPromotion(NapalmBomb2ID, true)

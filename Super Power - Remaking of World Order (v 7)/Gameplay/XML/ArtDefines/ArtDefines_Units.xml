@@ -3660,58 +3660,6 @@
 
 
 
-	<!--BMP
-	<ArtDefine_UnitInfos>
-		<Row>
-			<Type>ART_DEF_UNIT_ASSYRIAN_BMP</Type>
-			<DamageStates>1</DamageStates>
-			<Formation>Vehicle</Formation>
-		</Row>
-	</ArtDefine_UnitInfos>
-	<ArtDefine_UnitInfoMemberInfos>
-		<Row>
-			<UnitInfoType>ART_DEF_UNIT_ASSYRIAN_BMP</UnitInfoType>
-			<UnitMemberInfoType>ART_DEF_UNIT_MEMBER_ASSYRIAN_BMP</UnitMemberInfoType>
-			<NumMembers>3</NumMembers>
-		</Row>
-	</ArtDefine_UnitInfoMemberInfos>
-	<ArtDefine_UnitMemberInfos>
-		<Row>
-			<Type>ART_DEF_UNIT_MEMBER_ASSYRIAN_BMP</Type>
-			<Scale>0.120000001490116</Scale>
-			<Model>BMP2Iraq.fxsxml</Model>
-			<MaterialTypeTag>CLOTH</MaterialTypeTag>
-			<MaterialTypeSoundOverrideTag>METALSM</MaterialTypeSoundOverrideTag>
-		</Row>
-	</ArtDefine_UnitMemberInfos>
-	<ArtDefine_UnitMemberCombats>
-		<Row>
-			<UnitMemberType>ART_DEF_UNIT_MEMBER_ASSYRIAN_BMP</UnitMemberType>
-			<EnableActions>Idle Attack RunCharge AttackCity Bombard Death BombardDefend Run Fortify CombatReady</EnableActions>
-			<HasShortRangedAttack>1</HasShortRangedAttack>
-			<HasStationaryMelee>1</HasStationaryMelee>
-			<HasRefaceAfterCombat>1</HasRefaceAfterCombat>
-			<ReformBeforeCombat>1</ReformBeforeCombat>
-		</Row>
-	</ArtDefine_UnitMemberCombats>
-	<ArtDefine_UnitMemberCombatWeapons>
-		<Row>
-			<UnitMemberType>ART_DEF_UNIT_MEMBER_ASSYRIAN_BMP</UnitMemberType>
-			<Index>0</Index>
-			<SubIndex>0</SubIndex>
-			<WeaponTypeTag>BULLETHC</WeaponTypeTag>
-			<WeaponTypeSoundOverrideTag>BULLETHC</WeaponTypeSoundOverrideTag>
-		</Row>
-	</ArtDefine_UnitMemberCombatWeapons>
-	<ArtDefine_StrategicView>
-		<Row>
-			<StrategicViewType>ART_DEF_UNIT_ASSYRIAN_BMP</StrategicViewType>
-			<TileType>Unit</TileType>
-			<Asset>SV_BMP.dds</Asset>
-		</Row>
-	</ArtDefine_StrategicView>
-	-->
-
 	<!--Tank Destroyer-->
 	<ArtDefine_UnitInfos>
 		<Row>

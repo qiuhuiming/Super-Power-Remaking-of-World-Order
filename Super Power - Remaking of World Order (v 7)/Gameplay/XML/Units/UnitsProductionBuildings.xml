@@ -112,10 +112,6 @@
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 		</Row>
 		<Row>
-			<UnitType>UNIT_ASSYRIAN_BMP</UnitType>
-			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
-		</Row>
-		<Row>
 			<UnitType>UNIT_MECHANIZED_INFANTRY</UnitType>
 			<BuildingClassType>BUILDINGCLASS_BARRACKS</BuildingClassType>
 		</Row>

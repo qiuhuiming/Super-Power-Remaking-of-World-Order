@@ -7116,6 +7116,14 @@
 			<PediaEntry>TXT_KEY_PROMOTION_HALF_CASUALTIES</PediaEntry>
 			<WarCasualtiesModifier>-50</WarCasualtiesModifier>
 		</Row>
+		<Row>
+			<Type>PROMOTION_ASSYRIAN_DEPORTEE</Type>
+			<Description>TXT_KEY_UNIT_ASSYRIAN_DEPORTEE</Description>
+			<Help>TXT_KEY_DEPORTEE_MARKER</Help>
+			<CannotBeChosen>true</CannotBeChosen>
+			<PortraitIndex>0</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+		</Row>
 	</UnitPromotions>
 	
 		<!--For Aircrafts*****************************-->
