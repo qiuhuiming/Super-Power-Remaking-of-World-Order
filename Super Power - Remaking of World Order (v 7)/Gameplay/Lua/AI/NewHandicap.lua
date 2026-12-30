@@ -561,18 +561,17 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
 
     local ThisUnitClass = unit:GetUnitClassType()
 
-    local NumMaxUnits = (player:GetNumCities()) * 25
-    if NumMaxUnits > 1000 then
-        NumMaxUnits = 1000
-    end
-
-    if unit:IsCombatUnit() and player:GetNumUnits() > NumMaxUnits then
+    -- New Smart War DLLs reserve slots before choosing or paying for a unit.
+    -- Older DLLs still need the original post-training checks.
+    local prechecked = Game.IsSPRecruitmentPreflight and Game.IsSPRecruitmentPreflight()
+    local NumMaxUnits = math.min(player:GetNumCities() * 25, 1000)
+    if not prechecked and unit:IsCombatUnit() and player:GetNumUnits() > NumMaxUnits then
         unit:Kill()
         print("AI has too many this units!")
         return
     end
 
-    if unit:IsHasPromotion(MilitiaUnitID) and not PlayerAtWarWithHuman(player) then
+    if not prechecked and unit:IsHasPromotion(MilitiaUnitID) and not PlayerAtWarWithHuman(player) then
         if player:GetUnitClassCount(ThisUnitClass) > AICityCount / 5 then
             unit:Kill()
             print("Reduce AI Militia units' number when not at war with Human to let the turn goes faster!")
@@ -761,6 +760,8 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
             end
         end
     end
+
+    if prechecked then return end
 
     ------------------------AI with many coastal cities will build more naval units other than land units
     local iUnitClassCount = player:GetUnitClassCount(ThisUnitClass)
