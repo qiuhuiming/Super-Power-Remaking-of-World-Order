@@ -563,8 +563,12 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
 
     -- New Smart War DLLs reserve slots before choosing or paying for a unit.
     -- Older DLLs still need the original post-training checks.
-    local prechecked = Game.IsSPRecruitmentPreflight and Game.IsSPRecruitmentPreflight()
-    local NumMaxUnits = math.min(player:GetNumCities() * 25, 1000)
+    local prechecked = bSmartWarAI and Game.IsSPRecruitmentPreflight and Game.IsSPRecruitmentPreflight()
+    local NumMaxUnits = (player:GetNumCities()) * 25
+    if NumMaxUnits > 1000 then
+        NumMaxUnits = 1000
+    end
+
     if not prechecked and unit:IsCombatUnit() and player:GetNumUnits() > NumMaxUnits then
         unit:Kill()
         print("AI has too many this units!")
