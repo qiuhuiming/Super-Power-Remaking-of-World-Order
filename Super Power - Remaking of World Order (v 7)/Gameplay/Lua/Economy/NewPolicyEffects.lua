@@ -14,7 +14,7 @@ function FreeUnitNewCity(iPlayerID, iX, iY)
 	end
 end
 
--- Labor Power takes the place of workers: there the policy makes the laborers of new cities faster
+-- Labor Power takes the place of workers: there the policy gives Labor Power, see LaborPower_Bonuses
 include("LaborPowerHelp")
 if not IsLaborPower() then GameEvents.PlayerCityFounded.Add(FreeUnitNewCity) end
 

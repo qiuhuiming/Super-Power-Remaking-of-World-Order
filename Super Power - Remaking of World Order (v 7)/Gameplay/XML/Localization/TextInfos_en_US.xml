@@ -17068,7 +17068,7 @@
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_REWARD">
-			<Text>a completed tile project</Text>
+			<Text>point of Labor Power</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_WHY_STOPPED">
 			<Text>Work on this tile has stopped.</Text>
@@ -17352,6 +17352,12 @@
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_LOST_TEXT">
 			<Text>You lost {3} Labor Power at {1}. It will return to its home city in {2} {2: plural 1?turn; other?turns;}.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_GAINED">
+			<Text>Labor Power Gained</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_GAINED_TEXT">
+			<Text>{1} gained {3} Labor Power.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_MORE">
 			<Text>and {1} more</Text>
 		</Row>
@@ -17583,21 +17589,22 @@
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_SUMMARY">
 			<Text>
 				A new city usually has plenty of land to improve. If your older cities have run out of work, a transfer can get your new city off to a much quicker start.
-				[NEWLINE][NEWLINE]Press J to open the Build View and click “Transfer”. Choose the two cities and the amount of Labor Power to send. Labor Power leaves immediately and can work in its new city next turn, regardless of distance or road connections.
+				[NEWLINE][NEWLINE]Press J to open the Build View and click “Transfer”. Choose the two cities and the amount of Labor Power to send. Labor Power leaves immediately and can work in its new city next turn, regardless of distance or road connections. Once you adopt Maritime, it arrives immediately.
 				[NEWLINE][NEWLINE]Idle Labor Power leaves first. If you transfer Labor Power away from a project, the tile retains the progress already made. Each city must keep at least 1 Labor Power. Puppet Cities can send and receive Labor Power. Cities being razed can only send it.
 				[NEWLINE][NEWLINE]Once you confirm a transfer, you must wait for the Labor Power to arrive before you can send it back. If you lose the destination city in the meantime, the Labor Power returns to its original city.
 				[NEWLINE][NEWLINE]You can also select “Labor Power” in a city’s production list. On Standard speed, each point costs 10 [ICON_PRODUCTION] Production, regardless of the era or how much Labor Power you already have. You may also buy it with [ICON_GOLD] Gold. The city immediately gains 1 Labor Power upon completion or purchase. No Worker appears on the map.
 				[NEWLINE][NEWLINE]Selecting Labor Power directly suspends the city’s current production until training is complete. You may also add it to the production queue. Select “Labor Power (Repeat)” to keep training until the city reaches its limit.
-				[NEWLINE][NEWLINE]Puppet Cities and cities being razed cannot train Labor Power. Both training and transfers count toward the city’s limit, including Labor Power on its way there.
+				[NEWLINE][NEWLINE]Puppet Cities and cities being razed cannot train Labor Power. However, a civilization with the Serenissima trait can buy it with [ICON_GOLD] Gold in its Puppet Cities. Both training and transfers count toward the city’s limit, including Labor Power on its way there.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_CHICHEN_ITZA_HELP_LABOR_POWER">
-			<Text>Requires Liberty. +50% construction speed for Tile Improvements. All Civilian Units receive +1 [ICON_MOVES] Movement.[NEWLINE][NEWLINE]+2 [ICON_TOURISM] Tourism upon researching Archaeology.</Text>
+			<Text>Requires Liberty. +25% construction speed for Tile Improvements. All Civilian Units receive +1 [ICON_MOVES] Movement.[NEWLINE][NEWLINE]+2 [ICON_TOURISM] Tourism upon researching Archaeology.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_CITIZENSHIP_HELP_LABOR_POWER">
 			<Text>
 				[COLOR_POSITIVE_TEXT]Citizenship[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]+100% construction speed for Tile Improvements for the first 15 turns after founding or capturing a city.
+				[NEWLINE][ICON_BULLET]The [ICON_CAPITAL] Capital immediately receives 1 Labor Power.
+				[NEWLINE][ICON_BULLET]When you found a [COLOR_POSITIVE_TEXT]New City[ENDCOLOR], it receives 1 additional Labor Power.
 				[NEWLINE][ICON_BULLET]+2 [ICON_RES_MANPOWER] Manpower per city.
 				[NEWLINE][ICON_BULLET]All existing and newly founded cities receive a one-time bonus of 25 [ICON_PRODUCTION] Production (Standard speed).
 			</Text>
@@ -17628,16 +17635,16 @@
 			<Text>Unlocks Automation in the Build View (J). Instantly develops unimproved resources and repairs pillaged Tile Improvements.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_BUTTON">
-			<Text>Demand a tile project (lose {1_NumInfluence} [ICON_INFLUENCE] Influence)</Text>
+			<Text>Demand 1 Labor Power (lose {1_NumInfluence} [ICON_INFLUENCE] Influence)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_COST_NO_LABOR_POWER">
 			<Text>{1} {1: plural 1?tile; other?tiles;} to build, completion time unknown, {2} [ICON_GOLD] Gold per turn</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_AT_SEA">
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_AT_SEA_TECH_FISHERY">
 			<Text>Allows Labor Power to work at sea.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GOODY_CHOOSE_WORKER_LABOR_POWER">
-			<Text>Convince the tribe to complete a tile project for one of your nearby cities.</Text>
+			<Text>Convince the tribe to give 1 Labor Power to a nearby city of yours.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TECH_ADV_ENGINEERING_HELP_LABOR_POWER">
 			<Text>
@@ -17728,6 +17735,15 @@
 		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRANSFER_TURNS">
 			<Text>{1} turns to transfer Labor Power.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRANSFER_TURNS_POLICY_EXPLORATION">
+			<Text>After adopting Maritime, Labor Power transferred between your cities arrives immediately instead of after 1 turn.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_REFILL_INTERVAL">
+			<Text>Every {3} turns, each city below its Labor Power limit receives 1 Labor Power.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRAVEL_TURNS">
+			<Text>{1} turns for Labor Power to reach work sites outside your borders and to return home.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_ENEMY_LAND_PER_UNIT">
 			<Text>{1} Labor Power supported by each of your land combat units in enemy territory.</Text>
 		</Row>
@@ -17746,7 +17762,7 @@
 				[NEWLINE][NEWLINE]Select “SP - Labor Power” in Advanced Setup when starting a new game. Each city will use its own Labor Power to build and repair Tile Improvements automatically. You can still decide what to build on any given tile. Where and when to build roads is entirely up to you. This option is off by default and cannot be changed once the game has begun.
 				[NEWLINE][NEWLINE]Press J or click the hammer next to the minimap to open the Build View. The list on the left shows your cities, planned roads and orders outside your borders. Click a city or one of its tiles to see its Work Orders and the Improvements it is building automatically.
 				[NEWLINE][NEWLINE]The hammer on a City Banner shows how much Labor Power is at work and how much the city has in all. For example, 2/3 means that 2 of the city’s 3 points of Labor Power are at work. The hammer turns blue when any Labor Power is idle.
-				[NEWLINE][NEWLINE]Each new city starts with 1 Labor Power. Your first [ICON_CAPITAL] Capital receives 1 more. A city gains 1 Labor Power the first time it reaches each new City Size. You can also train Labor Power or transfer it from another city. See “SP: Training and Transfers”.
+				[NEWLINE][NEWLINE]Each new city starts with 1 Labor Power. Your first [ICON_CAPITAL] Capital receives 1 more. If you start in a later era, it also receives 1 Labor Power for each additional Worker that start would have given you, even above its limit. A city gains 1 Labor Power the first time it reaches each new City Size. When you adopt Citizenship, your Capital receives 1 Labor Power, and each city you found afterwards receives 1 more, even above its limit. You can also train Labor Power or transfer it from another city. See “SP: Training and Transfers”.
 				[NEWLINE][NEWLINE]A city’s [ICON_CITIZEN] Population determines its City Size and hence its Labor Power limit.
 				[NEWLINE][ICON_BULLET]Town (1–5) — 3 Labor Power
 				[NEWLINE][ICON_BULLET]Small (6–14) — 4 Labor Power
@@ -17755,6 +17771,7 @@
 				[NEWLINE][ICON_BULLET]XL (40–59) — 15 Labor Power
 				[NEWLINE][ICON_BULLET]XXL (60–79) — 20 Labor Power
 				[NEWLINE][ICON_BULLET]Global (80 or more) — 30 Labor Power
+				[NEWLINE][NEWLINE]The owner of the Pyramids gets +1 to this limit in every city. Every 3 turns, each of the owner’s cities below its limit also receives 1 Labor Power. Labor Power on its way to a city counts toward the limit. Cities being razed receive none.
 				[NEWLINE][NEWLINE]Labor Power costs no maintenance. A city that loses [ICON_CITIZEN] Population keeps its Labor Power, but cannot train or receive more while at or above its limit. When a city changes hands, its Labor Power goes with it.
 			</Text>
 		</Row>
@@ -17831,14 +17848,14 @@
 				You need not buy every tile between two cities to connect them. You can build roads outside your borders, though each tile requires more Labor Power. Outside your borders, Labor Power only follows road plans and explicit orders.
 				[NEWLINE][NEWLINE]The tile must be within 30 tiles of one of your cities and on the same landmass or in nearby waters. The amount of Labor Power required depends on who owns the tile.
 				[NEWLINE][ICON_BULLET]Unclaimed land requires 2 Labor Power per tile. You can build roads, make repairs and build Improvements permitted outside your borders.
-				[NEWLINE][ICON_BULLET]Foreign territory requires 2 Labor Power per tile. You can build roads and make repairs with Open Borders or when a City-State has asked you for a road.
+				[NEWLINE][ICON_BULLET]Foreign territory requires 2 Labor Power per tile. You can build roads and make repairs with Open Borders or when a City-State has asked you for a road. You can also build and repair roads in the territory of any City-State you are not at war with.
 				[NEWLINE][ICON_BULLET]Enemy territory requires 4 Labor Power per tile for roads and permitted Improvements. Repairs require only 2.
 				[NEWLINE][NEWLINE]Some Improvements can be built in foreign territory. City-States always allow you to enter to build or repair these Improvements. Other civilizations must grant you Open Borders.
 				[NEWLINE][NEWLINE]A single city must supply all the Labor Power for a tile. For example, two cities with 1 Labor Power each cannot join forces to build a road on unclaimed land. The nearest city with enough Labor Power takes the job. If it is busy with other orders, work must wait. If no city qualifies, planned roads wait and you cannot issue a new order on that tile.
-				[NEWLINE][NEWLINE]The extra Labor Power needed outside your borders does not increase construction speed. When the job is done, Labor Power waits there for further orders for up to 2 turns before returning home.
+				[NEWLINE][NEWLINE]The extra Labor Power needed outside your borders does not increase construction speed. Travelling to such a tile usually takes 1 turn, as does the return home. Navigation removes this delay. When the job is done, Labor Power waits there for further orders for up to 2 turns before returning home.
 				[NEWLINE][NEWLINE]Only one player can work on a tile at a time. The owner’s orders come first, followed by other players’ orders, then the owner’s automatic construction. If your work stops, the list shows why. Work resumes when the tile is free. In foreign territory, the old Improvement remains in place until its replacement is complete.
 				[NEWLINE][NEWLINE]Remember to guard your Labor Power in enemy territory! You must have a combat unit on or adjacent to the work site. Each of your land combat units in that enemy’s territory can support 2 Labor Power there. Even after you finish the road, you must adopt Lightning Warfare to use it in enemy territory.
-				[NEWLINE][NEWLINE]If an enemy combat unit enters a work site, at home or abroad, you lose the Labor Power working there. It returns to its home city after 5 turns. You cannot start work on a tile occupied by a visible enemy combat unit. Barbarians count as enemies.
+				[NEWLINE][NEWLINE]If an enemy combat unit enters a work site, at home or abroad, work stops, but you lose no Labor Power and the tile keeps the progress already made. The Labor Power can take on other projects until the enemy leaves. Barbarians count as enemies.
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_ADVISOR_QUESTION">
@@ -17853,11 +17870,10 @@
 				[NEWLINE][ICON_BULLET]Iron Working, Civil Service, Steam Power and Advanced Engineering each grant +25% construction speed.
 				[NEWLINE][ICON_BULLET]Adopting Liberty grants +25%.
 				[NEWLINE][ICON_BULLET]The Ottoman Trait, Pax Ottomana, grants +25%.
-				[NEWLINE][ICON_BULLET]The Pyramids grant a total of +50%, half of which replaces the free Workers.
+				[NEWLINE][ICON_BULLET]The Pyramids grant +25%.
 				[NEWLINE][NEWLINE]Brazilian Labor works 25% faster than an ordinary Worker, so Brazil’s Labor Power also starts with a 25% higher base rate. The following modifiers multiply the result of the bonuses above.
 				[NEWLINE][ICON_BULLET]Five-Year Plan grants +100% construction speed for Mines, Quarries, Lumber Mills, Oil Wells, Offshore Platforms, Workboats and Natural Gas Drilling.
 				[NEWLINE][ICON_BULLET]Maritime Infrastructure grants +50% construction speed at sea. Where Five-Year Plan also applies, the two bonuses add up to +150%.
-				[NEWLINE][ICON_BULLET]Citizenship grants +100% construction speed in a city for the first 15 turns after you found or capture it, in place of free Workers.
 				[NEWLINE][NEWLINE]Fishery allows Labor Power to work at sea. After researching Automation, click “Automation” in the Build View to develop unimproved resources and repair pillaged Tile Improvements immediately. You may do this repeatedly. Automation skips tiles with orders, tiles with automatic construction disabled and Unique Improvements under construction. It does not build roads, clear Fallout or develop water tiles without resources.
 			</Text>
 		</Row>
@@ -17871,8 +17887,8 @@
 			<Text>
 				With Labor Power enabled, no civilization or City-State starts the game with Workers. They can no longer train, purchase or receive them.
 				[NEWLINE][NEWLINE]Militia can no longer use “Demobilize” to become Workers. Militia, Legions, Archaeologists and Great People can still build their usual Improvements. As the Inca, you can click a Hill with [ICON_RES_SHEEP] Sheep in the Build View and select “Remove Sheep”.
-				[NEWLINE][NEWLINE]When exploring Ancient Ruins or demanding tribute from a City-State, a reward that would have given you a Worker now completes one project that has yet to begin. The nearest city with an eligible project gets the benefit. If no project qualifies, this reward is unavailable.
-				[NEWLINE][NEWLINE]The Pyramids and Citizenship now increase construction speed in place of free Workers. See “SP: Labor Power and Construction Speed”.
+				[NEWLINE][NEWLINE]When exploring Ancient Ruins or demanding tribute from a City-State, a reward that would have given you a Worker now gives 1 Labor Power to your nearest city below its limit. If every city is at its limit, the nearest one gets it and may exceed the limit. Cities being razed are not eligible. Without an eligible city, this reward is unavailable. Computer players demand Labor Power from City-States too.
+				[NEWLINE][NEWLINE]Citizenship grants 1 Labor Power in place of each free Worker. The Pyramids no longer grant free Workers. They raise the Labor Power limit and regularly replenish Labor Power instead. See “SP: Labor Power”.
 				[NEWLINE][NEWLINE]Computer players and City-States also use Labor Power. They plan their own roads but do not transfer Labor Power between cities. They no longer receive free resource Improvements when you enter a new era.
 				[NEWLINE][NEWLINE]Computer players train more Labor Power as work piles up. They retain one fifth of the Worker construction speed bonus for their difficulty level. This amounts to +40% on Microstate, +60% on Rising Powers and +100% on Superpowers.
 				[NEWLINE][NEWLINE]A City-State starts with 1 Labor Power in its [ICON_CAPITAL] Capital and never trains more. When there is no other work to do, a City-State may also clear Jungle to build Farms. Barbarians have no Labor Power.

@@ -15505,7 +15505,7 @@
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_REWARD">
-			<Text>完成一项地块工程</Text>
+			<Text>1点劳动力</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_WHY_STOPPED">
 			<Text>该项工程已停工。</Text>
@@ -15786,6 +15786,12 @@
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_LOST_TEXT">
 			<Text>损失了{3}点劳动力，{2}回合后在原城恢复。[NEWLINE]{1}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_GAINED">
+			<Text>获得劳动力</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_GAINED_TEXT">
+			<Text>{1}获得了{3}点劳动力。</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_MORE">
 			<Text>另有{1}处</Text>
 		</Row>
@@ -16017,21 +16023,21 @@
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_SUMMARY">
 			<Text>
 				新城百废待兴，你是先建造粮仓，还是先训练劳动力呢？若有别的城市闲着，大可让新城先建造粮仓，从别处调些劳动力过来。
-				[NEWLINE][NEWLINE]按J键打开工程界面，点击“调配”，依次选择调出城市、调入城市和数量。无论两城相距多远，有无道路相连，调出的劳动力都会立即离开本城，下回合即可在新城施工。
+				[NEWLINE][NEWLINE]按J键打开工程界面，点击“调配”，依次选择调出城市、调入城市和数量。无论两城相距多远，有无道路相连，调出的劳动力都会立即离开本城，下回合即可在新城施工。启用海事政策后，劳动力会立即抵达。
 				[NEWLINE][NEWLINE]调配时优先调出空闲的劳动力。若调走正在施工的劳动力，已完成的工程进度仍会保留。每座城市至少要留下1点劳动力。傀儡城市可以调入和调出劳动力，正在被夷平的城市只能调出。
 				[NEWLINE][NEWLINE]请注意，调配一经确认便无法撤销。要想调回这批劳动力，须等其抵达后再调配一次。若调入城市在途中易主，劳动力会返回原来的城市。
 				[NEWLINE][NEWLINE]你也可以在城市的生产列表中选择“劳动力”。在标准速度下，每训练1点劳动力需要10[ICON_PRODUCTION]产能，费用不随时代和已有劳动力的数量而增加。你还可以直接用[ICON_GOLD]金钱购买。训练或购买后，本城立即增加1点劳动力，地图上不会出现工人单位。
 				[NEWLINE][NEWLINE]直接选择训练劳动力会暂停本城原来的生产项目，训练完毕后再继续生产。你也可以将其加入生产队列。选择“劳动力（连续训练）”，本城就会一直训练到劳动力达到上限为止。
-				[NEWLINE][NEWLINE]傀儡城市和正在被夷平的城市不能训练劳动力。训练和调配均受城市规模的限制，正在调入的劳动力也计算在内。
+				[NEWLINE][NEWLINE]傀儡城市和正在被夷平的城市不能训练劳动力。不过，拥有“贵族共和”特性的文明可以在傀儡城市中用[ICON_GOLD]金钱购买劳动力。训练和调配均受城市规模的限制，正在调入的劳动力也计算在内。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_CHICHEN_ITZA_HELP_LABOR_POWER">
-			<Text>需要开启自主政策树。地块设施建造速度+50%。所有平民单位+1[ICON_MOVES]移动力。[NEWLINE][NEWLINE]研究考古学后+2[ICON_TOURISM]魅力产出。</Text>
+			<Text>需要开启自主政策树。地块设施建造速度+25%。所有平民单位+1[ICON_MOVES]移动力。[NEWLINE][NEWLINE]研究考古学后+2[ICON_TOURISM]魅力产出。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_CITIZENSHIP_HELP_LABOR_POWER">
 			<Text>
 				[COLOR_POSITIVE_TEXT]公民制度[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]新建或占领的城市在前15回合内，地块设施建造速度+100%。
+				[NEWLINE][ICON_BULLET]每座新建立的城市额外获得1点劳动力，[ICON_CAPITAL]首都立刻获得1点劳动力。
 				[NEWLINE][ICON_BULLET]每座城市+2[ICON_RES_MANPOWER]人力。
 				[NEWLINE][ICON_BULLET]已有城市和新建城市获得一次性的25点[ICON_PRODUCTION]产能（标准速度下）。
 			</Text>
@@ -16057,16 +16063,16 @@
 			<Text>可在工程界面（J）中使用“自动化”，立即开发尚未改良的资源并修复被劫掠的地块设施。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_BUTTON">
-			<Text>勒索城邦完成一项工程（损失{1_NumInfluence}[ICON_INFLUENCE]影响力）</Text>
+			<Text>勒索1点劳动力（损失{1_NumInfluence}[ICON_INFLUENCE]影响力）</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_COST_NO_LABOR_POWER">
 			<Text>需修建{1}格，工期未定，每回合维护费{2}[ICON_GOLD]金钱</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_AT_SEA">
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_AT_SEA_TECH_FISHERY">
 			<Text>允许劳动力在海上施工。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GOODY_CHOOSE_WORKER_LABOR_POWER">
-			<Text>说服部落为附近的己方城市立即完成一项地块工程。</Text>
+			<Text>说服部落为附近的己方城市提供1点劳动力。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TECH_ADV_ENGINEERING_HELP_LABOR_POWER">
 			<Text>研究这项科技将解锁新的建筑、奇观、单位和精英单位。[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]地块设施[ENDCOLOR]建造速度+25%。[NEWLINE][NEWLINE]允许[COLOR_POSITIVE_TEXT]劳动力[ENDCOLOR]挖掘隧道和破冰。</Text>
@@ -16145,6 +16151,15 @@
 		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRANSFER_TURNS">
 			<Text>调配劳动力所需回合数{1}。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRANSFER_TURNS_POLICY_EXPLORATION">
+			<Text>启用海事政策后，在城市间调配的劳动力立即抵达，不再需要1回合。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_REFILL_INTERVAL">
+			<Text>每{3}回合，劳动力未达上限的城市各获得1点劳动力。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRAVEL_TURNS">
+			<Text>劳动力前往境外施工和返回原城所需回合数{1}。</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_ENEMY_LAND_PER_UNIT">
 			<Text>每个进入敌方境内的己方陆军战斗单位可支持的劳动力{1}。</Text>
 		</Row>
@@ -16163,7 +16178,7 @@
 				[NEWLINE][NEWLINE]建立新游戏时，在高级设置中勾选“SP-拓展 劳动力”，各城市就会用本城的劳动力自动建造和修复地块设施。你仍可以指定在哪个地块建造何种设施。至于道路修到哪里，何时修建，则完全由你决定。该选项默认关闭，游戏开始后不能更改。
 				[NEWLINE][NEWLINE]按J键或点击小地图旁的锤子按钮，打开工程界面。左侧列出了你的城市、规划中的道路及境外的建造指令。点击一座城市或该城的地块，即可查看本城的建造指令及自动建造的地块设施。
 				[NEWLINE][NEWLINE]城市名称旁的锤子显示正在施工的劳动力和本城的劳动力总数。举例来说，2/3表示本城共有3点劳动力，其中2点正在施工。若有空闲的劳动力，锤子就会变成蓝色。
-				[NEWLINE][NEWLINE]新建城市获得1点劳动力，初始[ICON_CAPITAL]首都额外获得1点。城市每达到一个新的规模，劳动力+1。城市规模降低后再回升，不会重复获得劳动力。你还可以在城市中训练劳动力，或从其他城市调入。详见“SP：训练和调配劳动力”条目。
+				[NEWLINE][NEWLINE]新建城市获得1点劳动力，初始[ICON_CAPITAL]首都额外获得1点。若选择较晚的时代开局，多赠送的工人也会改为初始首都的劳动力，每名工人1点，不受劳动力上限的限制。城市每达到一个新的规模，劳动力+1。城市规模降低后再回升，不会重复获得劳动力。推行公民制度时，首都立刻获得1点劳动力，此后每座新建城市额外获得1点，不受劳动力上限的限制。你还可以在城市中训练劳动力，或从其他城市调入。详见“SP：训练和调配劳动力”条目。
 				[NEWLINE][NEWLINE]城市规模决定了本城的劳动力上限。
 				[NEWLINE][ICON_BULLET]小镇（1至5[ICON_CITIZEN]人口）　3点
 				[NEWLINE][ICON_BULLET]小型城市（6至14[ICON_CITIZEN]人口）　4点
@@ -16172,6 +16187,7 @@
 				[NEWLINE][ICON_BULLET]特大城市（40至59[ICON_CITIZEN]人口）　15点
 				[NEWLINE][ICON_BULLET]巨型城市（60至79[ICON_CITIZEN]人口）　20点
 				[NEWLINE][ICON_BULLET]大都会（80[ICON_CITIZEN]人口及以上）　30点
+				[NEWLINE][NEWLINE]拥有大金字塔时，每座城市的劳动力上限+1。每3回合，劳动力未达上限的城市各获得1点劳动力。正在调入的劳动力也计算在内，正在被夷平的城市无法获得。
 				[NEWLINE][NEWLINE]劳动力无需支付维护费。[ICON_CITIZEN]人口减少时，已有的劳动力仍会保留。若达到或超过上限，本城便不能再训练或调入劳动力。城市易主时，劳动力也随之转归新主人所有。
 			</Text>
 		</Row>
@@ -16248,14 +16264,14 @@
 				为了连接两座城市，你不必先将沿途的土地全部买下。在境外也可以修路，不过每格需要的劳动力更多，而且须由你规划道路或下达建造指令。
 				[NEWLINE][NEWLINE]施工地块须在己方城市30格以内，并且与该城位于同一块陆地上或在其附近的水域。每格所需的劳动力取决于地块的归属。
 				[NEWLINE][ICON_BULLET]无主地块　每格需2点劳动力。可以修建道路、进行修复，还可以建造部分允许建在境外的设施。
-				[NEWLINE][ICON_BULLET]他国境内　每格需2点劳动力。对方开放边境，或城邦委托你修建道路时，可以修路和进行修复。
+				[NEWLINE][ICON_BULLET]他国境内　每格需2点劳动力。对方开放边境，或城邦委托你修建道路时，可以修路和进行修复。在未与你交战的城邦境内，即使没有开放边境，也可以修建和修复道路。
 				[NEWLINE][ICON_BULLET]敌方境内　修建道路或建造当地允许的设施，每格需4点劳动力。修复只需2点。
 				[NEWLINE][NEWLINE]有些地块设施允许建在他国境内。建造和修复这类设施时，城邦总是允许你进入，其他文明则须开放边境。
 				[NEWLINE][NEWLINE]每个地块由一座城市负责。举例来说，境外修路每格需要2点劳动力时，附近两座城市各有1点劳动力，也不能合在一起修建。能派出足够劳动力的城市中，由离该地块最近的城市负责。若本城正忙于其他指令，就得等一等。若没有一座城市符合条件，已规划的道路会等待，也无法在该地块下达新的建造指令。
-				[NEWLINE][NEWLINE]境外施工所需的额外劳动力不会提高建造速度。完工后，劳动力会在当地等候新的指令，至多停留2回合便返回原城。
+				[NEWLINE][NEWLINE]境外施工所需的额外劳动力不会提高建造速度。前往境外施工和返回原城通常各需1回合，研究导航术后则可立即抵达。完工后，劳动力会在当地等候新的指令，至多停留2回合便返回原城。
 				[NEWLINE][NEWLINE]同一地块同一时间只允许一方施工。地块所属文明的建造指令最优先，其次是其他文明的建造指令，最后才是地块所属文明的自动建造。你的工程因此停工时，列表中会显示原因，待对方完工或取消指令后再继续。在他国境内改建设施时，原有设施会保留到新设施建成为止。
 				[NEWLINE][NEWLINE]在敌方境内施工，别忘了派兵掩护！施工地块或相邻地块上必须有己方战斗单位。每个进入该敌国境内的己方陆军战斗单位可支持2点劳动力在当地施工。即使道路已经修通，也须推行“闪电战”政策才能使用敌方境内的道路。
-				[NEWLINE][NEWLINE]无论在境内还是境外，若敌方战斗单位进入施工地块，你就会损失在该地块施工的劳动力，5回合后在原城恢复。若地块上有你能看见的敌方战斗单位，就无法在此开工。蛮族也算在内。
+				[NEWLINE][NEWLINE]无论在境内还是境外，若敌方战斗单位进入施工地块，施工就会中断，但不会损失劳动力，已完成的工程进度也会保留。这些劳动力可以先去做其他工程，待敌军离开后再继续施工。蛮族也算在内。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_ADVISOR_QUESTION">
@@ -16270,11 +16286,10 @@
 				[NEWLINE][ICON_BULLET]铁器、文官制度、蒸汽机、高级工程学　每研究一项，建造速度+25%。
 				[NEWLINE][ICON_BULLET]开启自主政策树　建造速度+25%。
 				[NEWLINE][ICON_BULLET]奥斯曼的文明特性“苏丹法典”　建造速度+25%。
-				[NEWLINE][ICON_BULLET]大金字塔　建造速度共计+50%，其中一半取代原来赠送的工人。
+				[NEWLINE][ICON_BULLET]大金字塔　建造速度+25%。
 				[NEWLINE][NEWLINE]巴西劳工的建造速度比普通工人快25%，因此巴西的劳动力也享有这项加成。以下各项加成再与上述加成相乘计算。
 				[NEWLINE][ICON_BULLET]五年计划　矿井、采石场、伐木场、油井、海上钻井平台、捕捞船和天然气钻井的建造速度+100%。
 				[NEWLINE][ICON_BULLET]海上设施　海上工程的建造速度+50%。若同时享有五年计划的加成，两项相加，共计+150%。
-				[NEWLINE][ICON_BULLET]公民制度　新建或占领的城市在前15回合内，地块设施建造速度+100%。这项加成取代原来赠送的工人。
 				[NEWLINE][NEWLINE]研究渔业后，劳动力就可以在海上施工。研究自动化后，在工程界面中点击“自动化”，可立即开发尚未改良的资源并修复被劫掠的地块设施。该指令可以重复使用，但不会修建道路、清除核辐射或开发没有资源的海域。已有建造指令、已禁止自动建造或正在建造特色设施的地块不受影响。
 			</Text>
 		</Row>
@@ -16288,8 +16303,8 @@
 			<Text>
 				启用劳动力后，所有文明和城邦在游戏开始时都没有工人，以后也无法训练、购买或获得工人。
 				[NEWLINE][NEWLINE]民兵单位不能再“解甲归田”转为工人。民兵、罗马军团、考古学家及伟人仍可建造各自原有的地块设施。使用印加文明时，你可以在工程界面中点击有[ICON_RES_SHEEP]羊的丘陵，选择“铲除羊群”。
-				[NEWLINE][NEWLINE]探索远古遗迹或勒索城邦时，原来赠送工人的奖励改为替你立即完成一项尚未开工的工程。若有多座城市符合条件，优先选择最近的一座。若没有合适的工程，就不会出现这项奖励。
-				[NEWLINE][NEWLINE]大金字塔和公民制度不再赠送工人，改为提高地块设施建造速度。详见“SP：劳动力的建造速度”条目。
+				[NEWLINE][NEWLINE]探索远古遗迹或勒索城邦时，原来赠送工人的奖励改为1点劳动力，由距离最近且未达上限的己方城市获得。若所有城市都已达到上限，则由最近的城市获得，可以超出上限。正在被夷平的城市除外。若没有合适的城市，就不会出现这项奖励。电脑也会向城邦勒索劳动力。
+				[NEWLINE][NEWLINE]公民制度原来赠送的工人改为劳动力，每名工人改为1点。大金字塔不再赠送工人，改为提高劳动力上限并定期补充劳动力。详见“SP：劳动力”条目。
 				[NEWLINE][NEWLINE]电脑和城邦也使用劳动力。它们会自行规划道路，但不会在城市之间调配劳动力。你进入新时代时，它们也不再免费获得开发资源的地块设施。
 				[NEWLINE][NEWLINE]待建工程较多时，电脑会训练劳动力。电脑只保留相应难度下工人建造速度加成的五分之一。“弹丸之地”为+40%，“地区势力”为+60%，“超级大国”为+100%。
 				[NEWLINE][NEWLINE]城邦的[ICON_CAPITAL]首都最初只有1点劳动力，城邦也不会训练劳动力。没有其他工程时，城邦还会清除丛林，建造农场。蛮族没有劳动力。

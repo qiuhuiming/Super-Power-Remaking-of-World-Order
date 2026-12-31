@@ -1652,9 +1652,11 @@ AutomationTButton = {
     end
 };
 LuaEvents.UnitPanelBuildAddin(AutomationTButton);
--- Already synchronized by the DLL. Recompute reservations here without broadcasting tile changes.
-GameEvents.LaborPowerAutomation.Add(function()
-    ImproveTiles(true, false)
+-- Already synchronized by the DLL, which leaves the condition to us. Recompute reservations here without broadcasting tile changes.
+GameEvents.LaborPowerAutomation.Add(function(iPlayer)
+    if Players[iPlayer]:HasTech(GameInfoTypes["TECH_AUTOMATION_T"]) then
+        ImproveTiles(true, false)
+    end
 end)
 
 print("UnitSpecialButtons Check Success!")

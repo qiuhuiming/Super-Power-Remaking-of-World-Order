@@ -15320,7 +15320,7 @@
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_REWARD">
-			<Text>完成一項地塊工程</Text>
+			<Text>1點勞動力</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_WHY_STOPPED">
 			<Text>該項工程已停工。</Text>
@@ -15601,6 +15601,12 @@
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_LOST_TEXT">
 			<Text>損失了{3}點勞動力，{2}回合後在原城恢復。[NEWLINE]{1}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_GAINED">
+			<Text>獲得勞動力</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_GAINED_TEXT">
+			<Text>{1}獲得了{3}點勞動力。</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_MORE">
 			<Text>另有{1}處</Text>
 		</Row>
@@ -15832,21 +15838,21 @@
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_TRAINING_SUMMARY">
 			<Text>
 				新城百廢待興，你是先建造糧倉，還是先訓練勞動力呢？若有別的城市閒著，大可讓新城先建造糧倉，從別處調些勞動力過來。
-				[NEWLINE][NEWLINE]按J鍵打開工程介面，點擊「調配」，依次選擇調出城市、調入城市和數量。無論兩城相距多遠，有無道路相連，調出的勞動力都會立即離開本城，下回合即可在新城施工。
+				[NEWLINE][NEWLINE]按J鍵打開工程介面，點擊「調配」，依次選擇調出城市、調入城市和數量。無論兩城相距多遠，有無道路相連，調出的勞動力都會立即離開本城，下回合即可在新城施工。啟用海事政策後，勞動力會立即抵達。
 				[NEWLINE][NEWLINE]調配時優先調出空閒的勞動力。若調走正在施工的勞動力，已完成的工程進度仍會保留。每座城市至少要留下1點勞動力。傀儡城市可以調入和調出勞動力，正在被夷平的城市只能調出。
 				[NEWLINE][NEWLINE]請注意，調配一經確認便無法撤銷。要想調回這批勞動力，須等其抵達後再調配一次。若調入城市在途中易主，勞動力會返回原來的城市。
 				[NEWLINE][NEWLINE]你也可以在城市的生產列表中選擇「勞動力」。在標準速度下，每訓練1點勞動力需要10[ICON_PRODUCTION]產能，費用不隨時代和已有勞動力的數量而增加。你還可以直接用[ICON_GOLD]金幣購買。訓練或購買後，本城立即增加1點勞動力，地圖上不會出現工人單位。
 				[NEWLINE][NEWLINE]直接選擇訓練勞動力會暫停本城原來的生產項目，訓練完畢後再繼續生產。你也可以將其加入生產隊列。選擇「勞動力（連續訓練）」，本城就會一直訓練到勞動力達到上限為止。
-				[NEWLINE][NEWLINE]傀儡城市和正在被夷平的城市不能訓練勞動力。訓練和調配均受城市規模的限制，正在調入的勞動力也計算在內。
+				[NEWLINE][NEWLINE]傀儡城市和正在被夷平的城市不能訓練勞動力。不過，擁有「至尊之邦」特性的文明可以在傀儡城市中用[ICON_GOLD]金錢購買勞動力。訓練和調配均受城市規模的限制，正在調入的勞動力也計算在內。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_WONDER_CHICHEN_ITZA_HELP_LABOR_POWER">
-			<Text>需要開啟自主政策樹。地塊設施建造速度+50%。所有平民單位+1[ICON_MOVES]移動力。[NEWLINE][NEWLINE]研究考古學後+2[ICON_TOURISM]旅遊業績產出。</Text>
+			<Text>需要開啟自主政策樹。地塊設施建造速度+25%。所有平民單位+1[ICON_MOVES]移動力。[NEWLINE][NEWLINE]研究考古學後+2[ICON_TOURISM]旅遊業績產出。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_CITIZENSHIP_HELP_LABOR_POWER">
 			<Text>
 				[COLOR_POSITIVE_TEXT]公民制度[ENDCOLOR]
-				[NEWLINE][ICON_BULLET]新建或佔領的城市在前15回合內，地塊設施建造速度+100%。
+				[NEWLINE][ICON_BULLET]每座新建立的城市額外獲得1點勞動力，[ICON_CAPITAL]首都立刻獲得1點勞動力。
 				[NEWLINE][ICON_BULLET]每座城市+2[ICON_RES_MANPOWER]人力。
 				[NEWLINE][ICON_BULLET]已有城市和新建城市獲得一次性的25點[ICON_PRODUCTION]產能（標準速度下）。
 			</Text>
@@ -15872,16 +15878,16 @@
 			<Text>可在工程介面（J）中使用「自動化」，立即開發尚未改良的資源並修復被劫掠的地塊設施。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_BUTTON">
-			<Text>勒索城邦完成一項工程（損失{1_NumInfluence}[ICON_INFLUENCE]影響力）</Text>
+			<Text>勒索1點勞動力（損失{1_NumInfluence}[ICON_INFLUENCE]影響力）</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_COST_NO_LABOR_POWER">
 			<Text>需修建{1}格，工期未定，每回合維護費{2}[ICON_GOLD]金幣</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_AT_SEA">
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_AT_SEA_TECH_FISHERY">
 			<Text>允許勞動力在海上施工。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GOODY_CHOOSE_WORKER_LABOR_POWER">
-			<Text>說服部落為附近的己方城市立即完成一項地塊工程。</Text>
+			<Text>說服部落為附近的己方城市提供1點勞動力。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TECH_ADV_ENGINEERING_HELP_LABOR_POWER">
 			<Text>研究這項科技將解鎖新的建築、奇跡、單位和精英單位。[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]地塊設施[ENDCOLOR]建造速度+25%。[NEWLINE][NEWLINE]允許[COLOR_POSITIVE_TEXT]勞動力[ENDCOLOR]挖掘隧道和破冰。</Text>
@@ -15960,6 +15966,15 @@
 		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRANSFER_TURNS">
 			<Text>調配勞動力所需回合數{1}。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRANSFER_TURNS_POLICY_EXPLORATION">
+			<Text>啟用海事政策後，在城市間調配的勞動力立即抵達，不再需要1回合。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_REFILL_INTERVAL">
+			<Text>每{3}回合，勞動力未達上限的城市各獲得1點勞動力。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_TRAVEL_TURNS">
+			<Text>勞動力前往境外施工和返回原城所需回合數{1}。</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LABOR_POWER_BONUS_ENEMY_LAND_PER_UNIT">
 			<Text>每個進入敵方境內的己方陸軍戰鬥單位可支持的勞動力{1}。</Text>
 		</Row>
@@ -15978,7 +15993,7 @@
 				[NEWLINE][NEWLINE]建立新遊戲時，在高級設置中勾選「SP-拓展 勞動力」，各城市就會用本城的勞動力自動建造和修復地塊設施。你仍可以指定在哪個地塊建造何種設施。至於道路修到哪裡，何時修建，則完全由你決定。該選項默認關閉，遊戲開始後不能更改。
 				[NEWLINE][NEWLINE]按J鍵或點擊小地圖旁的錘子按鈕，打開工程介面。左側列出了你的城市、規劃中的道路及境外的建造指令。點擊一座城市或該城的地塊，即可查看本城的建造指令及自動建造的地塊設施。
 				[NEWLINE][NEWLINE]城市名稱旁的錘子顯示正在施工的勞動力和本城的勞動力總數。舉例來說，2/3表示本城共有3點勞動力，其中2點正在施工。若有空閒的勞動力，錘子就會變成藍色。
-				[NEWLINE][NEWLINE]新建城市獲得1點勞動力，初始[ICON_CAPITAL]首都額外獲得1點。城市每達到一個新的規模，勞動力+1。城市規模降低後再回升，不會重複獲得勞動力。你還可以在城市中訓練勞動力，或從其他城市調入。詳見「SP：訓練和調配勞動力」條目。
+				[NEWLINE][NEWLINE]新建城市獲得1點勞動力，初始[ICON_CAPITAL]首都額外獲得1點。若選擇較晚的時代開局，多贈送的工人也會改為初始首都的勞動力，每名工人1點，不受勞動力上限的限制。城市每達到一個新的規模，勞動力+1。城市規模降低後再回升，不會重複獲得勞動力。推行公民制度時，首都立刻獲得1點勞動力，此後每座新建城市額外獲得1點，不受勞動力上限的限制。你還可以在城市中訓練勞動力，或從其他城市調入。詳見「SP：訓練和調配勞動力」條目。
 				[NEWLINE][NEWLINE]城市規模決定了本城的勞動力上限。
 				[NEWLINE][ICON_BULLET]小鎮（1至5[ICON_CITIZEN]人口）　3點
 				[NEWLINE][ICON_BULLET]小型城市（6至14[ICON_CITIZEN]人口）　4點
@@ -15987,6 +16002,7 @@
 				[NEWLINE][ICON_BULLET]特大城市（40至59[ICON_CITIZEN]人口）　15點
 				[NEWLINE][ICON_BULLET]巨型城市（60至79[ICON_CITIZEN]人口）　20點
 				[NEWLINE][ICON_BULLET]大都會（80[ICON_CITIZEN]人口及以上）　30點
+				[NEWLINE][NEWLINE]擁有大金字塔時，每座城市的勞動力上限+1。每3回合，勞動力未達上限的城市各獲得1點勞動力。正在調入的勞動力也計算在內，正在被夷平的城市無法獲得。
 				[NEWLINE][NEWLINE]勞動力無需支付維護費。[ICON_CITIZEN]人口減少時，已有的勞動力仍會保留。若達到或超過上限，本城便不能再訓練或調入勞動力。城市易主時，勞動力也隨之轉歸新主人所有。
 			</Text>
 		</Row>
@@ -16063,14 +16079,14 @@
 				為了連接兩座城市，你不必先將沿途的土地全部買下。在境外也可以修路，不過每格需要的勞動力更多，而且須由你規劃道路或下達建造指令。
 				[NEWLINE][NEWLINE]施工地塊須在己方城市30格以內，並且與該城位於同一塊陸地上或在其附近的水域。每格所需的勞動力取決於地塊的歸屬。
 				[NEWLINE][ICON_BULLET]無主地塊　每格需2點勞動力。可以修建道路、進行修復，還可以建造部分允許建在境外的設施。
-				[NEWLINE][ICON_BULLET]他國境內　每格需2點勞動力。對方開放邊境，或城邦委託你修建道路時，可以修路和進行修復。
+				[NEWLINE][ICON_BULLET]他國境內　每格需2點勞動力。對方開放邊境，或城邦委託你修建道路時，可以修路和進行修復。在未與你交戰的城邦境內，即使沒有開放邊境，也可以修建和修復道路。
 				[NEWLINE][ICON_BULLET]敵方境內　修建道路或建造當地允許的設施，每格需4點勞動力。修復只需2點。
 				[NEWLINE][NEWLINE]有些地塊設施允許建在他國境內。建造和修復這類設施時，城邦總是允許你進入，其他文明則須開放邊境。
 				[NEWLINE][NEWLINE]每個地塊由一座城市負責。舉例來說，境外修路每格需要2點勞動力時，附近兩座城市各有1點勞動力，也不能合在一起修建。能派出足夠勞動力的城市中，由離該地塊最近的城市負責。若本城正忙於其他指令，就得等一等。若沒有一座城市符合條件，已規劃的道路會等待，也無法在該地塊下達新的建造指令。
-				[NEWLINE][NEWLINE]境外施工所需的額外勞動力不會提高建造速度。完工後，勞動力會在當地等候新的指令，至多停留2回合便返回原城。
+				[NEWLINE][NEWLINE]境外施工所需的額外勞動力不會提高建造速度。前往境外施工和返回原城通常各需1回合，研究導航術後則可立即抵達。完工後，勞動力會在當地等候新的指令，至多停留2回合便返回原城。
 				[NEWLINE][NEWLINE]同一地塊同一時間只允許一方施工。地塊所屬文明的建造指令最優先，其次是其他文明的建造指令，最後才是地塊所屬文明的自動建造。你的工程因此停工時，列表中會顯示原因，待對方完工或取消指令後再繼續。在他國境內改建設施時，原有設施會保留到新設施建成為止。
 				[NEWLINE][NEWLINE]在敵方境內施工，別忘了派兵掩護！施工地塊或相鄰地塊上必須有己方戰鬥單位。每個進入該敵國境內的己方陸軍戰鬥單位可支持2點勞動力在當地施工。即使道路已經修通，也須推行「閃電戰」政策才能使用敵方境內的道路。
-				[NEWLINE][NEWLINE]無論在境內還是境外，若敵方戰鬥單位進入施工地塊，你就會損失在該地塊施工的勞動力，5回合後在原城恢復。若地塊上有你能看見的敵方戰鬥單位，就無法在此開工。蠻族也算在內。
+				[NEWLINE][NEWLINE]無論在境內還是境外，若敵方戰鬥單位進入施工地塊，施工就會中斷，但不會損失勞動力，已完成的工程進度也會保留。這些勞動力可以先去做其他工程，待敵軍離開後再繼續施工。蠻族也算在內。
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LABOR_POWER_ABROAD_ADVISOR_QUESTION">
@@ -16085,11 +16101,10 @@
 				[NEWLINE][ICON_BULLET]鐵器、文官制度、蒸汽機、高級工程學　每研究一項，建造速度+25%。
 				[NEWLINE][ICON_BULLET]開啟自主政策樹　建造速度+25%。
 				[NEWLINE][ICON_BULLET]奧斯曼的文明特性「蘇丹法典」　建造速度+25%。
-				[NEWLINE][ICON_BULLET]大金字塔　建造速度共計+50%，其中一半取代原來贈送的工人。
+				[NEWLINE][ICON_BULLET]大金字塔　建造速度+25%。
 				[NEWLINE][NEWLINE]巴西勞工的建造速度比普通工人快25%，因此巴西的勞動力也享有這項加成。以下各項加成再與上述加成相乘計算。
 				[NEWLINE][ICON_BULLET]五年計劃　礦井、採石場、伐木場、油井、海上鑽井平臺、捕撈船和天然氣鑽井的建造速度+100%。
 				[NEWLINE][ICON_BULLET]海上設施　海上工程的建造速度+50%。若同時享有五年計劃的加成，兩項相加，共計+150%。
-				[NEWLINE][ICON_BULLET]公民制度　新建或佔領的城市在前15回合內，地塊設施建造速度+100%。這項加成取代原來贈送的工人。
 				[NEWLINE][NEWLINE]研究漁業後，勞動力就可以在海上施工。研究自動化後，在工程介面中點擊「自動化」，可立即開發尚未改良的資源並修復被劫掠的地塊設施。該指令可以重複使用，但不會修建道路、清除核輻射或開發沒有資源的海域。已有建造指令、已禁止自動建造或正在建造特色設施的地塊不受影響。
 			</Text>
 		</Row>
@@ -16103,8 +16118,8 @@
 			<Text>
 				啟用勞動力後，所有文明和城邦在遊戲開始時都沒有工人，以後也無法訓練、購買或獲得工人。
 				[NEWLINE][NEWLINE]民兵單位不能再「解甲歸田」轉為工人。民兵、羅馬軍團、考古學家及偉人仍可建造各自原有的地塊設施。使用印加文明時，你可以在工程介面中點擊有[ICON_RES_SHEEP]羊的丘陵，選擇「鏟除羊群」。
-				[NEWLINE][NEWLINE]探索遠古遺跡或勒索城邦時，原來贈送工人的獎勵改為替你立即完成一項尚未開工的工程。若有多座城市符合條件，優先選擇最近的一座。若沒有合適的工程，就不會出現這項獎勵。
-				[NEWLINE][NEWLINE]大金字塔和公民制度不再贈送工人，改為提高地塊設施建造速度。詳見「SP：勞動力的建造速度」條目。
+				[NEWLINE][NEWLINE]探索遠古遺跡或勒索城邦時，原來贈送工人的獎勵改為1點勞動力，由距離最近且未達上限的己方城市獲得。若所有城市都已達到上限，則由最近的城市獲得，可以超出上限。正在被夷平的城市除外。若沒有合適的城市，就不會出現這項獎勵。電腦也會向城邦勒索勞動力。
+				[NEWLINE][NEWLINE]公民制度原來贈送的工人改為勞動力，每名工人改為1點。大金字塔不再贈送工人，改為提高勞動力上限並定期補充勞動力。詳見「SP：勞動力」條目。
 				[NEWLINE][NEWLINE]電腦和城邦也使用勞動力。它們會自行規劃道路，但不會在城市之間調配勞動力。你進入新時代時，它們也不再免費獲得開發資源的地塊設施。
 				[NEWLINE][NEWLINE]待建工程較多時，電腦會訓練勞動力。電腦只保留相應難度下工人建造速度加成的五分之一。「彈丸之地」為+40%，「地區勢力」為+60%，「超級大國」為+100%。
 				[NEWLINE][NEWLINE]城邦的[ICON_CAPITAL]首都最初只有1點勞動力，城邦也不會訓練勞動力。沒有其他工程時，城邦還會清除叢林，建造農場。蠻族沒有勞動力。
