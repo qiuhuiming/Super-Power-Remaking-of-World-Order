@@ -261,6 +261,7 @@ function OnCorpsArmeeSP(iPlayerID, iUnitID)
 		for unit in pPlayer:Units() do
 			-- Armee | Corps
 			if unit == nil 
+			or unit:GetID() == pUnit:GetID() -- the new unit may be deleted below
 			or unit:IsHasPromotion(ArmeeID) 
 			or unit:GetUnitClassType() ~= pUnit:GetUnitClassType() 
 			or unit:GetDomainType() ~= DomainTypes.DOMAIN_LAND 
@@ -278,13 +279,13 @@ function OnCorpsArmeeSP(iPlayerID, iUnitID)
 	if CorpsUnit then
 		CorpsUnit:SetHasPromotion(ArmeeID, true);
 		if iKillRandNum <= iCombineNum then
-			pUnit:Kill(true);
+			pUnit:Kill(true, nil); -- nil: nobody killed it
 		end
 		return;
 	elseif otherUnit then
 		otherUnit:SetHasPromotion(CorpsID, true);
 		if iKillRandNum <= iCombineNum then
-			pUnit:Kill(true);
+			pUnit:Kill(true, nil); -- nil: nobody killed it
 		end
 		return;
 	end
@@ -294,7 +295,7 @@ function OnCorpsArmeeSP(iPlayerID, iUnitID)
 	and not pUnit:IsNoTroops() 
 	and not (pUnit:GetLevel() > 1) 
 	then
-		pUnit:Kill(true);
+		pUnit:Kill(true, nil); -- nil: nobody killed it
 	end
 end
 if PreGame.GetGameOption("GAMEOPTION_SP_CORPS_MODE_DISABLE") == 0 then

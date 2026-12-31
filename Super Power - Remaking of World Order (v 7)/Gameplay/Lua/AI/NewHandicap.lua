@@ -347,14 +347,6 @@ function AIAutoAnnexCity(hexX, hexY, population, citySize)
     if city:IsResistance() and city:GetResistanceTurns() > 5 then
         city:ChangeResistanceTurns(-1)
     end
-    if city:IsPuppet() then
-        if city:GetPopulation() > 10 and not city:IsResistance() then
-            city:SetPuppet(false)
-            city:SetOccupied(true)
-            --city:DoAnnex()
-            print("AI Annexes City!")
-        end
-    end
 end
 Events.SerialEventCityPopulationChanged.Add(AIAutoAnnexCity)
 
@@ -1002,7 +994,7 @@ function MinorLimitUnits(iPlayer, iUnit)
     end
 
     if unit:IsCombatUnit() and unit:GetUnitCombatType() == GameInfoTypes.UNITCOMBAT_RECON and player:GetNumMilitaryUnits() > 5 * player:GetNumCities() then
-        unit:Kill(true);
+        unit:Kill(true, nil); -- nil: nobody killed it. Left out, it would be player 0
         print("Minor Civ removed too many militia units!");
     end
 end
