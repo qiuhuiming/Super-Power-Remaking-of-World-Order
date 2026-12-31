@@ -1,0 +1,46 @@
+-- How much of their army computer players want of each kind of land unit. The DLL mod explains the tables and the numbers in DB/NewTableChanges.sql.
+
+-- The DLL mod makes these tables. An older one lacks them: then they are made here, so that nothing fails, and nobody reads them.
+CREATE TABLE IF NOT EXISTS AI_UnitShareGroups (
+	GroupType text primary key not null,
+	Domain text not null,
+	TargetPercent integer default null,
+	HardMaxPercent integer default null
+);
+CREATE TABLE IF NOT EXISTS AI_UnitShareGroup_Promotions (
+	GroupType text not null,
+	PromotionType text not null
+);
+
+-- Only with the new war AI (SP_SMART_WAR_AI and the two options that it needs). Militia is the only kind with a strict limit.
+INSERT INTO AI_UnitShareGroups(GroupType, Domain, TargetPercent, HardMaxPercent)
+SELECT * FROM (
+	SELECT 'SP_HEAVY_INFANTRY', 'DOMAIN_LAND', 38, NULL UNION ALL		-- Swordsman to Mechanized Infantry
+	SELECT 'SP_SPEARS', 'DOMAIN_LAND', 10, NULL UNION ALL				-- Spearman to Tercio, anti-tank units
+	SELECT 'SP_BOWS', 'DOMAIN_LAND', 15, NULL UNION ALL				-- Archer to Crossbowman, machine guns, anti-air units
+	SELECT 'SP_GUNS', 'DOMAIN_LAND', 15, NULL UNION ALL				-- Catapult to Rocket Artillery
+	SELECT 'SP_HEAVY_CAVALRY', 'DOMAIN_LAND', 10, NULL UNION ALL		-- Horseman to Lancer, tanks
+	SELECT 'SP_LIGHT_CAVALRY', 'DOMAIN_LAND', 10, NULL UNION ALL		-- Chariot Archer to Cavalry, helicopters
+	SELECT 'SP_MILITIA', 'DOMAIN_LAND', 2, 30							-- Warrior to Modern Militia
+) WHERE (SELECT Value FROM Defines WHERE Name = 'SP_SMART_WAR_AI') > 0
+	AND (SELECT count(*) FROM CustomModOptions WHERE Name IN ('SP_SMART_AI', 'AI_SMART_V3') AND Value > 0) = 2;
+
+-- What makes a unit one of them: a promotion that its type starts with. Unique units have the same ones as the units that they replace.
+INSERT INTO AI_UnitShareGroup_Promotions(GroupType, PromotionType) VALUES
+('SP_HEAVY_INFANTRY', 'PROMOTION_INFANTRY_COMBAT'),
+('SP_HEAVY_INFANTRY', 'PROMOTION_GUNPOWDER_INFANTRY_COMBAT'),
+('SP_HEAVY_INFANTRY', 'PROMOTION_SPECIAL_FORCES_COMBAT'),
+('SP_SPEARS', 'PROMOTION_ANTI_MOUNTED'),
+('SP_SPEARS', 'PROMOTION_ANTI_TANK'),
+('SP_SPEARS', 'PROMOTION_ANTI_TANK_BAZOOKA'),
+('SP_BOWS', 'PROMOTION_ARCHERY_COMBAT'),
+('SP_GUNS', 'PROMOTION_CITY_SIEGE'),
+('SP_GUNS', 'PROMOTION_SPLASH_DAMAGE'),
+('SP_GUNS', 'PROMOTION_ONLY_ATTACKS_CITIES'),
+('SP_GUNS', 'PROMOTION_KOREA_HWACHA'),
+('SP_HEAVY_CAVALRY', 'PROMOTION_KNIGHT_COMBAT'),
+('SP_HEAVY_CAVALRY', 'PROMOTION_TANK_COMBAT'),
+('SP_LIGHT_CAVALRY', 'PROMOTION_HITANDRUN'),
+('SP_LIGHT_CAVALRY', 'PROMOTION_HELI_ATTACK'),
+('SP_MILITIA', 'PROMOTION_MILITIA_COMBAT');
+DELETE FROM AI_UnitShareGroup_Promotions WHERE GroupType NOT IN (SELECT GroupType FROM AI_UnitShareGroups);
