@@ -1,4 +1,5 @@
--- How much of their army computer players want of each kind of land unit. The DLL mod explains the tables and the numbers in DB/NewTableChanges.sql.
+-- How much of their army computer players want of each kind of land unit, and of their air force of each kind of aircraft. The DLL mod explains
+-- the tables and the numbers in DB/NewTableChanges.sql.
 
 -- The DLL mod makes these tables. An older one lacks them: then they are made here, so that nothing fails, and nobody reads them.
 CREATE TABLE IF NOT EXISTS AI_UnitShareGroups (
@@ -25,13 +26,18 @@ SELECT * FROM (
 	SELECT 'SP_GUNS', 'DOMAIN_LAND', 15, NULL UNION ALL				-- Catapult to Rocket Artillery
 	SELECT 'SP_HEAVY_CAVALRY', 'DOMAIN_LAND', 10, NULL UNION ALL		-- Horseman to Lancer, tanks
 	SELECT 'SP_LIGHT_CAVALRY', 'DOMAIN_LAND', 10, NULL UNION ALL		-- Chariot Archer to Cavalry, helicopters
-	SELECT 'SP_MILITIA', 'DOMAIN_LAND', 2, 30							-- Warrior to Modern Militia
+	SELECT 'SP_MILITIA', 'DOMAIN_LAND', 2, 30 UNION ALL					-- Warrior to Modern Militia
+	-- Carrier aircraft, missiles, the SR-71 and nuclear weapons are none of these. Fighters come first: the JAS 39 also has the promotion of the next kind.
+	SELECT 'SP_FIGHTERS', 'DOMAIN_AIR', 10, NULL UNION ALL				-- Triplane to Jet Fighter
+	SELECT 'SP_ATTACK_AIRCRAFT', 'DOMAIN_AIR', 10, NULL UNION ALL		-- Great War Bomber to Stealth Attack Aircraft
+	SELECT 'SP_BOMBERS', 'DOMAIN_AIR', 5, NULL							-- Bomber to Stealth Bomber
 ) WHERE (SELECT Value FROM Defines WHERE Name = 'SP_SMART_WAR_AI') > 0
 	AND (SELECT count(*) FROM CustomModOptions WHERE Name IN ('SP_SMART_AI', 'AI_SMART_V3') AND Value > 0) = 2;
 
 -- While a city can train a unique unit of its civilization, the kind of this unit weighs this much more there.
 INSERT OR REPLACE INTO AI_UnitShareDomains(Domain, UniqueBonus)
-SELECT 'DOMAIN_LAND', 7 FROM AI_UnitShareGroups WHERE GroupType = 'SP_HEAVY_INFANTRY';
+SELECT 'DOMAIN_LAND', 7 FROM AI_UnitShareGroups WHERE GroupType = 'SP_HEAVY_INFANTRY' UNION ALL
+SELECT 'DOMAIN_AIR', 2 FROM AI_UnitShareGroups WHERE GroupType = 'SP_FIGHTERS';
 
 -- What makes a unit one of them: a promotion that its type starts with. Unique units have the same ones as the units that they replace.
 INSERT INTO AI_UnitShareGroup_Promotions(GroupType, PromotionType) VALUES
@@ -50,5 +56,8 @@ INSERT INTO AI_UnitShareGroup_Promotions(GroupType, PromotionType) VALUES
 ('SP_HEAVY_CAVALRY', 'PROMOTION_TANK_COMBAT'),
 ('SP_LIGHT_CAVALRY', 'PROMOTION_HITANDRUN'),
 ('SP_LIGHT_CAVALRY', 'PROMOTION_HELI_ATTACK'),
-('SP_MILITIA', 'PROMOTION_MILITIA_COMBAT');
+('SP_MILITIA', 'PROMOTION_MILITIA_COMBAT'),
+('SP_FIGHTERS', 'PROMOTION_ANTI_AIR_II'),
+('SP_ATTACK_AIRCRAFT', 'PROMOTION_AIR_ATTACK'),
+('SP_BOMBERS', 'PROMOTION_STRATEGIC_BOMBER');
 DELETE FROM AI_UnitShareGroup_Promotions WHERE GroupType NOT IN (SELECT GroupType FROM AI_UnitShareGroups);
