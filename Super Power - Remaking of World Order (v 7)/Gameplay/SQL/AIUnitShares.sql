@@ -4,18 +4,22 @@
 CREATE TABLE IF NOT EXISTS AI_UnitShareGroups (
 	GroupType text primary key not null,
 	Domain text not null,
-	TargetPercent integer default null,
+	Weight integer default null,
 	HardMaxPercent integer default null
 );
 CREATE TABLE IF NOT EXISTS AI_UnitShareGroup_Promotions (
 	GroupType text not null,
 	PromotionType text not null
 );
+CREATE TABLE IF NOT EXISTS AI_UnitShareDomains (
+	Domain text primary key not null,
+	UniqueBonus integer not null default 0
+);
 
 -- Only with the new war AI (SP_SMART_WAR_AI and the two options that it needs). Militia is the only kind with a strict limit.
-INSERT INTO AI_UnitShareGroups(GroupType, Domain, TargetPercent, HardMaxPercent)
+INSERT INTO AI_UnitShareGroups(GroupType, Domain, Weight, HardMaxPercent)
 SELECT * FROM (
-	SELECT 'SP_HEAVY_INFANTRY', 'DOMAIN_LAND', 38, NULL UNION ALL		-- Swordsman to Mechanized Infantry
+	SELECT 'SP_HEAVY_INFANTRY', 'DOMAIN_LAND', 33, NULL UNION ALL		-- Swordsman to Mechanized Infantry
 	SELECT 'SP_SPEARS', 'DOMAIN_LAND', 10, NULL UNION ALL				-- Spearman to Tercio, anti-tank units
 	SELECT 'SP_BOWS', 'DOMAIN_LAND', 15, NULL UNION ALL				-- Archer to Crossbowman, machine guns, anti-air units
 	SELECT 'SP_GUNS', 'DOMAIN_LAND', 15, NULL UNION ALL				-- Catapult to Rocket Artillery
@@ -24,6 +28,10 @@ SELECT * FROM (
 	SELECT 'SP_MILITIA', 'DOMAIN_LAND', 2, 30							-- Warrior to Modern Militia
 ) WHERE (SELECT Value FROM Defines WHERE Name = 'SP_SMART_WAR_AI') > 0
 	AND (SELECT count(*) FROM CustomModOptions WHERE Name IN ('SP_SMART_AI', 'AI_SMART_V3') AND Value > 0) = 2;
+
+-- While a city can train a unique unit of its civilization, the kind of this unit weighs this much more there.
+INSERT OR REPLACE INTO AI_UnitShareDomains(Domain, UniqueBonus)
+SELECT 'DOMAIN_LAND', 7 FROM AI_UnitShareGroups WHERE GroupType = 'SP_HEAVY_INFANTRY';
 
 -- What makes a unit one of them: a promotion that its type starts with. Unique units have the same ones as the units that they replace.
 INSERT INTO AI_UnitShareGroup_Promotions(GroupType, PromotionType) VALUES
