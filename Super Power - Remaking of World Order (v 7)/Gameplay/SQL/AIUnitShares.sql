@@ -4,7 +4,7 @@
 CREATE TABLE IF NOT EXISTS AI_UnitShareGroups (
 	GroupType text primary key not null,
 	Domain text not null,
-	TargetPercent integer default null,
+	Weight integer default null,
 	HardMaxPercent integer default null
 );
 CREATE TABLE IF NOT EXISTS AI_UnitShareGroup_Promotions (
@@ -13,9 +13,9 @@ CREATE TABLE IF NOT EXISTS AI_UnitShareGroup_Promotions (
 );
 
 -- Only with the new war AI (SP_SMART_WAR_AI and the two options that it needs). Militia is the only kind with a strict limit.
-INSERT INTO AI_UnitShareGroups(GroupType, Domain, TargetPercent, HardMaxPercent)
+INSERT INTO AI_UnitShareGroups(GroupType, Domain, Weight, HardMaxPercent)
 SELECT * FROM (
-	SELECT 'SP_HEAVY_INFANTRY', 'DOMAIN_LAND', 38, NULL UNION ALL		-- Swordsman to Mechanized Infantry
+	SELECT 'SP_HEAVY_INFANTRY', 'DOMAIN_LAND', 33, NULL UNION ALL		-- Swordsman to Mechanized Infantry
 	SELECT 'SP_SPEARS', 'DOMAIN_LAND', 10, NULL UNION ALL				-- Spearman to Tercio, anti-tank units
 	SELECT 'SP_BOWS', 'DOMAIN_LAND', 15, NULL UNION ALL				-- Archer to Crossbowman, machine guns, anti-air units
 	SELECT 'SP_GUNS', 'DOMAIN_LAND', 15, NULL UNION ALL				-- Catapult to Rocket Artillery
