@@ -136,7 +136,7 @@ local function DrawSigns()
 end
 
 -------------------------------------------------
--- Messages: a road is finished, work has stopped, Labor Power is lost. Never about idle Labor Power
+-- Messages: a road is finished, work has stopped, Labor Power is lost or gained as a reward. Never about idle Labor Power
 -------------------------------------------------
 local g_refresh
 
@@ -184,7 +184,7 @@ local function CompleteNews(news)
 	elseif news.kind == "ROAD_FINISHED" then
 		local city = LaborPower.GetCityNear(news.x, news.y)
 		news.name = city and city:GetName() or LaborPower.AddPlace(LaborPower.GetPlotName(plot), plot)
-	elseif news.kind == "LABOR_POWER_LOST" then
+	elseif news.kind == "LABOR_POWER_LOST" or news.kind == "LABOR_POWER_GAINED" then
 		news.name = plot:IsCity() and plot:GetPlotCity():GetName() or LaborPower.AddPlace(LaborPower.GetPlotName(plot), plot)
 		news.more = news.turns
 	end
@@ -285,9 +285,17 @@ if IsLaborPower() then
 	LaborPower.Listen(GameEvents.LaborPowerOrderStopped, function(iPlayer, x, y, iRoad)
 		AddNews(iPlayer, { kind = "STOPPED", x = x, y = y, road = iRoad })
 	end)
-	LaborPower.Listen(GameEvents.LaborPowerLost, function(iPlayer, iCount, x, y, iTurns)
-		AddNews(iPlayer, { kind = "LABOR_POWER_LOST", x = x, y = y, count = iCount, turns = iTurns })
-	end)
+	-- only an older DLL: there an enemy on a site costs Labor Power for some turns
+	if GameEvents.LaborPowerLost then
+		LaborPower.Listen(GameEvents.LaborPowerLost, function(iPlayer, iCount, x, y, iTurns)
+			AddNews(iPlayer, { kind = "LABOR_POWER_LOST", x = x, y = y, count = iCount, turns = iTurns })
+		end)
+	end
+	if GameEvents.LaborPowerGained then
+		LaborPower.Listen(GameEvents.LaborPowerGained, function(iPlayer, iCount, x, y)
+			AddNews(iPlayer, { kind = "LABOR_POWER_GAINED", x = x, y = y, count = iCount })
+		end)
+	end
 
 	ContextPtr:SetShutdown(function()
 		ContextPtr:ClearUpdate()

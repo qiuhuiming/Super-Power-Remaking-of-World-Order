@@ -36,11 +36,8 @@ function IsUnusedWorkerPromotion(type)
 end
 
 -------------------------------------------------
--- LaborPower_Bonuses: every row gets its line in the help of its technology, policy, building or trait
+-- LaborPower_Bonuses: every row that has a text gets its line in the help of its technology, policy, building or trait
 -------------------------------------------------
--- These help texts say it in their own words
-local g_written = { BUILDING_PYRAMID = "SPEED", POLICY_CITIZENSHIP = "NEW_CITY_SPEED" }
-
 local function GetBonusLine(row)
 	local key, what = "TXT_KEY_LABOR_POWER_BONUS_" .. row.Kind, nil
 	if row.BuildType then
@@ -50,7 +47,11 @@ local function GetBonusLine(row)
 	elseif row.Kind == "NEW_CITY_SPEED" then
 		what = GameDefines.LABOR_POWER_NEW_CITY_TURNS
 	end
-	return Locale.HasTextKey(key) and Locale.ConvertTextKey(key, (row.Value > 0 and "+" or "") .. row.Value, what or "") or nil
+	-- A source can have its own text for a kind. The help of a branch shows the lines of its first policy below the finishing bonus
+	if Locale.HasTextKey(key .. "_" .. row.SourceType) then
+		key = key .. "_" .. row.SourceType
+	end
+	return Locale.HasTextKey(key) and Locale.ConvertTextKey(key, (row.Value > 0 and "+" or "") .. row.Value, what or "", row.Value) or nil
 end
 
 -- type: TECH_..., POLICY_..., BUILDING_... or TRAIT_... Returns a list of texts, empty without Labor Power
@@ -61,12 +62,14 @@ function GetLaborPowerBonusLines(type)
 	end
 	if g_lines == nil then
 		g_lines = {}
-		for row in GameInfo.LaborPower_Bonuses() do
-			local line = g_written[row.SourceType] ~= row.Kind and GetBonusLine(row)
+		local function add(source, line)
 			if line then
-				g_lines[row.SourceType] = g_lines[row.SourceType] or {}
-				table.insert(g_lines[row.SourceType], line)
+				g_lines[source] = g_lines[source] or {}
+				table.insert(g_lines[source], line)
 			end
+		end
+		for row in GameInfo.LaborPower_Bonuses() do
+			add(row.SourceType, GetBonusLine(row))
 		end
 	end
 	return g_lines[type] or {}
