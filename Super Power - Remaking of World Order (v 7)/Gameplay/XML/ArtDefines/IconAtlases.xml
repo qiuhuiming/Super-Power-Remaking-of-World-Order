@@ -25,6 +25,49 @@
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
 		<Row>
+			<Atlas>SP_DEPORTEE_ATLAS</Atlas>
+			<IconSize>32</IconSize>
+			<Filename>SPDeportee32.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SP_DEPORTEE_ATLAS</Atlas>
+			<IconSize>45</IconSize>
+			<Filename>SPDeportee45.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SP_DEPORTEE_ATLAS</Atlas>
+			<IconSize>64</IconSize>
+			<Filename>SPDeportee64.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SP_DEPORTEE_ATLAS</Atlas>
+			<IconSize>80</IconSize>
+			<Filename>SPDeportee80.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SP_DEPORTEE_ATLAS</Atlas>
+			<IconSize>128</IconSize>
+			<Filename>SPDeportee128.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+		<Row>
+			<Atlas>SP_DEPORTEE_ATLAS</Atlas>
+			<IconSize>256</IconSize>
+			<Filename>SPDeportee256.dds</Filename>
+			<IconsPerRow>1</IconsPerRow>
+			<IconsPerColumn>1</IconsPerColumn>
+		</Row>
+
+		<Row>
 			<Atlas>SMAN_ESCORT_CARRIER_ATLAS</Atlas>
 			<IconSize>32</IconSize>
 			<Filename>EscortCarrierAtlas032.dds</Filename>
