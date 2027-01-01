@@ -1271,7 +1271,9 @@
 			<UnitArtInfo>ART_DEF_UNIT__SETTLER</UnitArtInfo>
 			<UnitArtInfoCulturalVariation>true</UnitArtInfoCulturalVariation>
 			<PortraitIndex>0</PortraitIndex>
-			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
+			<IconAtlas>SP_DEPORTEE_ATLAS</IconAtlas>
+			<UnitFlagIconOffset>112</UnitFlagIconOffset>
+			<UnitFlagAtlas>SPUnitFlags_FLAG</UnitFlagAtlas>
 			<TrainPopulationConsume>1</TrainPopulationConsume>
 			<ExpansionUnit>1</ExpansionUnit>
 		</Row>
