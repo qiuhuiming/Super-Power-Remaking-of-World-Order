@@ -4677,12 +4677,12 @@
 		<Row>
 			<UnitType>UNIT_BATTLESHIP</UnitType>
 			<FlavorType>FLAVOR_NAVAL</FlavorType>
-			<Flavor>150</Flavor>
+			<Flavor>100</Flavor>
 		</Row>
 		<Row>
 			<UnitType>UNIT_BATTLESHIP</UnitType>
 			<FlavorType>FLAVOR_RANGED</FlavorType>
-			<Flavor>150</Flavor>
+			<Flavor>100</Flavor>
 		</Row>
 		<Row>
 			<UnitType>UNIT_BATTLESHIP</UnitType>
@@ -4692,7 +4692,7 @@
 		<Row>
 			<UnitType>UNIT_BATTLESHIP</UnitType>
 			<FlavorType>FLAVOR_OFFENSE</FlavorType>
-			<Flavor>110</Flavor>
+			<Flavor>80</Flavor>
 		</Row>
 
 
