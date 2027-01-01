@@ -1,5 +1,5 @@
--- How much of their army computer players want of each kind of land unit, and of their air force of each kind of aircraft. The DLL mod explains
--- the tables and the numbers in DB/NewTableChanges.sql.
+-- How much of their army computer players want of each kind of land unit, of their air force of each kind of aircraft and of their navy of each
+-- kind of ship. The DLL mod explains the tables and the numbers in DB/NewTableChanges.sql.
 
 -- The DLL mod makes these tables. An older one lacks them: then they are made here, so that nothing fails, and nobody reads them.
 CREATE TABLE IF NOT EXISTS AI_UnitShareGroups (
@@ -30,7 +30,13 @@ SELECT * FROM (
 	-- Carrier aircraft, missiles, the SR-71 and nuclear weapons are none of these. Fighters come first: the JAS 39 also has the promotion of the next kind.
 	SELECT 'SP_FIGHTERS', 'DOMAIN_AIR', 10, NULL UNION ALL				-- Triplane to Jet Fighter
 	SELECT 'SP_ATTACK_AIRCRAFT', 'DOMAIN_AIR', 10, NULL UNION ALL		-- Great War Bomber to Stealth Attack Aircraft
-	SELECT 'SP_BOMBERS', 'DOMAIN_AIR', 5, NULL							-- Bomber to Stealth Bomber
+	SELECT 'SP_BOMBERS', 'DOMAIN_AIR', 5, NULL UNION ALL				-- Bomber to Stealth Bomber
+	-- An upgrade never changes the kind of a ship. Carriers, explorers and the Particle Cannon ship are none of these.
+	SELECT 'SP_MELEE_SHIPS', 'DOMAIN_SEA', 35, NULL UNION ALL			-- Trireme to Modern Destroyer. Only they can capture cities
+	SELECT 'SP_CRUISERS', 'DOMAIN_SEA', 30, NULL UNION ALL				-- Great Galleass and Ship of the Line to Missile Cruiser
+	SELECT 'SP_RAIDERS', 'DOMAIN_SEA', 20, NULL UNION ALL				-- Dromon to Light Ironclad, submarines
+	SELECT 'SP_CAPITAL_SHIPS', 'DOMAIN_SEA', 10, NULL UNION ALL			-- Dreadnought to Future Battleship
+	SELECT 'SP_SEA_MILITIA', 'DOMAIN_SEA', 2, NULL						-- Naval Militia to Littoral Combat Ship
 ) WHERE (SELECT Value FROM Defines WHERE Name = 'SP_SMART_WAR_AI') > 0
 	AND (SELECT count(*) FROM CustomModOptions WHERE Name IN ('SP_SMART_AI', 'AI_SMART_V3') AND Value > 0) = 2;
 
@@ -59,5 +65,13 @@ INSERT INTO AI_UnitShareGroup_Promotions(GroupType, PromotionType) VALUES
 ('SP_MILITIA', 'PROMOTION_MILITIA_COMBAT'),
 ('SP_FIGHTERS', 'PROMOTION_ANTI_AIR_II'),
 ('SP_ATTACK_AIRCRAFT', 'PROMOTION_AIR_ATTACK'),
-('SP_BOMBERS', 'PROMOTION_STRATEGIC_BOMBER');
+('SP_BOMBERS', 'PROMOTION_STRATEGIC_BOMBER'),
+('SP_MELEE_SHIPS', 'PROMOTION_NAVALMELEE_COMBAT'),
+('SP_MELEE_SHIPS', 'PROMOTION_DESTROYER_COMBAT'),
+('SP_CRUISERS', 'PROMOTION_NAVAL_RANGED_SHIP'),
+('SP_CRUISERS', 'PROMOTION_NAVAL_RANGED_CRUISER'),
+('SP_RAIDERS', 'PROMOTION_NAVAL_HIT_AND_RUN'),
+('SP_RAIDERS', 'PROMOTION_SUBMARINE_COMBAT'),
+('SP_CAPITAL_SHIPS', 'PROMOTION_NAVAL_CAPITAL_SHIP'),
+('SP_SEA_MILITIA', 'PROMOTION_MILITIA_COMBAT');
 DELETE FROM AI_UnitShareGroup_Promotions WHERE GroupType NOT IN (SELECT GroupType FROM AI_UnitShareGroups);
