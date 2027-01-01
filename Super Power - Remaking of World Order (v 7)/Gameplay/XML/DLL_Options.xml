@@ -458,6 +458,10 @@
 			<Where Name="CITY_UNIT_LIMIT"/>
 			<Set Value="2"/>
 		</Update>
+		<Update>
+			<Where Name="SP_SMART_WAR_AI"/>
+			<Set Value="1"/>
+		</Update>
 	</Defines>
 
 
